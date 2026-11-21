@@ -21,4 +21,4 @@ Source: https://fragment.com/gift/plushpepe-1821, observed 2026-10-22 at 390x844
 
 **Do not copy:** the 10-13px text; blue on every address; the boxed table look; the sticker and the red "Sold" tag; Fragment's navy.
 
-**With nucifera:** `.kv` rows on the canvas: label 14px `--fg-2` left, value 16px `--fg-1` right, the share as a quiet 14px `--fg-2` suffix ("graphite metallic, 12% of listings"); history as `.rows` with `.t-time` dates. The hero photo stays in `.hero` at full clarity, but the facts must start inside the first screen.
+**With nucifera:** `.kv` rows on the canvas: label 14px `--fg-2` left, value 16px `--fg-1` right, the share as a quiet 14px `--fg-2` suffix ("midnight blue, 12% of items"); history as `.rows` with `.t-time` dates. The hero photo stays in `.hero` at full clarity, but the facts must start inside the first screen.

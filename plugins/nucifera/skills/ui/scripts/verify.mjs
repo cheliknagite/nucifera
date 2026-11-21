@@ -177,7 +177,7 @@ const DOMPROBE = `(() => {
     if (el.tagName.toLowerCase() === 'svg' && el.closest('button, a')) continue;
     o.objects++;
     if (el.tagName.toLowerCase() !== 'svg' && r.width < vw * .98 && (r.right > vw + 6 || r.left < -6)) o.cut.push(sel(el));
-    if (el.tagName === 'IMG' && el.naturalWidth && el.naturalWidth < r.width * .9) o.stretched.push(sel(el) + ' (' + el.naturalWidth + 'px wide, shown at ' + Math.round(r.width) + 'px)'); }
+    if (el.tagName === 'IMG' && el.naturalWidth && el.naturalWidth < r.width * .9 && !/pixelated|crisp-edges/.test(getComputedStyle(el).imageRendering)) o.stretched.push(sel(el) + ' (' + el.naturalWidth + 'px wide, shown at ' + Math.round(r.width) + 'px)'); }
   const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && /[\\p{L}\\p{N}]{2}/u.test(n.nodeValue));
   for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el);
     if (cs.position !== 'fixed' || cs.visibility === 'hidden' || +cs.opacity < .3 || cs.display === 'none') continue;
@@ -188,6 +188,51 @@ const DOMPROBE = `(() => {
       if (under) { o.floating.push(sel(el) + ' lies over ' + sel(under)); break; } } }
   return o;
 })()`;
+/* the first screen of a landing: how big its biggest picture and its biggest headline are, and runs of small things of one kind */
+const FIRSTPROBE = `(() => {
+  const vw = innerWidth, vh = innerHeight, area = vw * vh, o = { big: 0, type: 0, grids: [], figure: false, px: [], lines: 0, crop: [] };
+  const seen = r => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < vh && r.right > 0 && r.left < vw;
+  const cut = r => Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0)) * Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+  const sel = el => el.tagName.toLowerCase() + (el.classList && el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
+  for (const el of document.querySelectorAll('img, video, canvas, picture, svg, [style*="background-image"], .pic, .world, .scene')) {
+    const r = el.getBoundingClientRect(); if (!seen(r)) continue;
+    if (el.tagName.toLowerCase() === 'svg' && el.closest('button, a')) continue;
+    if (el.closest('.backdrop__scene')) continue;   /* a drawn backdrop is not a picture: faint lines behind the text read as AI-made */
+    const drawn = el.tagName === 'CANVAS' || el.matches('.scene') || !!el.closest('.scene');   /* a drawn scene counts half: it leads only as one large bold object */
+    o.big = Math.max(o.big, Math.round(cut(r) / area * 100 * (drawn ? .5 : 1)));
+    if (!drawn && r.height >= vh * .5 && cut(r) >= area * .12) o.figure = true;
+    if ((el.tagName === 'IMG' || el.tagName === 'VIDEO') && cut(r) >= area * .3) {   /* a picture that fills the screen: how much of it is left after the crop? */
+      const nw = el.naturalWidth || el.videoWidth, nh = el.naturalHeight || el.videoHeight, fit = getComputedStyle(el).objectFit;
+      if (nw && nh && fit === 'cover') { const s = Math.max(r.width / nw, r.height / nh), share = Math.round(r.width * r.height / (nw * nh * s * s) * 100); if (share < 62) o.crop.push(sel(el) + ' shows ' + share + ' % of itself'); } }   /* a character or an object standing half the screen high is a big thing, though it covers less of it */
+    const art = el.tagName === 'IMG' ? el.naturalWidth : el.tagName === 'CANVAS' ? el.width : 0;
+    if (art && r.width >= 32 && /pixelated|crisp-edges/.test(getComputedStyle(el).imageRendering)) o.px.push({ s: Math.round(r.width / art * 100) / 100, el: sel(el) }); }
+  for (const el of document.querySelectorAll('h1, h2, .t-hero, [class*="hero"], [data-words]')) {
+    const r = el.getBoundingClientRect(); if (!seen(r) || !el.textContent.trim()) continue;
+    const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.2;
+    o.type = Math.max(o.type, Math.round(fs));
+    if (fs >= 56) o.lines = Math.max(o.lines, Math.round(r.height / lh)); }   /* a huge headline broken into many short lines reads as squeezed */
+  for (const box of document.querySelectorAll('body *')) {
+    const kids = [...box.children].filter(k => { const r = k.getBoundingClientRect(); return seen(r) && r.width > 8 && r.height > 8; });
+    if (kids.length < 6) continue;
+    const tag = kids[0].tagName, rs = kids.map(k => k.getBoundingClientRect());
+    if (kids.some(k => k.tagName !== tag)) continue;
+    const mw = rs.map(r => r.width).sort((a, b) => a - b)[rs.length >> 1], mh = rs.map(r => r.height).sort((a, b) => a - b)[rs.length >> 1];
+    const alike = rs.filter(r => Math.abs(r.width - mw) < mw * .2 && Math.abs(r.height - mh) < mh * .2).length;
+    if (alike >= 6 && mw * mh < area * .03 && !box.closest('nav, header, footer, .site-head, .site-foot')) {
+      if (o.grids.some(g => g.el.contains(box) || box.contains(g.el))) continue;
+      o.grids.push({ el: box, text: alike + ' alike items in ' + sel(box) }); } }
+  o.grids = o.grids.slice(0, 3).map(g => g.text);
+  return o;
+})()`;
+
+/* pixel art on one screen: whole scales only, and one scale for all of it (landing skill, references/world.md, Pixel art) */
+function pxScales(list, where) {
+  const m = [], whole = [...new Set(list.filter(p => p.s >= .94).map(p => Math.round(p.s)))];
+  list.filter(p => p.s < .94).forEach(p => m.push(`pixel art shown smaller than its file ${where}: ${p.el} at x${p.s}; the file is not one pixel per art pixel: snap it (landing skill, scripts/pixels.py) and show it at a whole scale`));
+  list.filter(p => p.s >= .94 && Math.abs(p.s - Math.round(p.s)) > .06).forEach(p => m.push(`pixel art at a fractional scale ${where}: ${p.el} at x${p.s}; its pixels come out uneven; show it at a whole scale if the pixels are meant to be exact`));
+  if (whole.length > 1) m.push(`pixel art at different scales ${where} (x${whole.sort((a, b) => a - b).join(', x')}): when the pixels are meant to be exact, one pixel size per screen, or the pieces look glued together`);
+  return m;
+}
 
 /* runs in the page: wait until entrances (finite animations and transitions) have finished, three and a half seconds at most */
 const SETTLE = `(async () => { const t0 = performance.now();
@@ -236,19 +281,39 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         if (i) { await page.evaluate(`scrollTo(0, ${stops[i]}); 0`); await sleep(350); await page.evaluate(SETTLE); b64 = await grab(); busy = (await pix(b64, 'screen' + w + '-' + i)).busy; }
         const file = join(out, `walk-${w}-${String(i + 1).padStart(2, '0')}.png`); writeFileSync(file, Buffer.from(b64, 'base64')); report.shots.push(file);
         const dom = await page.evaluate(DOMPROBE);
-        res.screens.push({ n: i + 1, y: stops[i], busy, words: dom.words, objects: dom.objects });
+        /* a screen held by one big thing (a picture over a fifth of it, or a headline of 110px or more) is not empty, however much air or flat colour it has */
+        const f = landing ? await page.evaluate(FIRSTPROBE) : null, held = !!f && (f.big >= 20 || f.type >= 110 || f.figure);
+        if (held && busy < 24) busy = 24;
+        res.screens.push({ n: i + 1, y: stops[i], busy, words: dom.words, objects: dom.objects, held });
         const where = `screen ${i + 1} at ${w}px`;
         if (busy < 15) (landing ? res.fail : res.warn).push(`${where} is nearly empty (detail on ${busy} % of it): show something there or merge the section`);
         else if (busy < 24) warn(`${where} is sparse (detail on ${busy} % of it): little to look at`);
         if (i && dom.words === 0) warn(`${where} has no words: a stretch of the scroll with nothing to read`);
         dom.cut.forEach(c => warn(`cut by the screen edge at ${w}px: ${c}`));
         dom.stretched.forEach(c => warn(`stretched image: ${c}`));
+        if (f) pxScales(f.px, `at ${w}px`).forEach(warn);
         dom.floating.forEach(c => warn(`at ${w}px a fixed element covers text: ${c}`));
         /* the phone's own faults (references/page.md, On a phone) */
         if (dom.wide && !res.wide) { res.wide = dom.wide; (landing ? res.fail : res.warn).push(`the page scrolls sideways at ${w}px (it is ${dom.wide}px wide): something is wider than the phone; recompose it into the column`); }
         dom.off.forEach(c => warn(`text does not fit at ${w}px: ${c}`));
         dom.small.forEach(c => warn(`text too small for a phone at ${w}px: ${c}; 13px is the floor`));
         dom.taps.forEach(c => warn(`too small for a finger at ${w}px: ${c}; a tap target is at least 44px`));
+        if (landing && i === 0 && w >= 1000) {   /* what reads as AI on a first screen (landing skill, references/finish.md) */
+          if (f.big < 33 && f.type < 110 && !f.figure) warn(`no big thing on the first screen at ${w}px: the largest picture covers ${f.big} % of it (a drawn scene counts half) and the largest headline is ${f.type}px; show one picture, characters or the product large, or set the headline huge`);
+          f.grids.forEach(g => warn(`the first screen at ${w}px shows ${g}: many small things of one kind read as AI-made; show one of them large or vary the sizes`));
+          if (f.lines >= 4) warn(`the headline breaks into ${f.lines} lines at ${w}px: it reads as squeezed; widen its column (about half the screen or more) or shorten it`);
+          f.crop.forEach(c => warn(`the first screen's picture is cropped hard at ${w}x${h}: ${c}; it reads as zoomed in`));
+          /* people open the page in other windows: a wide and low one, a small laptop. The first screen must hold in each. */
+          for (const [ww, hh] of [[1920, 940], [1366, 700]]) {
+            await page.send('Emulation.setDeviceMetricsOverride', { width: ww, height: hh, deviceScaleFactor: 1, mobile: false }); await sleep(700);
+            const g = await page.evaluate(FIRSTPROBE), shot = join(out, `first-${ww}x${hh}.png`);
+            writeFileSync(shot, Buffer.from(await grab(), 'base64')); report.shots.push(shot);
+            if (g.lines >= 4) warn(`the headline breaks into ${g.lines} lines in a ${ww}x${hh} window: set its size and its column so it holds two or three lines in every desktop window`);
+            g.crop.forEach(c => warn(`in a ${ww}x${hh} window the first screen's picture is cropped hard: ${c}; it reads as zoomed in. Use a wider picture (16:9 or wider), keep its subject in the middle band, or size it by height`));
+            if (g.big < 33 && g.type < 110 && !g.figure) warn(`no big thing on the first screen in a ${ww}x${hh} window`);
+          }
+          await page.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(500);
+        }
       }
       /* a calm screen between dense ones is rhythm (a statement, the final call); a stretch of them, or too many, is an empty page */
       const thin = res.screens.filter(s => s.busy < 24), row = thin.find(s => thin.some(o => o.n === s.n + 1 && o.y - s.y > h * .6));   /* the last stop overlaps the one before it: that pair is one place */
@@ -276,7 +341,12 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         let moved = 0;
         for (let k = 0; k < 3; k++) { if (k) await sleep(1500); const f = await grab(), m = await pix(f, 'each' + i); if (m.moved != null) moved = Math.max(moved, m.moved); save(`each-${i + 1}-motion-${k + 1}.png`, f); }
         res.each.push({ n: i + 1, motion: moved });
-        if (landing && moved < 0.3 && !still) res.fail.push(`block ${i + 1} of ${each}: nothing moves on it (${moved} % of it changed in three seconds)`);
+        if (landing) { const f = await page.evaluate(FIRSTPROBE);
+          pxScales(f.px, `in block ${i + 1} of ${each}`).forEach(m => res.warn.push(m));
+          if (f.big < 33 && f.type < 110 && !f.figure) res.warn.push(`block ${i + 1} of ${each}: no big thing (the largest picture covers ${f.big} % of the screen, the largest headline is ${f.type}px)`);
+          f.grids.forEach(g => res.warn.push(`block ${i + 1} of ${each} shows ${g}: many small things of one kind read as AI-made`));
+          if (f.lines >= 4) res.warn.push(`block ${i + 1} of ${each}: the headline breaks into ${f.lines} lines; widen its column or shorten it`); }
+        if (landing && moved < 0.3 && !still && !(await page.evaluate(`${q}[${i}].dataset.hook === "still"`))) res.fail.push(`block ${i + 1} of ${each}: nothing moves on it (${moved} % of it changed in three seconds)`);
       }
       await page.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
       await page.send('Page.navigate', { url: pageUrl }); await sleep(1800);
@@ -323,6 +393,17 @@ if (!screens.length) {
     const examples = [...src.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/<[a-z][^>]*\sdata-example(?:="([^"]*)")?/gi)].map(m => m[1] || 'block');
     if (landing && examples.length) report.pageFail.push(`${examples.length} blocks still show the starter's example product (data-example: ${[...new Set(examples)].slice(0, 6).join(', ')}): fill them with the real product and remove the attribute, or delete them`);
     if (details >= 3 && named < details) report.pageWarn.push('the questions can stay open together: give their <details> one shared name, one answer at a time');
+    if (landing) {   /* copy that reads as AI-written (landing skill, references/page.md, section 4): headings, leads and buttons */
+      const plain = s => s.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ').replace(/\s+/g, ' ').trim();
+      const clean = src.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
+      const lines = [...clean.matchAll(/<(h[1-3]|button)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => plain(m[2]))
+        .concat([...clean.matchAll(/<(p|a|span|div)\b[^>]*class="[^"]*\b(t-lead|btn)\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => plain(m[3]))).filter(Boolean);
+      const dashed = lines.filter(l => /\S\s[—–-]\s\S/.test(l)), notJust = lines.filter(l => /\bnot (just|only)\b[^.]*\bbut\b/i.test(l)), marks = lines.filter(l => /[→✅✨\u{1F680}]/u.test(l));
+      const cite = list => list.slice(0, 3).map(l => `"${l.length > 70 ? l.slice(0, 67) + '...' : l}"`).join(', ');
+      if (dashed.length) report.pageWarn.push(`${dashed.length} heading, lead or button line joins two halves with a dash, which reads as AI-written: ${cite(dashed)}; say it as one plain sentence`);
+      if (notJust.length) report.pageWarn.push(`"not just ... but" reads as AI-written: ${cite(notJust)}`);
+      if (marks.length) report.pageWarn.push(`arrows or emoji inside headings and buttons read as AI-written: ${cite(marks)}`);
+    }
     report.warn += report.pageWarn.length; report.fail += report.pageFail.length;
   }
   if (opt('walk', 'on') !== 'off') {
@@ -335,7 +416,7 @@ if (!screens.length) {
     if (report.walkNote && args.includes('--landing')) { report.warn++; report.walkNote = 'WARN ' + report.walkNote + ' The landing checks (empty screens, motion, layout faults) were skipped: run it again.'; }
   }
   report.note = args.includes('--landing')
-    ? 'page-<width>.png is the first screen with motion reduced (page-1400x800.png: the same on a lower window); walk-<width>-NN.png are the screens in real time, so a counting figure or a drawing chart may be caught midway; each-<n>-*.png (with --each) are the blocks one by one; -long.png is a tall view where blocks sized in vh look stretched. ' +
+    ? 'page-<width>.png is the first screen with motion reduced (page-1400x800.png: the same on a lower window; first-1920x940.png and first-1366x700.png: the first screen in a wide and in a small desktop window); walk-<width>-NN.png are the screens in real time, so a counting figure or a drawing chart may be caught midway; each-<n>-*.png (with --each) are the blocks one by one; -long.png is a tall view where blocks sized in vh look stretched. ' +
       'Thresholds: a screen with detail on under 15 % of it is nearly empty, under 24 % sparse, under 20 % thin; a first screen (or a block) where under 0.3 % changes in three seconds stands still.'
     : 'No frame.js screens found: no layout measurements. page-<width>.png is the first screen; walk-<width>-NN.png are the screens in real time; ' +
       '-long.png is the page in a tall view (--long, 9000px by default) (sections sized in vh look stretched there, blank space after the footer is outside the page). ' +

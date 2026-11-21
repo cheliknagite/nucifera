@@ -1,49 +1,56 @@
-# Hooks: the idea a landing is remembered by
+# The big thing: what a landing is remembered by
 
-A hook is one thing from the product's own world that fills the first screen and lives. The test: a visitor sees only the first screen; what do they describe an hour later? "A dark page with a screenshot" means there is no hook. "A radar sweeping the market and lighting up a car" is a hook.
+The first screen shows one big strong thing. The test: a visitor sees only the first screen; what do they describe an hour later? "A dark page with some boxes" means there is none. "A desk standing on a mountain in the fog", "a storm over the plains under huge white letters", "a crowd of funny little characters around the headline" are big things.
 
-Basis: about twenty strong landings measured in November 2026 (Linear, Stripe, Vercel, Raycast, GitHub, Railway, Neon, Brilliant, Duolingo, game sites), and reviews of pages built without a hook.
+Basis: a blind test of nineteen real first screens in November 2026 (twelve made by studios, six made by AI site builders, one made by this skill), and on landings built with this skill and the reviews they got (October and November 2026), and measurements of about twenty strong landings.
 
 ## 1. Set the default aside
 
-Every category has a page everyone builds. For most products: a headline on the left, a product screenshot on the right, a dark empty canvas, sections of text below. Name the default for this product in one line and do not offer it as a concept. It may come back only as the "live product" type below, where the product really works on the screen.
+Every category has a page everyone builds: a headline on the left, a product screenshot on the right, a dark empty page, three cards below. Name the default for this product in one line and do not offer it. Set aside the arrangement of the previous project as well: the mechanics may repeat, the look never.
 
-## 2. Hook types
+## 2. Kinds of big thing
 
-| Type | What it is | Fits when | What moves | Weak version to avoid |
+| Kind | What it is | Liked in the test | Fits when | Weak version to avoid |
 |---|---|---|---|---|
-| Live product | the real interface doing its job on the first screen: a chat getting an answer, a list updating, a result arriving | the product has a screen worth watching | a scenario of three to five steps, replayed after a pause | an invented dashboard with meaningless charts; a small static screenshot; a panel in a column beside the headline, which is the default again: give the product the stage |
-| Instrument scene | the subject's own instrument or data drawn large, behind or around the headline: a radar, a route map, a timetable, a waveform, a star chart | the product watches, measures, routes or schedules | the instrument works: sweeps, draws, ticks | abstract lines or particles that belong to no subject |
-| Statement in type | one number or sentence from the product's own data set across the screen, alive: it counts, changes with the day, answers the visitor's place or date | the product is about one figure or one promise | the figure settles or updates; a quiet scene may sit behind it | a slogan in big letters; a number with no source |
-| World backdrop | the product's world as layered artwork: a sea, a street, a workshop, a night sky | the product has its own artwork, or the user agrees to have it made | layers drift slowly; small lives in it (a fire, a boat, lights) | a generic generated landscape; parallax on everything |
-| Product film | a short muted recording of the real flow, with a poster | the flow itself is the pitch | the film, 10 to 40 seconds, playing while in view | stock footage; a film of nothing happening |
-| Character | the product's own character alive: idles, looks, reacts to the pointer and a press | the product already has a designed character | idle loop, reactions | a mascot nobody designed, added for charm |
-| Whole world in 3D | the product's world in volume with a camera that follows the scroll | only when the product has such a world and its assets, and the user asks for it | camera stops per block | a default 3D blob or a spinning shape; heavy scenes with a loader |
-| Still art direction | one strong real photograph or illustration, no motion | the art is real and strong enough alone | nothing; a page like this needs life elsewhere (demos) | a decorative picture unrelated to the product |
+| A picture of the world | one strong photograph or made picture of the product's world across the screen or half of it, with a calm area for the text | a desk on a misty mountain (a bank), a storm under huge condensed letters, one glowing tree on black, a device photographed on black | the product's world can be pictured: a place, a moment, an object | stock people at laptops; a generic dark landscape; plastic 3D blobs; faint drawn lines instead of a picture |
+| Characters | drawn characters or a mascot, playful, of several sizes, around or above the headline | a crowd of colourful little creatures round a wallet's headline; a small mascot over a server tool | the product is friendly, for people rather than for procurement | one smiling robot; characters that belong to no product |
+| Huge type | the headline itself set huge in the display face, on the dark canvas or over a picture | giant white letters on violet; heavy black capitals on white; a short bank slogan on deep blue | the promise is short and strong | a slogan in a default sans on black; a sentence that fits any company |
+| The product, large | the real product or its real output shown big: a phone with the real app, a cover, a device, a collage of real work | a phone with the bank's app on saturated blue, a magazine cover in white space, a collage of real designs | the product exists and looks good | an invented dashboard; a small screenshot; a window of rounded boxes |
+| A living world | the product's world built in depth behind the text, often behind the whole page: drawn layers, characters living in it, small lives, the camera moving with the scroll (`world.md`, section 5) | — | the product has a world of its own, or a mascot that can live somewhere | a world drawn by code in flat blocks; one still picture dimmed behind the text |
+| A film | a short muted recording of the real thing, with a poster | — | the flow or the place is the pitch | stock footage; a film where nothing happens |
 
-Two types may combine (an instrument scene around a live product), but one leads; say which.
-
-**An instrument from the product's data is not a product board.** A board is the app's own screen shown as it is: panels, widgets, a sidebar, several things at once; on a dark page it reads as one more dashboard. An instrument is one object of the subject drawn across the whole stage with real names, times and numbers, and it works: a tutor's week as a timetable where a lesson moves to a free slot, a season as one curve. If the sketch has more than one kind of panel, it is a board.
+Two kinds may combine (huge type over a picture is the usual one), but one leads; say which.
 
 ## 3. Find three concepts in the product
 
-1. List what the product's world holds: places, instruments, documents, characters, streams of data, the moment the product is used, the thing it saves the user from.
-2. For each ask: could this fill a screen and move for a reason?
-3. Pick three that use different hook types and feel different at a glance (one about the product working, one about its world, one about a single bold object or statement is a good spread).
+1. Start from the three hooks of the passport (`product.md`, section 3): each concept sells one of them. For each, list what in the product's world could show it: places, people at work, objects, the moment the product is used, the result, the thing it saves the user from.
+2. For each ask: could this alone fill a screen, show the hook and be remembered?
+3. Pick three concepts that differ in **three ways at once**, all in the house look (`finish.md`, section 3):
+   - the kind of big thing (from the table above);
+   - the arrangement: a picture behind everything with the text on its calm side; huge type filling the screen with the thing inside or under it; the product or the subject centred large under the headline; a split where the big thing runs off the edge; one raised surface carrying the main object; a collage. The three never share one skeleton: the name on the left and the phone on the right, a headline, one sentence and two pill buttons beside a picture is a website builder's template, and three sketches on it read as one (`finish.md`, section 2);
+   - what moves: the picture breathes, the character works, the words arrive, a demo plays, a figure counts.
 4. If `.design/calibration.md` or the product's DESIGN.md shows what the user rejected, do not offer that again in new clothes.
-5. Never reuse the scene of the previous project: the mechanics repeat, the subject does not.
-6. Match the type to the material. With no artwork, the strong types are the live product on a stage, the instrument scene and the statement in type: all three can be drawn truthfully in markup and canvas. A world backdrop, a character and a film need assets; offer one only with a list of what must be made, and never draw a world out of plain boxes.
+5. No screens yet: the product-large kind is out (a bot whose real messages exist has a screen: its chat); the other kinds remain.
 
-Example, a bot that takes coffee pre-orders: (live product) the barista's queue where a new order drops in and moves to "ready"; (instrument scene) the morning as a timeline of cups filling toward the rush hour; (world backdrop) the bar at 7:40 drawn in layers, steam rising, the queue outside the window growing shorter.
+Example, a bot that takes coffee pre-orders: (a picture of the world, full screen) the bar at 7:40 in winter, steam over the counter, a queue outside a fogged window, the headline on the dark wall; (characters on a raised surface) cups with little faces queueing on one dark stage, one already "ready" and smiling; (huge type filling the screen) "Your coffee at 7:42" set enormous, the time counting into place, a photo of the cup inside the letters.
 
 ## 4. The sketch
 
-A sketch answers one question: is this the page? What it holds is listed in the skill's Step 2: the real headline and action, the hook at its real size with its main motion running, a backdrop about the product behind it, a telling still frame, the proposed colours, real or rebuilt product imagery, one neutral line under the screen. No other sections, no phone layout, no polish. Do not label the sketches by technique and do not say which you prefer until the user has looked.
+A sketch answers one question: is this the page? It holds the real headline and action, the big thing at full size with the real picture in place, the house look with the display face, its main motion running, one neutral line under the screen. No other sections, no phone layout, no polish. Do not label the sketches by technique and do not say which you prefer until the user has looked.
 
-## 5. Numbers from the measured pages
+## 5. Numbers
 
-- Share of the first screen: a backdrop hook 60 to 92 %; an object beside the text 12 to 45 %. In reviews of pages built with this skill, a hook in a column beside the text never passed: make it the stage.
-- Loops: small interface loops inside a demo 1.6 to 3.2 s; a scene or film 6 to 21 s; background drift 60 to 120 s.
-- Weight: a 2D canvas scene needs no library (a whole scene can be under 100 KB of script); layered artwork 1 to 2 MB; a hero film 1.3 to 2.4 MB; a full 3D world 10 to 17 MB and a loader, which is studio work.
-- Images on the page: 20 to 140, median 45. The product is shown many times.
-- Below the first screen the background is usually one flat colour and the scrolling is plain: emptiness is cured by the hook and by things to look at, not by gradients.
+- Share of the first screen: a picture or the product 50 to 100 %; huge type a headline of 120 to 200 px at 1440.
+- On the liked screens the words on the first screen were few: a headline of two to seven words, one sentence, one or two buttons.
+- Motion on the first screen: a picture that breathes over 20 to 30 seconds, a character that idles, a headline that arrives once.
+- Images on the page: 20 to 140 on strong landings, median 45. Pictures are most of what a visitor sees.
+
+## 6. After the answer: narrow, keep the best, and look at real things
+
+- **Nothing liked**: three new concepts, different again in all four ways, each with one line on what the last round taught.
+- **Something liked**, a whole sketch or a part of one ("the pixel world", "the second one, but"): the direction is found and the rounds now narrow. Keep everything that was liked and change **one** thing at a time: two or three variants of only that one thing (three worlds behind the same figure and the same words; three headlines over the same picture), each labelled with the one way it differs. A miss can then be read: it says which variant missed.
+- **Keep the best so far.** `.design/DESIGN.md` names the best version so far and what was liked in it. A note on a fault of the best version ("it is a copy", "the pictures are too close", "too much pixel type") removes that fault from it and changes nothing else: never rebuild the page or reopen the concepts because of one fault. A copy of a reference is fixed by changing its face (its frames, its buttons, its type) while keeping the principle that was liked. In review a page called better was rebuilt after a note about one fault, and the rebuild was called weak.
+- **No look yet, or two misses in a row** (nothing liked twice, or the user cannot put it into words): look at real things together before the next sketch. With no look yet, the sheet goes out with the passport, before the first round (`SKILL.md`, Step 1). In review, rounds without a direction ran long until a blind sheet of real screens moved things at once.
+  1. Pick six to nine real pages that answer the open question (for a background behind a character: sites and games with a living world behind a figure; before the first round, when the question is the whole look: strong first screens of different kinds, two or three of them from the product's own category). Leave out screens the user has already rated (`.design/calibration.md` and the calibration files). Real products and studios, varied in light, kind and technique, none made by this skill; add one or two that miss on purpose. Search the web when the right ones are not known.
+  2. `node <this skill's folder>/scripts/shoot.mjs .design/examples <url> <url> …` shoots their first screens in a shuffled order and makes `sheet.png` with big numbers and no names. Replace a blank or blocked one.
+  3. Show the sheet and ask which ones are close and what in them; keep `key.txt` to yourself until the user has answered. Then write the answers with the key into `.design/calibration.md`, and build the next round on what was picked, naming in each sketch's line what it takes from which.

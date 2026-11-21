@@ -11,7 +11,7 @@ Source: https://checkout.stripe.dev/ (the "View demo" embedded checkout), observ
 - Zero saturated colour inside the form; the violet belongs to the demo shell; Apple Pay is a solid black button.
 - 5 receipt rows above the fold: item, Subtotal, promo "SAVE10" with "10% off", Tax, Total due.
 - Tax reads "Enter address to calculate" instead of 0 or a dash.
-- The currency was localised by IP: "UAH 1,342.17" first, "$28.80" second, "1 USD = 46.6031 UAH" in 12px.
+- The currency was localised by IP: the local price first, "$28.80" second, the exchange rate in 12px.
 - Motion on load: none inside the form (the demo shell's sheet: 250 ms opacity and transform).
 
 **Transfer:**

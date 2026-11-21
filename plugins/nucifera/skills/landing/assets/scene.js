@@ -99,6 +99,7 @@
 
   /* A world backdrop from layered artwork (.world > .world__layer, landing.css).
        data-depth="0…1"   how far the layer leans after the mouse: 0 the far sky, 1 the nearest layer
+       data-px="3"        on the box: a pixel world shown at x3; layers lean in whole art pixels
        data-drift="90"    seconds for one pass: the layer is a strip that repeats sideways and drifts without a seam
                           (negative: the other way); its image must tile horizontally
      Drift runs only while the world is on screen; under reduced motion and on weak devices everything stands still. */
@@ -108,7 +109,8 @@
     drift.forEach(el => { const s = +el.dataset.drift; el.style.animation = `nu-drift ${Math.abs(s)}s linear infinite ${s < 0 ? 'reverse' : 'normal'} paused`; });
     let vis = false, raf = 0; const p = { x: 0, y: 0 }, aim = { x: 0, y: 0 };
     const run = () => drift.forEach(el => { el.style.animationPlayState = vis && calm() ? 'running' : 'paused'; });
-    const place = () => deep.forEach(el => { const k = +el.dataset.depth * lean; el.style.translate = `${(-p.x * k).toFixed(2)}px ${(-p.y * k * .5).toFixed(2)}px`; });
+    const px = +box.dataset.px || 0, q = v => px ? Math.round(v / px) * px : +v.toFixed(2);   /* a pixel world (data-px="3") moves in whole art pixels */
+    const place = () => deep.forEach(el => { const k = +el.dataset.depth * lean; el.style.translate = `${q(-p.x * k)}px ${q(-p.y * k * .5)}px`; });
     const frame = () => {
       p.x += (aim.x - p.x) * .06; p.y += (aim.y - p.y) * .06; place();
       raf = Math.abs(aim.x - p.x) + Math.abs(aim.y - p.y) > .002 && vis ? requestAnimationFrame(frame) : 0;

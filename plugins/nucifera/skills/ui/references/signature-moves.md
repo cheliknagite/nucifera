@@ -28,7 +28,7 @@ Write the answer into `.design/DESIGN.md` and keep it for every later screen of 
 
 - **Object**: a thing from the subject's world drawn with data: a route strip, an appointment book, a floor plan.
 - **Typographic**: one statement set large and exact, when the screen is about a single number or sentence: the match score, the price, "paid".
-- **Functional**: the way the real data is shown or the main action works: a market ruler under the price, a list that ranks itself by value.
+- **Functional**: the way the real data is shown or the main action works: a scale of similar offers under the price, a list that ranks itself by value.
 
 Pick the simplest kind that answers the user's question. A signature that needs a legend to read is the wrong kind: switch to typographic or functional. Simple screens (sign-in, a settings list) need none. The signature may move once when it first appears (a dot sliding into place on the ruler); never in a loop.
 
@@ -44,8 +44,8 @@ Pick the simplest kind that answers the user's question. A signature that needs 
 | Fitness | the week as a row of rings or bars from real data | progress is the product |
 | Finance | a ledger line with the exact amount in tabular digits | trust comes from precision |
 | Event | the ticket stub with seat, gate, time | the object people screenshot |
-| A bot that watches listings | a radar sweeping the market, finds lighting up where the beam passes | the bot's work made visible |
-| Used cars | a top-view car with paint thickness per panel, or the price on a market ruler | the artifact the buyer pays for |
+| A bot that watches prices | a timeline where each check leaves a tick and a find lights up | the bot's work made visible |
+| Second-hand bikes | a side view of the frame with wear marked part by part, or the price on a scale of similar offers | the artifact the buyer pays for |
 
 ## Rules
 

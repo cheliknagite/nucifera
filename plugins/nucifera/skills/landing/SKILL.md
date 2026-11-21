@@ -3,96 +3,118 @@ name: landing
 description: >-
   Use when the user asks to design, build or redo a landing page, a product
   website, a home page, a promo or marketing page, or a small site of several
-  pages. Runs the landing mode of the nucifera style: three hook concepts
-  shown as sketches before any build, a living scene, something to look at on
-  every screen, varied section layouts, then checks. Not for app
-  screens, forms or dashboards: those use the ui skill.
+  pages. Runs the landing mode of the nucifera style: it reads the project and
+  writes the product's passport, then three concepts, each selling one hook of
+  the product and built on one big thing (a picture of the product's world, characters, huge
+  type or the product itself), pictures gathered before the sketches, the
+  sketches shown before any build, then the page and its checks. Not
+  for app screens, forms or dashboards: those use the ui skill.
 license: MIT-0
 ---
 
 # Landing mode
 
-A landing persuades; an app screen operates. The `ui` skill keeps app screens quiet and dense. Here the same tokens, type and craft apply, but the defaults turn over: a landing that is only clean and correct has failed. Pages built by the quiet rules were rejected in review for four reasons: no idea and no hook, empty with few images, little motion, every section built the same way. So a landing needs four things, and each step below exists to produce them:
+A landing persuades; an app screen operates. Two kinds of page failed in review. Pages built by the quiet rules of app screens read as empty and sterile. Pages built by this mode's own earlier rules (an interface drawn from rounded boxes, a backdrop of faint lines, smooth copy full of dashes) read as made by AI, and so did sketches that each wore a different look of their own: they read as templates of a website builder. In a blind test of nineteen real first screens the line between "alive" and "AI-looking" was neither who made the page nor dark against light. This skill's own starter page was among the screens called AI-looking. Alive pages show **one big strong thing**; AI-looking ones show **many small things of one kind** (a grid of icons, a row of thin columns, a dense dashboard, a wall of text), or nothing at all.
 
-1. **A hook**: one idea from the product's own world that fills the first screen, something a visitor could describe an hour later.
-2. **Something to look at on every screen**: the real product and real objects, not text on an empty canvas.
-3. **Life**: a scene that moves slowly all the time, and product demos that play while in view.
-4. **Variety**: neighbouring sections never share a composition.
+So a landing needs six things, and each step below exists to produce them:
 
-Priority: the user's brief > the project's `.design/brand.css` and `.design/DESIGN.md` > this mode > the `ui` skill's defaults. From `../ui/SKILL.md` these still hold: tokens and kit, type, contrast, touch sizes, copy in the product's own words. Its rules "one moment per screen", "never in a loop" and "plain backgrounds" describe app screens; they do not bind the scene and the demos here.
+1. **One point it sells**: the first screen says at once what the product is and why one needs it, the page is built around one hook of the product, its strongest true point, and everything a buyer needs to act (the price, the person, the proof, the action) is easy to find (`references/convert.md`).
+2. **One big thing** on the first screen: a picture of the product's world, characters, huge type, or the product itself shown large. Something a visitor could describe an hour later.
+3. **The house look**: the plugin's own dark, precise look on every product (`references/finish.md`, section 3). What changes from product to product is what the page shows, not its palette.
+4. **Pictures on every screen**, made or chosen for this product, doing most of the work.
+5. **Life where it means something**: the big thing breathes, demos play, a headline or a figure arrives once.
+6. **Words the buyer would say.**
+
+Priority: the user's brief > the project's `.design/brand.css` and `.design/DESIGN.md` > this mode > the `ui` skill's defaults. From `../ui/SKILL.md` these still hold: the kit's mechanics, its look, contrast, touch sizes, Cyrillic type checks, copy in the product's own words. A landing wears that house look (the `ui` tokens, dark, monochrome chrome, the light action, Geist for text) with one display face for the huge headline (`references/finish.md`, sections 3 and 4). It works when it carries a big thing (a huge headline, a picture, a character, a quiet living backdrop) and reads as AI only when it carries boxes and faint lines.
 
 **A small change to an existing landing** (one block, the copy, a colour, spacing): read `.design/DESIGN.md` and the page, make the change, run verify once. No concept round and no critic.
 
-**Reading.** Read this file and the references each step names, nothing more; `../ui/SKILL.md` is not needed for a landing. Copy the asset files without reading them: their classes and calls are listed in `references/parts.md`. Read `starter.html` in pieces: its head and first screen, then only the sections the plan keeps (each starts at a `<!-- ====` banner).
+**Reading.** Read this file and the references each step names, nothing more; `../ui/SKILL.md` is not needed for a landing. Copy the asset files without reading them: their classes and calls are listed in `references/parts.md`.
 
-## Step 1. Read the product
+## Step 1. Understand the product
 
-- Read the brief, the product's own texts and screens, `.design/DESIGN.md` (signature, face) and `.design/calibration.md` (what this user liked and rejected before) when they exist.
-- List the material you can show: real screens you can capture or rebuild as live markup, photos, artwork, a character, data. What does not exist must be drawn, captured or asked for; it is never faked.
-- Write one line: who arrives, from where, and what they should feel in the first three seconds. Start `.design/DESIGN.md` with that line and the list of material.
+Read `references/product.md`.
 
-## Step 2. Three concepts, shown before any build
+- Read the project folder for what the product is, whom it is for, what it solves and does (`references/product.md`, section 1), and `.design/calibration.md` (what this user liked and rejected before) when it exists.
+- Write the product's passport at the top of `.design/DESIGN.md` (section 2), with one line on who arrives, from where and what they should feel in the first three seconds, and the list of material: real screens, photos of the product, the team, the clients and the place, artwork, real numbers. A product without screens has no interface to show yet: an interface invented from boxes is the most AI-looking thing a landing can carry.
+- When the folder says little (an idea in one sentence, code without descriptions, a product not built yet), follow section 6: a draft with guesses, a short look at the market, at most five questions with ready answers.
+- Find four or five hooks and keep the three that differ most (section 3).
+- When the project has no look of its own yet (no brand, no earlier page, no references in the brief) and the user has not said what they like, read `references/hooks.md`, section 6, and make a blind sheet of real first screens. If no browser or no web search is at hand, skip the sheet and say so.
+- Show the passport and, below it in the same message, the questions (when there are any) and the sheet. About the passport ask facts only: is this right, is anything missing? About the sheet ask the one taste question of this stop: which screens are close, and what in them? End your turn there. When the folder and the brief already answer everything and the look is known, say so in one line and go on.
 
-Read `references/hooks.md`, `references/finish.md` and `references/parts.md`. Copy `../ui/assets/tokens.css`, `kit.css`, `motion.js` and this skill's `assets/landing.css` and `scene.js` into the project's `.design/` now, without reading them: the sketches use them. Then:
+## Step 2. Three concepts and their pictures
 
-1. Name the category default for this kind of product (for most: headline left, product screenshot right, on a dark empty page) and set it aside. It is nobody's concept.
-2. Write three concepts. Each takes its hook from the product's world, and each uses a different hook type (with no artwork the usual spread is the three that markup can draw truthfully: the live product, an instrument scene, a statement in type; when one of them was already rejected for this product, give two concepts of one type with different subjects instead). If the product already has a signature, one concept carries it; the other two differ from it.
-3. Sketch the three first screens in one file, `.design/concepts.html`: the real headline and action, the hook at its full size and drafted far enough that its main motion already runs, a backdrop about the product behind it (`references/world.md`, section 3), real or rebuilt product imagery. One screen each: `<div class="backdrop" data-concept>` holding `<section class="first stage">`, so every sketch has its own backdrop; the page's `<body class="app">` turns on the kit's type and colours. Label them A, B, C and put one neutral line at the bottom edge of each sketch: what it is, what moves, what the rest of the page would show. Each sketch already carries the three layers of `finish.md`, roughly: the idea, a scene that moves, depth and material; an idea on a flat black sheet reads as thin and cannot be judged. Start from the ready parts (`references/parts.md`): `landing.css` gives the materials and the backdrop's box, `nuScene.canvas` runs a scene by the contract, so the lines go into the idea. A scene that builds up starts at a later second (`from:`), so no sketch opens empty. A sketch is rough: about 300 lines for the three together, composed for a 1440 by 900 window with the hook reaching the fold (no empty band under it), no other sections. Colours a concept proposes go into CSS variables at the top of the file. Prefix your own class names (`lp-…`): the kit already owns `.app`, `.row`, `.card`, `.hero`, `.section` and others.
-4. Check them from the project folder: `node <this skill's folder>/../ui/scripts/verify.mjs .design/concepts.html --widths 1440 --light none --landing --each "[data-concept]"`. It sees every sketch on its own: three frames in real time (`each-<n>-motion-*.png`) and one frame with motion reduced (`each-<n>-still.png`, the scene's `still` second: its most telling moment, never its empty start). Look at those shots yourself and fix what it reports and what is broken: numbers stay rounded, labels do not collide midway.
-5. Show the user the file and ask one question: A, B, C, or their own (a mix, another idea). Do not recommend one before they have looked. Write the choice into `.design/DESIGN.md`, and the user's own words into `.design/calibration.md` (create it if missing: one dated line per verdict, quoted).
+Read `references/hooks.md`, `references/finish.md`, `references/pictures.md` and `references/convert.md`, sections 1, 2 and 9.
+
+1. Name the category default (for most products: a headline on the left, a product screenshot on the right, a dark empty page) and set it aside. Set aside the previous project's arrangement too.
+2. Write three concepts, one short paragraph each, each on a different hook (`references/product.md`, section 4). Each names its hook and its headline, its big thing, the arrangement of its first screen and what moves on it, and differs from the other two in **all three** (`references/hooks.md`, section 3): a picture of the world, characters, huge type, the product shown large and a living world are different big things, and the three never share one skeleton. All three wear the house look with one display face and the one brand colour (`references/finish.md`, sections 3 and 4), so the user chooses what the page shows, not a palette. Each first screen also sells (`references/convert.md`, section 1): under the hook a plain line with what it is, for whom, where and the starting price, and the action. A product with a brand of its own brings its logo, mascot or accent into that look.
+3. List the pictures the three first screens need. For each one that does not exist, describe it (`references/pictures.md`, section 3) in `.design/pictures.md` under the names `hero-a`, `hero-b`, `hero-c`, ask the user to bring it (their own photo, licensed stock, or a picture they make or commission) into `.design/img/`, and end your turn there: a sketch is built on the real pictures, never on a drawn stand-in. When the files are there, check them (`references/pictures.md`, section 5) and convert and resize them yourself (section 4). If the user wants the sketches first, put a plain frame marked "picture" with the description inside it. A concept of huge type, or of the product shown large, may need no picture; a concept of a living world needs two or three of its layers for the sketch (`references/world.md`, section 5), not its full set.
+
+## Step 3. Sketch the three first screens
+
+Copy `../ui/assets/tokens.css`, `kit.css`, `motion.js` and this skill's `assets/landing.css` and `scene.js` into `.design/`, without reading them. A concept in pixel art reads `references/world.md`, sections 5 and 6, and `references/pictures.md`, section 6, first: one pixel size on a screen, pictures snapped, the character from a clean sprite.
+
+1. Sketch the three first screens in one file, `.design/concepts.html`, each in its own `<section class="first" data-concept>`, all in the house look (the kit's tokens as they are): the real headline and action in the product's words, the big thing at its full size with the real picture in place, the display face loaded, the main motion running (the picture breathes, the characters idle, a figure counts). A concept with nothing that lives after its entrance (huge type on the canvas) sets `data-hook="still"` on its section and says in its line where the page's life will be. Label them A, B, C and put one neutral line at the bottom edge of each: what it is, what moves, what the rest of the page would show. About 300 lines for the three, composed for 1440 by 900, no other sections. Prefix your own class names (`lp-…`): the kit owns `.app`, `.row`, `.card`, `.hero`, `.section` and others. `<body class="app">` turns the kit on.
+2. Check them from the project folder: `node <this skill's folder>/../ui/scripts/verify.mjs .design/concepts.html --widths 1440 --light none --landing --each "[data-concept]"`. Look at the shots (`each-<n>-motion-*.png`, `each-<n>-still.png`) and fix what it reports and what is broken.
+3. When daylight photographs will carry the page, add the theme choice: the same first screen once dark and once light, without labels beyond 1 and 2 (`references/finish.md`, section 3). Show the user the file with its shots (`each-<n>-still.png`, so they can look without opening it) and ask one question: A, B, C, or their own (a mix, another idea). Do not recommend one before they have looked. Write the choice into `.design/DESIGN.md`, and the user's own words into `.design/calibration.md` (one dated line per verdict, quoted).
+4. The next round follows `references/hooks.md`, section 6: nothing liked, three new concepts; something liked, narrow it one thing at a time and keep the best so far; two misses in a row, stop and show real examples blind.
 
 Do not build the page before the answer: a round of sketches costs far less than a rebuilt site.
 
-## Step 3. Plan the page
+## Step 4. Plan the page
 
-Read `references/page.md`. Add a "Sections" table to `.design/DESIGN.md` and build from it:
+Read `references/page.md` and `references/convert.md`. Add a "Sections" table to `.design/DESIGN.md` and build from it:
 
-| Section | Visitor's question | Composition | What is shown | Backdrop | Motion | Phone | Words | Link |
+| Section | Visitor's question | Composition | What is shown | Picture | Motion | Phone | Words | Link |
 |---|---|---|---|---|---|---|---|---|
 
-- "What is shown" is never empty: every section shows a real thing (a product view, a close crop, a photo, an object, the scene).
-- No two neighbouring rows share a composition; a home page uses at least four different ones.
-- "Motion" names the section's one planned motion (`references/page.md`, section 1): a scene, a demo, words, count, each, chart, assemble; plain text blocks take reveal. No section with something to show stands still.
-- "Backdrop" says what stands behind the section: a view of the product's world, or none. The same view never comes twice: each return shows another place, scale or time of that world (`references/world.md`, section 3).
-- "Phone" says how the section is rebuilt on a narrow screen where a plain stack would lose what it shows (`references/page.md`, section 10): a row of 21 cells becomes a calendar of seven, a wide object is recomposed into columns; "stack" where nothing is lost.
-- The home page stays short; the full story lives on detail pages, and "Link" names the page a block leads to.
+- The rows follow the sale of the chosen hook: its promise, its proof, how it works, the other functions as support, the objections of the passport answered, the action (`references/product.md`, section 5). They hold what `references/convert.md` asks for: the person behind it, real proof, the prices with what each includes and one honest risk reversal, the process with a sample of the result, the questions, and the action returning after each of them.
+- "What is shown" is never empty, and "Picture" names the picture that carries the section (the file, or the one still to be made). Pictures do most of the work; a drawn scene, a chart or a rebuilt screen joins them, it does not replace them.
+- No two neighbouring rows share a composition; a home page uses at least four.
+- "Motion" names one planned motion (`references/page.md`, section 1); plain text blocks take reveal. Nothing moves for decoration.
+- "Phone" says how the section is rebuilt on a narrow screen where a plain stack would lose what it shows (`references/page.md`, section 10); "stack" where nothing is lost.
+- The home page stays short; "Link" names the detail page a block leads to.
 
-Count the things shown before you build and note the count under the table. If the project has too little imagery for the plan, say so now and propose what to capture, draw or generate; do not fill the gap with text.
+Then list the pictures still missing and get them the same way as in Step 2, before you build.
 
-## Step 4. Build
+## Step 5. Build
 
-- The asset files are in `.design/` since Step 2. The page itself goes where the project keeps its pages (`index.html` in the project root when nothing says otherwise) and links them as `.design/…`. Use roles, never raw values; keep the `lp-` prefix for the page's own classes.
-- Start from `assets/starter.html` (`references/parts.md`): a working landing with every part alive, filled with an invented product. Keep the skeleton, the classes, the calls and the timing; expect to rewrite the hook, the scenes, the product views, the data, the words and the colours. Take the sections the plan names in the order the plan gives, not the starter's own set, and never its first-screen arrangement. Remove `data-example` from a block only when it shows the real product. `assets/backdrops.js` is an example to read for the kind of backdrop you need; the product's own backdrop is written for it.
-- Build the first screen in the three layers of `references/finish.md`, with the product on it as one real moment of use. Build the hook first, as its own layer: `nuScene.canvas` (or `nuScene.layers` for artwork) keeps the contract of `references/world.md` for you.
-- Then the sections, top to bottom, from the table, each with its composition's class. A product demo is live markup replayed by `nuScene.play` while it is in view.
-- On a phone the text leads and the hook stays inside the first screen as a band below it; every section takes the form its "Phone" cell names, and nothing scrolls sideways. A bottom bar repeats the main action once the hero button has scrolled away (`.cta-bar`, `nuMotion.ctaBar`).
-- One theme, dark, unless the user asks for the light one too.
+- The page goes where the project keeps its pages (`index.html` in the project root when nothing says otherwise) and links the assets as `.design/…`. `.design/brand.css` holds the display face and, when the product has one, its accent (`references/finish.md`, section 3); the house tokens stay as they are.
+- `assets/starter.html` is a catalogue of working mechanics (`references/parts.md`): the moments, the demos, the phone forms, the bottom bar. Take mechanics from it; never its look, its colours, its drawn scenes or its first screen.
+- Build the first screen of the chosen sketch, then the sections from the table, each with its composition's class.
+- On a phone the text leads and the big thing stays inside the first screen; every section takes the form its "Phone" cell names, and nothing scrolls sideways. A bottom bar repeats the main action once the hero button has scrolled away (`.cta-bar`, `nuMotion.ctaBar`).
+- One theme, the one chosen: dark by default, light when the user picked it. No switch. A header with the name or logo, a few links and the action; neighbouring sections on different surfaces (`references/page.md`, section 6).
 
-## Step 5. Check
+## Step 6. Check
 
-1. From the project folder run `node <this skill's folder>/../ui/scripts/verify.mjs <page> --landing` on each page (add `--light none` for a dark-only site). It shoots the page still and walks it in real time at 1440 and at 390; what it fails and what it warns about is listed in `references/page.md`, section 11. Fix every FAIL; at most three rounds. A concept of still art sets `data-hook="still"` on `<html>`. Then look at every `walk-*.png` yourself: something to look at on every screenful, neighbouring sections of different compositions, the hook reading on the first screen at both widths, and at 390 every label still there and readable. The check finds holes; it does not judge whether the page is good.
-2. If a browser tool is at hand, open the page: the scene runs, stops off screen and in a hidden tab, and stands still under reduced motion; every demo plays. If not, say in the hand-over that this was not checked.
-3. Run the `design-critic` agent once (without the plugin installed: a subagent given `agents/design-critic.md`). Hand it eight shots at most: `walk-1440-01`, the three motion frames, the two desktop screens that differ most, `walk-390-01` and the phone screen that was rebuilt most; with them the brief, `.design/DESIGN.md`, the calibration files and `../ui/references/exemplars/hero/twin.md` (both twins). Ask it one extra question: "What would a visitor describe an hour after seeing only the first screen?" If the honest answer is "a dark page with a screenshot", or its verdict is "sterile", go back to the hook, not to polish. Its rule-backed findings get one more round of fixes and a last verify run, on top of the three.
-4. Hand over: file paths, the shots, what was not checked. When the user gives a verdict, append their words to `.design/calibration.md`.
+1. From the project folder run `node <this skill's folder>/../ui/scripts/verify.mjs <page> --landing --light none` on each page. It shoots the page still and walks it in real time at 1440 and at 390; what it fails and warns about is listed in `references/page.md`, section 11. Fix every FAIL; at most three rounds. Then look at every `walk-*.png` and both `first-*.png` (a wide window and a small laptop) yourself: one big thing on the first screen, a picture on every screenful, no run of small things of one kind, every label readable at 390.
+2. Read every heading, lead and button aloud against `references/page.md`, section 4: a phrase from its list is rewritten, not polished. Then answer the list of `references/convert.md`, section 10, and fix every "no".
+3. If a browser tool is at hand, open the page: the motion runs, stops off screen and stands still under reduced motion; every demo plays. If not, say so in the hand-over.
+4. Run the `design-critic` agent once (without the plugin installed: a subagent given `agents/design-critic.md`). Hand it eight shots at most: `walk-1440-01`, one motion frame, three desktop screens that differ most, `walk-390-01` and the phone screen rebuilt most; with them the brief, `.design/DESIGN.md` and the calibration files. Ask it two extra questions: "What would a visitor describe an hour after seeing only the first screen?" and "What does this product do and why would one need it, judging only by the first screen?" If the honest answer is "a dark page with boxes" or "a site like any other", go back to the big thing, not to polish. Its rule-backed findings get one more round of fixes and a last verify run.
+5. Hand over: file paths, the shots, what was not checked. When the user gives a verdict, append their words to `.design/calibration.md`.
 
 ## Ten rules of this mode
 
-1. The first screen holds the hook, a headline, one sentence and one action. The hook fills most of the screen (60 to 90 %): as a backdrop, or as a stage with the headline above or inside it. An object in a column beside the text is the default layout again, whatever the object shows. Nothing stands beside the hook as an interface box: no cards, tiles or chips next to the scene. The data is drawn in the scene and the product speaks in type; when the hook is the live product, its own rows and blocks are the scene (`references/finish.md`, section 3).
-2. Every screenful has something to look at. A text-only screen is allowed once, for the questions.
-3. Show the real product many times: whole, cropped close, in use. Crop instead of shrinking: a screenshot nobody can read shows nothing.
-4. Images stay inside the page margins with a frame, or run as a deliberate full-width band; nothing is cut by the screen edge by accident.
-5. The scene moves all the time, slowly: loops of 6 to 20 seconds, drift over a minute or two. Buttons, menus and text keep the token tempos.
-6. Demos play while in view: three to five steps with real data, a pause, a replay.
-7. Neighbouring sections differ in composition (`references/page.md`).
-8. Text sits in its own zone or on an opaque panel, never straight over moving detail; contrast stays at 4.5:1.
-9. Colour and character come from the product: its screens, artwork and status colours. A product with no colours of its own yet may get up to three from its subject (soil, leaf, frost), named by role in `.design/brand.css` and offered in the concept; the main action may take the lead colour (`--cta-bg`). Behind the first screen stands the product's world, never a light effect; no decoration from outside that world: gradient blobs, glows, particles.
-10. Everything works without the scene: the poster, reduced motion, a phone.
+1. The first screen holds one big thing, a headline, one sentence and one action. The headline, with the line under it, says what the product is and why one needs it; a metaphor a visitor cannot connect to a product fails. The big thing takes most of the screen, or the headline itself is the big thing set huge. Nothing beside it competes: no cards, tiles, chips, small charts or a dashboard.
+2. Many small things of one kind read as AI-made anywhere on the page: a grid of identical icon cards, rows of thin columns, panels of one size, a row of pills holding phrases. Show one thing large, or vary the sizes so one leads.
+3. No real screens yet, no interface. Show the world, the work, the people and the result; a rebuilt screen appears lower on the page only when the product exists, at a readable size. A bot's chat is a real interface when its real messages exist: it may be rebuilt as a chat.
+4. A picture on every screenful, made or chosen for this product (`references/pictures.md`). Never people at laptops, plastic 3D blobs, or faint drawn lines standing in for a picture.
+5. The house look on every landing (`references/finish.md`, sections 3 and 4): the `ui` tokens, one theme (dark by default, light by the user's choice), monochrome chrome with one brand colour on the action and small details, Geist for text and one display face with Cyrillic for the huge headline; a header with the name or logo.
+6. The world lives on the first screen (never dimmed for the text), may return in the final call, and otherwise inside panels; the sections between stand on the plain canvas (`references/world.md`, section 4). A backdrop behind the whole page only on request, and then light without small objects. No glow, no gradient blobs, no particles, no faint lines, no drawn rails or frames. No world in flat code blocks, no glow, no gradient blobs, no particles, no faint drawn lines.
+7. Motion means something: the big thing breathes slowly, demos play while in view, a headline or a figure arrives once. Nothing pulses; not every block fades in.
+8. Words the buyer would say (`references/page.md`, section 4): plain and short, outcomes, names and numbers from the product; no phrase that would fit any competitor, no names of technologies, no costs the buyer did not ask about. Prices in plain numbers, the action in a messenger or a call before any form (`references/convert.md`).
+9. Neighbouring sections differ in composition and in surface (canvas, raised block, tinted strip) and flow into each other: no picture ends in a hard edge against the canvas, and the final call returns to the hero's world (`references/page.md`, section 6). Text stands in its own zone or on an opaque panel at a contrast of 4.5:1; a huge headline sets in two or three lines.
+10. Everything works without motion, on a phone, and before the script runs.
 
 ## Reference files
 
-- `references/hooks.md`: hook types and how to find three concepts in the product.
-- `references/finish.md`: the three layers of a first screen; no boxes on it.
-- `references/parts.md`: ready code: scenes, moments, classes, the starter page.
-- `references/world.md`: what a scene must keep, demos, scroll stops.
-- `references/page.md`: the plan, compositions, motion per section, words, the phone, the check.
-- `../ui/references/`: style, components, motion recipes, image direction, refusals.
+- `references/product.md`: reading the project, the product's passport, its hooks, the page that sells one hook.
+- `references/convert.md`: what makes a landing sell, measured: the first screen, the action, proof, price and risk, the process, words, speed, and the check.
+- `references/hooks.md`: the kinds of big thing, three concepts, what to do after the answer.
+- `references/finish.md`: what makes a first screen alive, what reads as AI, colour, light and type.
+- `references/pictures.md`: where pictures come from, how to describe them, how to place them.
+- `references/parts.md`: ready code: moments, demos, classes, the starter's mechanics.
+- `references/world.md`: motion and life: what may move, demos, scroll stops.
+- `references/page.md`: the plan, compositions, words, the phone, the check.
+- `scripts/pixels.py`: generated pixel art snapped to one grid and palette, sheets cut into sprites. `scripts/shoot.mjs`: first screens of real sites on one numbered sheet, for a blind look.
+- `../ui/references/`: components, motion recipes, image trust rules, Cyrillic type.

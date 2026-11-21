@@ -1,45 +1,58 @@
-# Finish: what makes a first screen reach
+# The first screen: alive or AI-looking
 
-Basis: a study in November 2026. One sketch (a huge figure taken from the product's data) was shown in four variants: with depth and material only, with a living scene only, with the product's details only, and with all of them. They were reviewed blind. Each single addition still read as "lacking something"; the variant with all of them was the one that reached, and its weak part was the product card.
+Basis: the blind test of nineteen real first screens (`hooks.md`), and three rounds of sketches built by this skill that were rejected as AI-looking. Every sketch of that round was called AI-looking in review.
 
-## 1. Three layers, together
+## 1. One big thing, and air around it
 
-A first screen reaches when three layers meet:
+- One thing leads: a picture, characters, huge type or the product shown large (`hooks.md`). It takes most of the screen, or the headline itself is set huge.
+- Few words: a headline of two to seven words, one sentence, one or two buttons, a short header. A wall of text reads as AI-made even beside a good photograph.
+- Air: what is not the big thing or the words is empty, or is the picture.
+- **Nothing stands beside the big thing as an interface box**: no cards, tiles, chips, small charts or panels next to it. The only raised object is the main action.
 
-1. **The idea**: the hook (`hooks.md`).
-2. **A living scene from the subject** (`world.md`): under the figure, the coming nights as one curve over a frost zone, a cursor walking to the safe day, a sprout rising there.
-3. **A place and material**: behind the text stands the product's world, drawn quietly (the backdrop, `world.md`, section 3), and the hero objects have material. Not a flat black sheet, and not a light effect.
+## 2. What reads as AI
 
-One layer alone reads as thin, whichever it is. Build all three already in the sketch, roughly.
+Every item here was named in reviews of AI-built sites, or by the user about sketches of this skill:
 
-## 2. A place and material
+- **Many small things of one kind**: a grid of icon cards, three identical feature cards, 21 thin columns, panels of one size, a dashboard, a row of pills holding phrases. The eye finds nothing to hold.
+- **An interface invented from rounded boxes**: a panel, a table and a scheme drawn for a product that has no such screens.
+- **The noise on a dark page**: a near-black page carrying an icon grid, cards or faint lines, the headline centred over them; also a purple-to-blue gradient. The dark itself is the house look (section 3), not a tell.
+- **The builder's skeleton**: the name on the left and the phone on the right, a headline, one sentence and two pill buttons beside a picture, the same on every sketch. Three looks on one skeleton read as three templates.
+- **Decoration standing in for a picture**: a backdrop of faint lines barely visible (a quiet rich backdrop is another thing: `world.md`, section 4), glows, gradient blobs, particles, a golden figure with a sheen and a shadow.
+- **Plastic pictures**: waxy 3D, perfect symmetry, everything equally sharp, stock people at laptops.
+- **Motion everywhere**: the same fade-in on every block, things that pulse.
+- **Smooth copy**: phrases joined with dashes, things in threes, "not just X but Y", a promise that fits any competitor (`page.md`, section 4).
 
-The place is a backdrop about the product (`world.md`, section 3). The material is ready as classes (`parts.md`, section 3): `.solid`, `.cast`, `.tile`, `.btn--lit`; set the hues with `--obj` and `--obj-ink`.
+Dark itself is not the problem: dark first screens with one strong picture were liked. Nor is a centred headline, nor the fact that a page was made with AI: four of the six AI-built screens in the test were liked, and one studio-built page was called AI. What matters is what the screen shows.
 
-Rules of the material:
+## 3. The house look
 
-- One hue per object, from lighter to darker. Never two hues in one object, never a rainbow.
-- Shadows are dark, never coloured. No glow around text, no neon.
-- Light comes from one side for everything on the screen (in the classes, from the top left).
-- The background is never a light effect. A coloured glow behind the hero object, a vignette, a light from above and an even dark tint were shown side by side and all rejected as generated-looking; so was the flat canvas, and so was a ruled grid of the product's calendar. What reached was the product's world itself.
-- This is material for a landing's first screen, its hero objects and the final call. App screens keep the quiet rules of the `ui` skill; rows 2 to 4 of its refusals still describe decoration there.
+A landing wears the look this plugin was made for, the same on every product: the `ui` skill's tokens as they are (the near-black canvas `--bg-0` and its raised surfaces `--bg-1` to `--bg-3`, the monochrome text greys, the light action, hairline borders), dense and precise like the best product sites, nothing decorative. In review, sketches that each wore a different look were rejected as template-like; pages came together only in the house look.
 
-## 3. The product on the first screen: a moment of use, and no boxes
+- **One theme per landing, dark or light, never both.** Dark is the default. The house light theme (`data-theme="light"`) is the other choice, and it is the user's to make: offer it when the page will be carried by daylight photographs (a local service, shops, people, places), which sit naturally on a light page and look like bright holes on a dark one. Show the chosen first screen once in each theme, blind, and build only the one picked. No theme switch on the page. 
+- **One brand colour.** Every landing has one: the product's own, or, when it has none, one taken from its world (the yellow of a work lamp, the green of a garden). It colours the action (`--cta-bg`, with `--cta-fg` at 4.5:1 on it) and small details: step numbers, a badge, a link, one highlighted word or figure, the logo mark. Never the canvas, never large fills, never a second colour. A page without it reads as an unowned template. 
 
-Three studies led here. A boxed card of label and value rows did not reach: it reads as a settings panel beside the scene. Among three other forms (the product's view drawn as shapes, its data inside the scene, one real moment of use) the moment of use was chosen. In a blind review the moment of use was chosen. Then the same moment was shown with and without interface boxes, and the screen without them was chosen: on a lit scene, tiles and cards with hairlines look like pieces of another page. That was a blind review too.
+- What changes between products is what the page shows and how: the hook, the big thing, the arrangement, the motion, the pictures. The palette and the text face stay.
+- Colour comes in with the content (the pictures, the character, the product) and with the one brand colour; the rest of the chrome stays monochrome.
+- One raised surface may carry the main object (the product at work, the character's stage, a report); the text stands on the canvas, not in boxes.
+- The product's own brand (a logo, a mascot) sits inside this look, and the header shows it: the name or logo, three or four links, the action (`.site-head`).
+- `.design/brand.css` holds the display face and the brand colour (`--brand-accent`, `--cta-bg`, `--cta-fg`); it does not override `--bg-*`, `--fg-*` or `--line-*`. Contrast for text stays at 4.5:1, over pictures too.
+- The dark of the house look is not the AI look: what read as AI on dark pages was the noise on them (section 2).
 
-So on the first screen:
+## 4. Type
 
-- **Nothing stands beside the hook as an interface box.** No cards, no tiles, no chips with outlines added next to the scene. The only raised object is the main action.
-- **When the hook is the live product, its interface is the scene.** It fills the stage at full size with the product's own content: the lessons of a week as blocks in a timetable, a conversation set large in type without chat bubbles. No window frame, no panel and no shadow around it, and nothing shrunk into a card. Both of these were liked in review; a small product widget in a box beside the copy was not.
-- **The data is drawn in the scene.** In the study: the nights as columns standing on a zero line under the curve, their dates and temperatures set as plain type under them, the day that matters as the one solid column.
-- **The product speaks in type.** One line under the action, separated by a hairline: the product's mark, a time, one or two sentences in its own words. It answers the scene's events (a message at the first frost night, another on the day planting is safe) and each message stays long enough to read, two seconds and more.
-- Under reduced motion the last message stands.
+- One **display face** for the huge headline, the same for the three concepts; the text in Geist (`--font-sans`). Unbounded, the face of the accepted landing, is the default; Geist at 700 to 800 when the headline is long.
+- When the product asks for another one (Google Fonts with Cyrillic): a heavy or wide grotesque (Russo One, Rubik at 800 and above) or a condensed face (Oswald, Roboto Condensed). Serifs and rounded faces leave the house look.
+- A huge headline sets in two or three lines in every desktop window, from a 1366 laptop to a 1920 monitor: its column is wide enough for that (about half the screen or more, 640 px at least), and its size is tied to that column, not to the window's width alone. A display face broken into one or two words a line reads as squeezed; shorten the headline or widen its column, never shrink the type to fit.
+- Check every face on «її», «ії», «дії», «Їжак» before it goes into a sketch (`../ui/references/typography-ua.md`).
+- Size: a headline of 64 to 120 px at 1440; huge type 120 to 200 px; tight line height (0.9 to 1.05) for the big sizes.
 
-Boxes with one style are right below the first screen, where the page turns into sections (`parts.md`, section 5).
+## 5. Material
 
-## 4. Before you show it
+`.solid` (a figure with a sheen) and `.cast` (a shadow under an object) read as AI decoration when used by default; they are for a user who asks for them. Shadows stay dark, never coloured; no glow around text.
 
-- All three layers are there, each from the product's own world.
-- The first screen holds together at 1440 by 900 and at about 1400 by 800: the hook is not cut (`verify.mjs --landing` shoots both: `page-1440.png` and `page-1400x800.png`).
-- Watch it for ten seconds in real time: the scene moves, numbers stay rounded, nothing collides midway.
+## 6. Before you show it
+
+- Describe the screen in one line as a visitor would. If the line is about boxes, lines or a dark page, the big thing is missing.
+- Count the small things of one kind on the screen: more than five in a row or a grid is a finding.
+- The screen holds together at 1440 by 900 and at about 1400 by 800 (`verify.mjs --landing` shoots both).
+- Watch it for ten seconds: the picture breathes, the headline has arrived, nothing collides.

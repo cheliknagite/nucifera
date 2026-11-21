@@ -51,6 +51,17 @@
 .panel { border-radius: var(--r-xl); background: linear-gradient(var(--bg-2), var(--bg-1));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 0 0 1px var(--line-2), 0 24px 40px -18px rgb(0 0 0 / .85); }
 /* every image and product view: inside the margins, a radius, a hairline */
+/* Section surfaces (references/page.md, Rhythm and surfaces): neighbours stand on different ones, so each reads as a block. */
+.block { padding: clamp(28px, 5vw, 72px) clamp(20px, 4vw, 64px); border-radius: var(--r-xl); background: var(--bg-1); box-shadow: inset 0 0 0 1px var(--line-1); }
+.block--lift { background: linear-gradient(var(--bg-2), var(--bg-1)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), inset 0 0 0 1px var(--line-2); }
+.strip { background: var(--bg-1); box-shadow: inset 0 1px 0 var(--line-1), inset 0 -1px 0 var(--line-1); }
+/* Two or three real facts under the action; the easy first step; one grade for real snapshots on the dark theme. */
+.proofline { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 0; padding: 0; list-style: none; color: var(--fg-2); font: var(--t-small); }
+.proofline b { color: var(--fg-1); font-weight: 600; }
+.send { display: flex; flex-wrap: wrap; gap: 8px; max-width: 560px; }
+.send > .field { flex: 1 1 260px; }
+.ph { filter: saturate(.86) brightness(.9) contrast(1.03); }
+[data-theme="light"] .ph { filter: none; }
 .frame { position: relative; overflow: hidden; border-radius: var(--r-xl); background: var(--bg-1); }
 .frame::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 1px var(--line-2); }
 .frame > img, .frame > video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -71,6 +82,11 @@
 .backdrop > :not(.backdrop__scene) { position: relative; z-index: 1; }
 .world { position: relative; overflow: hidden; }
 .world__layer { position: absolute; inset: 0; background: 50% 100% / cover no-repeat; }
+/* Pixel art (references/world.md, Pixel art): one file pixel per art pixel, shown at a whole scale without smoothing.
+   <img class="px" width="art width x 3" height="art height x 3">; a pixel world: .world.world--px data-px="3" with --px: 3
+   and --art-h (the layers' height in art pixels); its layers lean in whole art pixels. */
+.px, .world--px .world__layer, .world--px img, .world--px canvas { image-rendering: pixelated; }
+.world--px .world__layer { background-size: auto calc(var(--art-h, 270) * var(--px, 3) * 1px); }
 .world__layer[data-drift] { right: auto; width: 200%; background-size: 50% 100%; background-repeat: repeat-x; background-position: 0 100%; will-change: transform; }
 @keyframes nu-drift { to { transform: translate3d(-50%, 0, 0); } }
 
@@ -106,6 +122,24 @@
 .first__hook { position: relative; flex: 1 0 auto; }   /* it keeps its own height on a short screen and grows on a tall one */
 .first--backdrop > .first__hook { position: absolute; inset: 0; z-index: 0; }   /* the hook as a backdrop behind the copy */
 .first .btn--primary { width: auto; }
+
+/* ---------- pictures (references/pictures.md): the big thing is most often a picture ---------- */
+/* .pic fills its box; --pic-at keeps the subject's centre on every crop */
+.pic { position: relative; overflow: hidden; }
+.pic > img, .pic > video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pic-at, 50% 50%); }
+/* a picture behind the whole first screen; the copy stands on its calm side */
+.first--picture { position: relative; isolation: isolate; }
+.first--picture > .pic { position: absolute; inset: 0; z-index: -1; }
+/* a soft darkening only where the text stands, in the page colour */
+.pic[class*="pic--mask"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.pic--mask-left::after { background: linear-gradient(90deg, color-mix(in oklab, var(--bg-0) 82%, transparent) 0, color-mix(in oklab, var(--bg-0) 40%, transparent) 38%, transparent 62%); }
+.pic--mask-right::after { background: linear-gradient(270deg, color-mix(in oklab, var(--bg-0) 82%, transparent) 0, color-mix(in oklab, var(--bg-0) 40%, transparent) 38%, transparent 62%); }
+.pic--mask-bottom::after { background: linear-gradient(0deg, color-mix(in oklab, var(--bg-0) 85%, transparent) 0, color-mix(in oklab, var(--bg-0) 35%, transparent) 40%, transparent 65%); }
+/* the picture breathes: about 6 % over 24 seconds, there and back; still under reduced motion */
+.pic--breathe > img, .pic--breathe > video { animation: nu-breathe 24s var(--ease-move, ease-in-out) infinite alternate; transform-origin: var(--pic-at, 50% 50%); will-change: transform; }
+@keyframes nu-breathe { from { transform: scale(1); } to { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .pic--breathe > img, .pic--breathe > video { animation: none; } }
+html[data-perf="low"] .pic--breathe > img, html[data-perf="low"] .pic--breathe > video { animation: none; }
 @media (max-width: 640px) { .first .btn--primary { width: 100%; } }
 
 /* ---------- section compositions (references/page.md): neighbours never share one ---------- */

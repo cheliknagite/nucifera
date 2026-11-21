@@ -1,4 +1,4 @@
-# The page: sections, compositions, imagery, words
+# The page: sections, compositions, pictures, words
 
 Read after the user has chosen a concept (`hooks.md`). Basis: landings built with this skill and the reviews they got (October and November 2026), and measurements of about twenty strong landings.
 
@@ -6,17 +6,17 @@ Read after the user has chosen a concept (`hooks.md`). Basis: landings built wit
 
 Add a "Sections" table to `.design/DESIGN.md`, one row per section, and build from it:
 
-| Section | Visitor's question | Composition | What is shown | Backdrop | Motion | Phone | Words | Link |
+| Section | Visitor's question | Composition | What is shown | Picture | Motion | Phone | Words | Link |
 |---|---|---|---|---|---|---|---|---|
-| Hero | What is it, is it for me? | scene with headline | the hook | the product's world | scene | text first, the scene a band below | 40 | none |
-| Routine | What does it take off my hands? | comparison | by hand against the product, as a chart | none | moment: the chart fills once | 21 cells as a calendar of seven | 50 | how it works |
-| Output | What do I get? | stage | the real result at full size | a plan of that world | demo | two columns, nothing sideways | 40 | none |
+| Hero | What is it, is it for me? | first screen | the big thing | `hero.webp`: the bar at 7:40, steam, a fogged window | the picture breathes, the headline arrives | text first, the picture a band below | 30 | none |
+| Routine | What does it take off my hands? | comparison | the morning by hand against the morning with the bot | `queue.webp`: a queue at the counter | the chart fills once | the two sides stacked, labels kept | 50 | how it works |
+| Output | What do I get? | band | the cup waiting with the name on it | `ready.webp` (to be made) | reveal | the picture above the text | 30 | none |
 
 The order follows the questions a visitor asks: what is it and is it for me; what routine does it remove; what do I get; why trust it; how does it work; what does it cost and how do I try it; what else do I need to know; the final call. Merge sections that answer the same question.
 
-**Motion is planned, not left to chance.** Each section gets one motion that fits what it shows (`parts.md`, section 2): the headline's words rise (`words`), a figure counts up (`count`), tiles, cards and steps arrive one by one (`each`), a chart draws and its marks land (`chart`), an object assembles as it scrolls into view (`assemble`), a demo replays (`play`), a scene lives (`canvas`), cards answer the mouse (`.spot`). Plain text blocks such as plans and questions fade up (`nuMotion.reveal`). Kept quiet on purpose: buttons and links answer with a little light and a leaning arrow, and text is never tied to the scroll.
+**Motion is planned, not left to chance.** Each section gets one motion that fits what it shows (`parts.md`, section 2): the first picture breathes (`.pic--breathe`), the headline's words rise (`words`), a figure counts up (`count`), steps arrive one by one (`each`), a chart draws and its marks land (`chart`), a demo replays (`play`). Plain text blocks such as plans and questions fade up (`nuMotion.reveal`). Most sections need little motion: a page where every block moves reads as AI-made. Kept quiet on purpose: buttons and links answer with a little light and a leaning arrow, and text is never tied to the scroll.
 
-If the product already has a design (a signature, a face, real screens in its `.design/DESIGN.md`), the page carries it; one of the three concepts is built on it.
+If the product already has a design (a look, real screens in its `.design/DESIGN.md`), the page carries it.
 
 ## 2. Compositions
 
@@ -24,40 +24,53 @@ Pick one per section; each has a ready class in `assets/landing.css` and a worki
 
 | Composition | Class | What it is | Good for |
 |---|---|---|---|
-| Scene with headline | `.first` | the hook as a backdrop, the text in its own zone | the hero |
+| First screen | `.first`, `.first--picture` | the big thing and the words, as the chosen sketch arranged them | the hero |
 | Split, object leads | `.split` | the object takes the larger half, the text the smaller | one feature; at most twice per page |
 | Stage | `.show` | one wide object at a readable size, a heading above, one line below | the real output, a demo |
-| Close-ups | `.closeups` | two to four tiles of unequal size, each a real crop with a one-line caption | details worth zooming into; never icon cards |
+| Close-ups | `.closeups` | two to four pictures of unequal size, each a real crop with a one-line caption | details worth zooming into; never icon cards |
 | Statement | `.statement` | one number or sentence set very large, one line of support | proof, scale, a promise |
-| Steps rail | `.steps` | three to five steps along a line, each with its own small object | how it works |
+| Steps rail | `.steps` | three to five steps along a line, each with its own picture | how it works |
 | Comparison | `.compare` | by hand against the product, before against after, headed by its takeaway | the routine removed |
 | Photo band | `.band` | a real photo or illustration across the content width, text on its masked side | the world around the product |
 | Table | `.plans` | plans or specifications, labels once on the left | pricing |
 | List | `.faq` | questions or links, one open at a time | questions |
-| Final call | `.final` | an object, one sentence, one action | the end |
+| Final call | `.final` | the page's world once more (the hero's picture or the backdrop, open), a headline that asks for the action, the action group | the end; never a card holding a stray photo |
 
-## 3. Imagery: something to look at on every screen
+## 3. Pictures: something to look at on every screen
 
-- Every section shows a real thing. Scroll the plan in your head: a screenful of text and empty canvas is a hole to fill or a section to merge.
-- The product appears many times: whole, cropped close, in use, on a phone. Strong landings carry 20 to 140 images.
-- What to show, best first: the interface rebuilt as live markup; a real screenshot cropped to what matters; a photo of the real thing; the product's own artwork; an illustration made for the page; a generated image (ask first and follow `../ui/references/image-direction.md`).
-- Crop, do not shrink. A full window scaled down until its text is unreadable shows nothing; take the part that carries the point at full size.
-- Every image sits inside the page margins with a radius and a hairline, or runs as a deliberate band across the content width. Nothing is cut by the screen edge by accident, on a desktop or on a phone.
-- If the project lacks imagery for the plan, say so before building and propose what to capture, draw or generate.
+- Every section shows a real thing, and most often it is a picture (`pictures.md`). Scroll the plan in your head: a screenful of text and empty canvas is a hole to fill or a section to merge.
+- What to show, best first: a real photograph; a picture made for the page; the real product (a screenshot cropped to what matters, or live markup when it exists); a chart from real numbers. Never an interface invented for a product that has none.
+- **No screens yet**: the steps, the comparison and the stage each carry a made picture of the work itself (for a moving company: the crew at the door, the wrapped furniture in the van, the keys handed back), never a drawn panel, board or scheme. A chart stays only when its numbers are real.
+- Vary the sizes: one picture leads a section, the others are smaller. A grid of equal tiles is the AI look again.
+- Crop, do not shrink. A full window scaled down until its text is unreadable shows nothing.
+- Every picture sits inside the page margins with a radius, or runs as a deliberate band or a full-bleed screen. Nothing is cut by the screen edge by accident.
+- If the plan needs pictures the project does not have, get them before building (`SKILL.md`, Step 4).
 
 ## 4. Words
 
-- A home page: about 500 to 900 words, legal text aside. A section: a heading of three to eight words, one or two sentences, one thing shown.
+- A home page: about 300 to 750 words for a service, up to 900 for a product with several functions, legal text aside (`convert.md`, section 6). A section: a heading of three to eight words, one or two sentences, one thing shown.
 - Copy uses the product's own words; one thing has one name everywhere; one format for prices, percents and dates.
+- Words of the buyer, not of the maker: what they get and who leads them to the start, said plainly; no names of technologies, services or models (the buyer does not care what it runs on); no talk of costs the buyer did not ask about (`product.md`, section 5).
 - One example story across the site: the same client, item and numbers wherever an example appears.
 - The page says each thing once; details live on a detail page, in the product or in the terms.
+
+**Phrases that read as AI-written.** Rewrite them, do not polish them:
+
+- two halves joined with a dash ("All your team's work, on one screen" written with a dash in the middle); a dash is for a real pause in speech, rarely more than once a page;
+- things in threes ("fast, simple and reliable"), and every list of exactly three;
+- "not just X, but Y", "more than X", "X, not Y" as a slogan;
+- a promise that fits any competitor ("the future of work", "everything in one place", "a new level"), superlatives without a number;
+- a closing clause that tells the reader what to feel ("and sees what they paid for");
+- arrows and emoji in text, an exclamation mark in a heading, "seamless", "effortless", "powerful", "unlock", "elevate".
+
+ A person writes it plainer: who, what, how much, how fast, in the product's own words. Read the copy aloud: what nobody would say in a call is rewritten.
 
 ## 5. A site of several pages
 
 When the story does not fit a short home page, do not lengthen it: split it.
 
 - Home: short blocks, each a heading, two sentences, one thing shown and one link to the page that tells it in full.
-- Detail pages: one subject each (how it works, pricing, download, help). They keep the header, the scene in a smaller form (or its poster) and the same tokens.
+- Detail pages: one subject each (how it works, pricing, download, help). They keep the header, the big thing in a smaller form and the same look.
 - Questions live on the help page; the home page keeps at most the three or four that stop a visitor.
 - Every page has the main action; the header shows where the visitor is.
 
@@ -66,18 +79,22 @@ When the story does not fit a short home page, do not lengthen it: split it.
 - One idea per section; on a desktop a section fits about one screen.
 - Alternate dense and calm sections: a statement and the final call are calm screens and work between dense ones. Two calm screens in a row read as emptiness, so plans and questions share one screen instead of standing as two screens of text. No scroll-snap, no slide-by-slide scrolling.
 - One grid per section: columns do not change halfway.
-- Surfaces: the canvas, a tinted band (`--bg-1`) for a section that should stand apart, an opaque panel over the scene. Never a coloured gradient to fill emptiness.
+- **No hard seams.** A picture that fills a section, or half of the screen, never ends in a straight edge against the canvas: it fades into the page colour on its bottom and inner edges (`.pic--mask-*`), or the next section starts over its faded edge, or it sits framed inside the margins with rounded corners; below it the plain canvas takes over. In review a picture ending in a straight edge against the page was called an abrupt break.
+- **The footer is opaque**: its own surface (`--bg-1`) with a hairline on top; nothing shows through it. A footer over the backdrop was rejected in review, twice.
+- **The final call returns to the start**: the hero's world or the backdrop opens again around the last headline and the action, so the page ends where it began. A card holding a photo of a stranger is not a final.
+- **Sections are set apart by their surfaces.** One canvas from top to bottom makes the sections run together. Alternate three surfaces so that no two neighbours stand on the same one: the page colour; a raised rounded block inside the margins (`.block`, `.block--lift` for the one that matters most); a tinted strip across the full width (`.strip`). About every second section stands on a block or a strip. Never a coloured gradient to fill emptiness. In review a page on one canvas from top to bottom was felt to lack separation; the strong sites of its category all change the surface from section to section.
+- **Small made details** give a section its finish: numbers on the steps, a chip with a fact, a date and a place on a result, stars beside a real rating, all in the brand colour or the greys. Bare text and bare pictures read as unfinished.
 
 ## 7. Charts and drawings
 
-- The heading above a chart is its takeaway, in the reader's words and numbers: "The bot checks up to 68 times a day. By hand, 7." A label such as "Checks per day" says nothing; a small grey caption under the chart is not read.
+- The heading above a chart is its takeaway, in the reader's words and numbers: "On time with the queue screen: 96 orders of 100. Without it, 71." A label such as "Checks per day" says nothing; a small grey caption under the chart is not read.
 - Rows are named in the reader's terms ("You, by hand", not "Manual"); the one comparison that matters is marked; an axis needs only its ends.
 - A chart may fill once as it comes into view.
 
 ## 8. Evidence before claims
 
 - Show the proof first (a real photo, a real number with its source), then the claim that explains it.
-- A machine finding is worded as a possibility and says what to check ("possibly a repainted wing: check it with a paint gauge"), never as a verdict.
+- A machine finding is worded as a possibility and says what to check ("possibly a duplicate invoice: compare it with the one of 3 March"), never as a verdict.
 - Examples that could pass for real data are labelled ("Example").
 
 ## 9. Questions and pricing
@@ -89,7 +106,7 @@ When the story does not fit a short home page, do not lengthen it: split it.
 
 A phone page is not the desktop page squeezed into one column: a section is rebuilt wherever a plain stack would lose what it shows. These forms were chosen in a blind review of three pairs.
 
-- **The first screen: the text leads.** Headline, sentence, action; the hook stays inside the first screen as a band below them. A hook placed on top, pushing the headline down, lost the comparison.
+- **The first screen: the text leads.** Headline, sentence, action; the big thing stays inside the first screen, a picture as a band below them or behind them. A picture placed on top, pushing the headline down, lost the comparison.
 - **A big figure is never alone on a line.** There it reads as a stray number. It makes one phrase with its caption on one row: the figure large, the words beside it ("9 days until tomatoes can go out").
 - **A chart or a comparison keeps its labels.** A row of 21 cells becomes a calendar, three weeks of seven, dates and icons kept; it does not become 21 thin strips with the labels hidden. Hiding labels to make a thing fit is the sign to rebuild it.
 - **A wide object is recomposed into the column** (a plan, a board, a table): fewer columns, the same parts at a readable size. Never a strip that scrolls sideways: half of it is off the screen and nobody looks for the rest.
@@ -101,5 +118,6 @@ A phone page is not the desktop page squeezed into one column: a section is rebu
 `verify.mjs --landing` walks the page screen by screen in real time, at 1440 and at 390.
 
 - It fails: a nearly empty screen; two sparse screens in a row, or more than a third of the screens thin (detail on under a fifth of them); a first screen where nothing moves after its entrance; more than 1,500 words; a block still marked `data-example`; a script error; at 390, a page that scrolls sideways.
+- It also shoots the first screen in a wide window and in a small laptop one (`first-1920x940.png`, `first-1366x700.png`) and warns when the picture there is cropped to less than about 60 % of itself or the headline breaks into four lines. It warns about what reads as AI: no big thing on the first screen (no picture over a third of it and no headline of 110 px or more); a row or grid of six or more small things of one kind on the first screen; headings, leads and buttons with a dash joining two halves, and "not just ... but".
 - It warns about: one sparse screen, a stretch with no words, media cut by an edge, stretched images, a small fixed element over text, more than 1,000 words, questions that can stay open together; at 390, text that runs off the side or is cut short, text under 13px, a button too small for a finger.
 - Then the critic's landing pass (`agents/design-critic.md`).

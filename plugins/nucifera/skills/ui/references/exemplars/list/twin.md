@@ -1,6 +1,6 @@
 # Generic twin: list
 
-How a default AI generator builds a catalogue or results screen with the same content (usernames on auction, service status, a changelog, used cars):
+How a default AI generator builds a catalogue or results screen with the same content (usernames on auction, service status, a changelog, second-hand goods):
 
 - A hero band first: centred H1 with one word in gradient text ("Discover **Premium** Usernames"), a 14px grey subtitle, a large search field with a glowing violet focus ring.
 - A row of 6-8 filter pills with emoji or icons that runs off the screen edge; the first pill filled violet.
