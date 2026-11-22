@@ -29,7 +29,7 @@ Read in Step 2 for the first screen and in Step 4 for the plan; Step 6 goes thro
 
 ## 4. Price and risk
 
-- Prices as plain numbers, each with what it includes: hidden prices make visitors leave. Plain rows or a plain table in the house look, at a readable size.
+- Prices as plain numbers, each with what it includes: hidden prices make visitors leave. Plain rows or a plain table in the house look, at a readable size. When the brief says the page carries no price, it carries no talk of price either (`product.md`, section 6): this section is skipped.
 - One specific, honest risk reversal next to the action ("you pay after the check", "the deposit is part of the price"). Guarantees raise the wish to buy most where trust is not yet earned.
 
 ## 5. Show the work

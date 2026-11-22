@@ -48,9 +48,10 @@ Pick one per section; each has a ready class in `assets/landing.css` and a worki
 
 ## 4. Words
 
-- A home page: about 300 to 750 words for a service, up to 900 for a product with several functions, legal text aside (`convert.md`, section 6). A section: a heading of three to eight words, one or two sentences, one thing shown.
+- **Written for someone who sees the product for the first time.** A section says, in this order: for whom it is (a short overline: "for your clients", "for the director"), what it is (a heading of three to eight words), who does it and what it gives (one to three plain sentences), and shows one thing. Copy written as if the reader already knew the product is the commonest fault of a page that looks finished. In review a page the critic had called alive was unclear to its owner: for whom each section is, what it is, who does it.
+- Count words by the section, not by the page: about 40 to 90 a section. A service page of six sections comes to 300 to 750 words (`convert.md`, section 6); a product with a dozen sections may pass a thousand, and that is right when each section explains itself.
 - Copy uses the product's own words; one thing has one name everywhere; one format for prices, percents and dates.
-- Words of the buyer, not of the maker: what they get and who leads them to the start, said plainly; no names of technologies, services or models (the buyer does not care what it runs on); no talk of costs the buyer did not ask about (`product.md`, section 5).
+- Words of the buyer, not of the maker: what they get and who leads them to the start, said plainly; no names of technologies, services or models (the buyer does not care what it runs on); no talk of costs the buyer did not ask about (`product.md`, section 6).
 - One example story across the site: the same client, item and numbers wherever an example appears.
 - The page says each thing once; details live on a detail page, in the product or in the terms.
 

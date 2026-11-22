@@ -23,7 +23,7 @@ Two kinds may combine (huge type over a picture is the usual one), but one leads
 
 ## 3. Find three concepts in the product
 
-1. Start from the three hooks of the passport (`product.md`, section 3): each concept sells one of them. For each, list what in the product's world could show it: places, people at work, objects, the moment the product is used, the result, the thing it saves the user from.
+1. Start from the hook and the signature the user chose (`product.md`, sections 2 to 5): all three concepts show them. List what in the product's world could carry them: places, people at work, objects, the moment the product is used, the result, the thing it saves the user from.
 2. For each ask: could this alone fill a screen, show the hook and be remembered?
 3. Pick three concepts that differ in **three ways at once**, all in the house look (`finish.md`, section 3):
    - the kind of big thing (from the table above);

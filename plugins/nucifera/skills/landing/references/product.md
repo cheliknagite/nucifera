@@ -13,7 +13,7 @@ Read in this order and stop when the passport is full (about fifteen files; read
 
 From the code take only what names the product's abilities (a bot's commands, routes, a list of features). Never open files whose names hold key, token, secret, credential or `.env`.
 
-When the folder says little (one sentence of an idea, code without descriptions, a product not built yet), read section 6 before you write the passport.
+When the folder says little (one sentence of an idea, code without descriptions, a product not built yet), read section 7 before you write the passport.
 
 ## 2. The passport
 
@@ -31,32 +31,52 @@ Write it at the top of `.design/DESIGN.md`, in the user's language (so is the re
 - **The action**: what the page asks for and what the buyer gets by doing it.
 - **Unknown**: what the folder did not say.
 
-Show the passport to the user before the concepts, in the user's language, short and in plain words. Ask about facts only: is this right, is anything missing? Add at most three questions for the unknown lines (five when the project says little, section 6). A wrong fact here costs a whole round of sketches later; a taste question here is answered better by the sketches.
+Show the passport to the user before the concepts, in the user's language, short and in plain words. About the passport ask facts only: is this right, is anything missing? Add at most three questions for the unknown lines (five when the project says little, section 7). A wrong fact here costs a whole round of sketches later.
+
+Then two choices that are the user's to make, each with ready answers and "your own" (with a tool for questions with options, through it; otherwise numbered, so the user can reply "1b, 2c"):
+
+1. **What matters most to the buyer?** Three or four candidates from section 3, each one plain line. The user knows their buyers; a hook derived from the list of functions has led a whole page the wrong way. In review a page led with its main function; its owner turned it round to what the buyers gain in the eyes of their own clients.
+2. **What will this page's signature be?** Five short ideas from section 4, each one line. When the user has pages they love, ask which and show what the signature of each is.
+
+The user may answer "you choose": then choose, say what you chose in one line, and go on.
 
 ## 3. Hooks: the one point a concept sells
 
-A hook is one true point of the product strong enough to carry the page by itself. Find four or five, then keep the three that differ most, and write them into `.design/DESIGN.md` under the passport. They are not put to the user in Step 1: the user meets them in the sketches and chooses there. A good hook is:
+A hook is one true point of the product strong enough to carry the page by itself. Find four or five, keep the three or four that differ most, write them into `.design/DESIGN.md` under the passport, and put them to the user as the first choice of the passport stop (section 2). The one the user picks is the page's hook. A good hook is:
 
 - true and specific: it would not fit a competitor word for word;
 - felt in the pain written in the passport;
 - showable as one big thing on the first screen: a picture, a moment, a number, the product at work;
 - provable lower on the page.
 
-Where hooks hide: the main function done for the buyer; the moment of value with its time or number; the control the buyer gets; what changes for them; the pain that goes away.
+Where hooks hide: what the buyer gains in the eyes of their own clients (their name, their look, trust in them); the main function done for the buyer; the moment of value with its time or number; the control the buyer gets; what changes for them; the pain that goes away. A buyer often values what they will look like and keep over what the product automates.
 
 Example, a garden forecast app: (a) "know the night of the frost two days ahead", the moment of value; (b) "water only when the rain will not", the time and money saved; (c) "what to plant this week, for your region", the main function.
 
-## 4. From a hook to a concept
+## 4. The signature: the one invention a page is remembered by
 
-Each of the three concepts stands on a different hook:
+Rules remove what is bad; they do not make a page loved. The pages that were loved each had one invention of their own, tied to their product, and it was the user's idea or the user's pick. In review a page built without its owner's idea came out correct and ordinary. So the skill offers ideas and the user chooses or brings their own.
 
-- **The headline sells the hook** in the buyer's words and, with the line under it, says at once what the product is. A headline a visitor cannot connect to a product fails, however beautiful.
-- **The big thing shows the hook** (`hooks.md`, section 2).
-- **The arrangement follows from the hook** and differs across the three (`hooks.md`, section 3); the look is the house look for all three (`finish.md`, section 3).
+A signature is:
 
-The sketch's neutral line names its hook first.
+- one thing, not a set: a character who does the product's work, a place the page lives in, a mechanic the visitor sets in motion, an object that changes as the page goes on;
+- about this product: moved to another product it would mean nothing;
+- alive: it does something on the first screen and returns lower on the page (in the sections, in the final call);
+- buildable with what there is: say in its line what it needs (pictures, a short film, code).
 
-## 5. The page sells the chosen hook
+Offer five that differ in kind, one line each, none of them a look ("dark with a glow" is not a signature) and none taken from another product's page. The big thing of the first screen (`hooks.md`, section 2) usually is the signature or carries it.
+
+## 5. From the hook and the signature to three concepts
+
+The three concepts show the **same** chosen hook with the chosen signature in three different ways, so the user compares how it is shown, not what is said:
+
+- **The headline sells the hook** in the buyer's words and, with the line under it, says at once what the product is. A headline a visitor cannot connect to a product fails, however beautiful. The three may word it differently.
+- **The big thing carries the signature** (`hooks.md`, section 2).
+- **The arrangement and the motion differ across the three** (`hooks.md`, section 3); the look is the house look for all three (`finish.md`, section 3).
+
+When the user answered "you choose" to both questions, the three concepts may stand on three different hooks and signatures, and each sketch's neutral line names its own.
+
+## 6. The page sells the chosen hook
 
 After the choice, the hook leads the whole page:
 
@@ -65,8 +85,12 @@ After the choice, the hook leads the whole page:
 - the other functions follow as support, then the objections of the passport, answered, then the action;
 - in the "Sections" table every row does one part of that sale, and none is there only because landings usually have one;
 - the words are the buyer's: outcomes and their own nouns; no names of technologies, no talk of costs the buyer did not ask about; who makes it and who leads them to the start is said plainly. 
+- **Automation is a helper.** When the people who will use the product are the buyer's own staff, a bot or a robot is shown helping them, never replacing them: a page that seems to replace a buyer's people loses the buyer. 
+- **"No price" means no talk of price**: no figure, no "ask for the price" button, no sentence about how the price is set. The selling rules about prices (`convert.md`, section 4) apply only when the brief wants prices on the page.
+- **The maker as they present themselves elsewhere.** Before asking for a name or a photo, look at the maker's earlier pages and follow them; when those say nothing about the maker, neither does this one.
+- **A stand-in looks like a stand-in**: "Your name", "your-company.com", "@your_bot". Never a plausible invented company or person: it reads as a real client.
 
-## 6. When the project says little
+## 7. When the project says little
 
 An empty folder and one sentence of an idea, code without descriptions, a product that does not exist yet. Do not leave the passport half empty and do not ask open questions ("who is your buyer and what is their pain?"): a user corrects a draft far faster than they fill a blank.
 
