@@ -45,13 +45,15 @@ What to look for when a picture is chosen or made, so it does not look made by A
 
 ## 5. Checking a picture
 
+Before the build, not after: is there a colour in it that the brand does not have? Generators pull night and dusk into violet and purple. `python <this skill's folder>/scripts/pixels.py hue <file>` says how much of a picture lies in a band of hues (violet by default) and, given an output file, turns that band toward a hue of the brand; look at reds and skin afterwards, they must stay. In every description of a picture say which colours are not wanted.
+
 At full size, at 200 % and mirrored: hands and faces, text and logos (none should appear), symmetry of objects, light and shadows that agree, surfaces that are not waxy, details not all equally sharp, no teal-and-orange grade, no glossy floor reflection. A picture that fails is made again, not hidden by a mask. The full list for real objects is in `../ui/references/image-direction.md`.
 
 ## 6. Pixel art from a generator
 
 Generators draw pixel art on a grid of their own, often fractional (5.73 screen pixels to an art pixel), with soft edges, and every picture on a grid of a different size. Shown as it comes, it looks glued together next to sprites and code. Before use, with `scripts/pixels.py` (Python with Pillow and numpy):
 
-1. `python <this skill's folder>/scripts/pixels.py grid <file>`: the step and the art size. A weak fit, or a step under 3, means the file was resized or saved small: get the full-size original, never snap a thumbnail.
+1. `python <this skill's folder>/scripts/pixels.py grid <file>`: the step and the art size, and half of that step: when fine detail (hair, thin lines) is lost after snapping, snap at the half step and compare the two by eye. A weak fit, or a step under 3, means the file was resized or saved small: get the full-size original, never snap a thumbnail.
 2. `pixels.py snap <in> <out.png>`: one file pixel per art pixel, one colour per cell. `--key auto` makes a flat background transparent; `--palette <file or hex list>` maps the picture onto the set's palette, so pictures made on different days still belong together.
 3. A sheet of poses: `pixels.py cut <sheet.png> <dir> --cells 3x2` for a sheet laid out in cells (without `--cells`, by the empty space between figures). Look at every sprite at x4: a beam, a glow or a bit of a neighbour left in it is cleaned by hand, or the pose is made again.
 

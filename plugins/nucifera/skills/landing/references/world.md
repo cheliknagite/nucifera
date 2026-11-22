@@ -84,6 +84,8 @@ Rare. Four to seven stops, each with one panel; `nuScene.stops(panels, onMove)` 
 
 Body text and headings after their entrance, prices and results, navigation. No floating decoration, no pulsing indicators.
 
+**Motion only adds.** What matters most on a screen (the headline, a conclusion, a price, the action) is whole and readable before, during and after any motion. Nothing important pales, hides or waits for an animation to finish: a visitor who glances, and a screenshot taken at any moment, see a finished screen. A conclusion that faded while figures counted up was taken for a broken page. 
+
 ## 11. Check
 
 `verify.mjs --landing` fails a first screen where nothing moves once its entrance is over; a still concept says so with `data-hook="still"` (on its `<section>` in a sketch, on `<html>` on a page) and finds its life lower on the page. It warns about pixel art at a fractional scale or at different scales on one screen. By eye: motion resumes when you come back to the tab and stops off screen; under reduced motion one still frame and all content.

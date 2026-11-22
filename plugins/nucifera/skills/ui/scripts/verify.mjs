@@ -152,7 +152,7 @@ const PIX = `window.nuPix = async (b64, key) => {
 const DOMPROBE = `(() => {
   /* a phone zooms out to fit a page wider than itself, and innerWidth grows with it: the layout width is the phone's real one */
   const root = document.documentElement, phone = root.clientWidth < 700, vw = phone ? root.clientWidth : innerWidth, vh = phone ? root.clientHeight : innerHeight;
-  const o = { words: 0, objects: 0, cut: [], stretched: [], floating: [], wide: 0, off: [], small: [], taps: [] };
+  const o = { words: 0, objects: 0, cut: [], stretched: [], floating: [], labels: [], wide: 0, off: [], small: [], taps: [] };
   const add = (list, s) => { if (list.length < 4 && !list.includes(s)) list.push(s); };
   if (phone) { const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth); if (sw > vw + 2) o.wide = sw; }
   const vis = r => r.width > 0 && r.height > 0 && r.bottom > 4 && r.top < vh - 4 && r.right > 0 && r.left < vw;
@@ -186,6 +186,13 @@ const DOMPROBE = `(() => {
     if (r.top <= 1 || r.bottom >= vh - 1) continue;
     for (const fx of [.2, .5, .8]) { const under = document.elementsFromPoint(r.left + r.width * fx, r.top + r.height / 2).find(u => u !== el && !el.contains(u) && !u.contains(el) && hasText(u));
       if (under) { o.floating.push(sel(el) + ' lies over ' + sel(under)); break; } } }
+  /* a label set over a picture by position (a reading on a photo, a tag) that has slid onto other words */
+  for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el);
+    if (cs.position !== 'absolute' || cs.visibility === 'hidden' || +cs.opacity < .3 || cs.display === 'none' || !hasText(el)) continue;
+    const r = el.getBoundingClientRect(); if (!vis(r) || r.width * r.height > vw * vh * .08) continue;
+    for (const [fx, fy] of [[.15, .5], [.5, .5], [.85, .5]]) { const under = document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy).find(u => u !== el && !el.contains(u) && !u.contains(el) && hasText(u) && getComputedStyle(u).position !== 'absolute');
+      if (under) { o.labels.push(sel(el) + ' lies over the words of ' + sel(under)); break; } } }
+  o.labels = [...new Set(o.labels)].slice(0, 4);
   return o;
 })()`;
 /* the first screen of a landing: how big its biggest picture and its biggest headline are, and runs of small things of one kind */
@@ -293,6 +300,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         dom.stretched.forEach(c => warn(`stretched image: ${c}`));
         if (f) pxScales(f.px, `at ${w}px`).forEach(warn);
         dom.floating.forEach(c => warn(`at ${w}px a fixed element covers text: ${c}`));
+        dom.labels.forEach(c => warn(`at ${w}px a label placed over a picture covers text: ${c}; keep the picture and its labels in one wrapper sized to the picture`));
         /* the phone's own faults (references/page.md, On a phone) */
         if (dom.wide && !res.wide) { res.wide = dom.wide; (landing ? res.fail : res.warn).push(`the page scrolls sideways at ${w}px (it is ${dom.wide}px wide): something is wider than the phone; recompose it into the column`); }
         dom.off.forEach(c => warn(`text does not fit at ${w}px: ${c}`));
@@ -388,8 +396,10 @@ if (!screens.length) {
     const details = (src.match(/<details\b/gi) || []).length, named = (src.match(/<details\b[^>]*\bname\s*=/gi) || []).length;
     report.page = { words, details, namedDetails: named };
     const landing = args.includes('--landing');
-    if (landing && words > 1500) report.pageFail.push(`${words} words on the page: a home page reads in about 500 to 900; cut it or move the details to their own pages (landing skill, references/page.md)`);
-    else if (words > 1000) report.pageWarn.push(`${words} words on the page: keep the most valuable, about 500 to 900 on a home page (landing skill, references/page.md)`);
+    /* words are counted by the section (landing skill, references/page.md, Words): a page of many sections may be long when each explains itself */
+    const nsec = Math.max(1, (src.match(/<section\b/gi) || []).length, (src.match(/<h2\b/gi) || []).length + 1), per = Math.round(words / nsec);   /* a section is a <section> or a second-level heading */
+    if (landing && per > 160) report.pageFail.push(`${words} words in ${nsec} sections, about ${per} a section: a section reads in 40 to 90; cut, or move the details to their own pages (landing skill, references/page.md)`);
+    else if (per > 110 && words > 600) report.pageWarn.push(`${words} words in ${nsec} sections, about ${per} a section: keep a section to 40 to 90 words (landing skill, references/page.md)`);
     const examples = [...src.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/<[a-z][^>]*\sdata-example(?:="([^"]*)")?/gi)].map(m => m[1] || 'block');
     if (landing && examples.length) report.pageFail.push(`${examples.length} blocks still show the starter's example product (data-example: ${[...new Set(examples)].slice(0, 6).join(', ')}): fill them with the real product and remove the attribute, or delete them`);
     if (details >= 3 && named < details) report.pageWarn.push('the questions can stay open together: give their <details> one shared name, one answer at a time');

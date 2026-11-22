@@ -85,6 +85,7 @@ When the story does not fit a short home page, do not lengthen it: split it.
 - **The final call returns to the start**: the hero's world or the backdrop opens again around the last headline and the action, so the page ends where it began. A card holding a photo of a stranger is not a final.
 - **Sections are set apart by their surfaces.** One canvas from top to bottom makes the sections run together. Alternate three surfaces so that no two neighbours stand on the same one: the page colour; a raised rounded block inside the margins (`.block`, `.block--lift` for the one that matters most); a tinted strip across the full width (`.strip`). About every second section stands on a block or a strip. Never a coloured gradient to fill emptiness. In review a page on one canvas from top to bottom was felt to lack separation; the strong sites of its category all change the surface from section to section.
 - **Small made details** give a section its finish: numbers on the steps, a chip with a fact, a date and a place on a result, stars beside a real rating, all in the brand colour or the greys. Bare text and bare pictures read as unfinished.
+- **Labels over a picture** (a reading on a photo, a tag, a pointer) live in one wrapper with the picture, sized exactly to the picture, and are placed in per cent of that wrapper. Placed against a larger box (the figure with its caption), they slide onto the words as the width changes.
 
 ## 7. Charts and drawings
 
@@ -119,6 +120,7 @@ A phone page is not the desktop page squeezed into one column: a section is rebu
 `verify.mjs --landing` walks the page screen by screen in real time, at 1440 and at 390.
 
 - It fails: a nearly empty screen; two sparse screens in a row, or more than a third of the screens thin (detail on under a fifth of them); a first screen where nothing moves after its entrance; more than 1,500 words; a block still marked `data-example`; a script error; at 390, a page that scrolls sideways.
+- It counts words by the section (a `<section>` or a second-level heading) and warns above about 110 a section; it warns when a label placed over a picture lies on other words.
 - It also shoots the first screen in a wide window and in a small laptop one (`first-1920x940.png`, `first-1366x700.png`) and warns when the picture there is cropped to less than about 60 % of itself or the headline breaks into four lines. It warns about what reads as AI: no big thing on the first screen (no picture over a third of it and no headline of 110 px or more); a row or grid of six or more small things of one kind on the first screen; headings, leads and buttons with a dash joining two halves, and "not just ... but".
 - It warns about: one sparse screen, a stretch with no words, media cut by an edge, stretched images, a small fixed element over text, more than 1,000 words, questions that can stay open together; at 390, text that runs off the side or is cut short, text under 13px, a button too small for a finger.
 - Then the critic's landing pass (`agents/design-critic.md`).

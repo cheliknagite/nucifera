@@ -6,6 +6,10 @@ the grid, takes one colour per cell, and can cut a sheet into sprites.
 
   python pixels.py grid  <in>                       the art grid: step and size in art pixels
   python pixels.py snap  <in> <out.png> [options]   one file pixel per art pixel
+  python pixels.py hue   <in> [<out>] [--from 248 --to 322 --toward 222 --sat 0.35]
+                        a colour the brand does not have (generators pull night scenes into violet): without <out>,
+                        says how much of the picture lies in that band of hues; with it, turns that band toward
+                        another hue and takes most of its colour away, leaving the rest as it is
   python pixels.py cut   <in.png> <out dir> [--cells 3x2] [--min 40] [--gap 1]   a snapped sheet on a transparent background, cut into sprites
                         (--cells: a sheet laid out as equal cells; without it, by the empty space between figures)
 
@@ -116,16 +120,34 @@ def palette_of(arg):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ('grid', 'snap', 'cut'):
+    if len(argv) < 2 or argv[0] not in ('grid', 'snap', 'cut', 'hue'):
         print(__doc__); return 2
     cmd, src = argv[0], argv[1]
     opt = lambda name, d=None: argv[argv.index('--' + name) + 1] if '--' + name in argv else d
+    if cmd == 'hue':
+        im = Image.open(src); alpha = im.getchannel('A') if im.mode in ('RGBA', 'LA') else None
+        hsv = np.asarray(im.convert('RGB').convert('HSV')).astype(np.float32) / 255
+        h, s, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+        lo, hi, to, sat = float(opt('from', 248)) / 360, float(opt('to', 322)) / 360, float(opt('toward', 222)) / 360, float(opt('sat', 0.35))
+        edge = 12 / 360
+        w = np.clip(np.minimum((h - lo) / edge, (hi - h) / edge), 0, 1) * np.clip((s - .12) / .1, 0, 1) * np.clip((v - .08) / .08, 0, 1)
+        out = argv[2] if len(argv) > 2 and not argv[2].startswith('--') else None
+        share = float((w > .5).mean()) * 100
+        print(f'{share:.1f} % of the picture lies between {lo * 360:.0f} and {hi * 360:.0f} degrees of hue' + ('' if share < 3 or out else ': a foreign colour if the brand does not have it'))
+        if not out: return 0
+        hsv2 = np.stack([h * (1 - w) + to * w, s * (1 - w * (1 - sat)), v], -1)
+        res = Image.fromarray((hsv2 * 255).round().astype(np.uint8), 'HSV').convert('RGB')
+        if alpha is not None: res.putalpha(alpha)
+        res.save(out); print(f'{out}: that band turned toward {to * 360:.0f} degrees; look at reds and skin, which must stay as they were')
+        return 0
+
     a = load(src)
 
     if cmd == 'grid':
         sx, ox, sy, oy, q = grid(a)
         nx, ny = len(edges(a.shape[1], sx, ox)) - 1, len(edges(a.shape[0], sy, oy)) - 1
         print(f'step {sx:.3f} x {sy:.3f} px, first edge at {ox:.2f}, {oy:.2f}; art size {nx} x {ny}; fit {q:.2f}')
+        print(f'  half of it: step {sx / 2:.3f} px, art size {nx * 2} x {ny * 2}. If fine detail (hair, thin lines) is lost after "snap", snap again with --step {sx / 2:.3f} and compare the two by eye')
         for w in doubts(sx, q): print('  ' + w)
         return 0
 
