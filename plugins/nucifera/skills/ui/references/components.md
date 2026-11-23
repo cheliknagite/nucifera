@@ -18,6 +18,7 @@ Compose screens from these. When a screen needs something new, add a component t
 | Rows | `.rows` > `.row` | lists of results, settings, history | thumb or `.row__mark` (an initial, an icon), title (2 lines max), meta, aside value; `.tap` on a row that opens something; hairline separators; a status only when it is not the usual one |
 | Stat | `.stat` | a number as the object (score, total, count) | big number + unit + label |
 | Key-value | `.kv` > `.kv__row`, `.kv__total` | specs, receipts, summaries, details | a plain list on the canvas: label left in `--fg-2`, value right; no box, no grid of cells; totals in `.price` |
+| Board | `.board` > (`.board__k` + `.board__v`), `.board__wide` | a summary a person scans: the facts of an order, a request, a profile | two columns, the label above its value in `--fg-2` 14px, the value 16px; a long value spans both columns with `.board__wide`; settings left at their defaults are not shown |
 | Section head | `.section-head` | title of a list block with an action on the right | action is a ghost button with a 44px area |
 | Glass bar | `.glassbar` | sticky header or filter bar | counts toward the two-glass limit |
 | Time | `.t-time` | timestamps only | 13px; all other secondary text is 14px |

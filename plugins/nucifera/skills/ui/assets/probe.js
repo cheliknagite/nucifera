@@ -9,7 +9,9 @@
   await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
   await new Promise(r => setTimeout(r, 300));
 
-  const parse = c => { const m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const parse = c => { if (!c) return null; let m = c.match(/rgba?\(([^)]+)\)/), k = 1;
+    if (!m) { m = c.match(/color\(srgb\s+([^)]+)\)/); k = 255; }   /* what color-mix() computes to */
+    if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0] * k, g: p[1] * k, b: p[2] * k, a: p.length > 3 ? p[3] : 1 }; };
   const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const lum = c => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
   const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
@@ -80,8 +82,9 @@
         if (el.matches('h1, h2, h3') && w > 650) W(`heading weight ${w} > 600: ${sel(el)}`);
         if (el.matches('h1, h2, h3') && /^(uk|ru|be|bg)/.test(lang)) { const lh = parseFloat(cs.lineHeight) / px; if (lh < 1.12) F(`Cyrillic heading line-height ${lh.toFixed(2)} < 1.15: ${sel(el)}`); }
         const bg = effBg(el);
-        if (!bg.img) {
-          const fg = parse(cs.color); const k = ratio(blend(fg, bg), bg);
+        const fg = parse(cs.color);
+        if (!bg.img && fg) {
+          const k = ratio(blend(fg, bg), bg);
           const need = (px >= 24 || (px >= 18.66 && w >= 600)) ? 3 : 4.5;
           minContrast = Math.min(minContrast, +k.toFixed(2));
           if (k < need) F(`contrast ${k.toFixed(2)} < ${need}: ${sel(el)} «${txt(el)}»`);

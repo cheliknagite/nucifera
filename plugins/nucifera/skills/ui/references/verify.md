@@ -5,7 +5,7 @@ Code measures geometry and colour; a separate critic judges hierarchy from image
 ## 1. Measure with code
 
 ```
-node <skill-dir>/scripts/verify.mjs .design/<file>.html [--widths 360,390,430] [--light 390]
+node <skill-dir>/scripts/verify.mjs .design/<file>.html [--widths 360,390,430] [--light 390 | --light none]
 ```
 
 - Needs Chrome, Edge or Chromium installed (no npm packages). Without a browser: hand over with "PIXELS UNVERIFIED".

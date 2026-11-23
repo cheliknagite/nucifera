@@ -34,6 +34,8 @@ In the same message, two choices that are the user's, each with ready answers an
 1. **What do people do here most often?** Three or four candidates from the passport, one plain line each, without a recommendation: the user knows how the product is used; the list of functions does not say it.
 2. **What will the screen be remembered by?** Its signature (`references/signature-moves.md`): first "keep the current one" when the screen has one, then five ideas of different kinds, one of the options marked as the one you would choose (it may be the current one). An idea that needs data or work the product may not have says so in its line. When the user has screens they love, ask which and name the signature of each.
 
+The user's answers to the choices go into `.design/DESIGN.md`; their verdicts on what you show go, quoted, into `.design/calibration.md`.
+
 End your turn there and wait: one stop for the passport and both choices. The user may answer "you choose": then choose, say what in one line, and go on. For several screens the passport covers the product once and each screen in one line of the map (section 4); the signature is chosen once for the product.
 
 ## 3. The idea first, then the key screen, then narrowing
@@ -44,12 +46,14 @@ End your turn there and wait: one stop for the passport and both choices. The us
 - What in the product's own world shows the state the user cares about?
 - Would a person describe the screen in one line an hour later?
 
-**A redo starts from the facts, not from the old picture.** An existing design description that fixes sizes, surfaces and components is a picture, and rebuilding from it gives the same picture. For a redo take from it only the facts of the product and the user's decisions about content; the look starts again from the general traits of the user's taste (their calibration, the screens they picked) and your own idea. Do not open the old mockups. 
+**A redo starts from the facts, not from the old picture.** An existing design description that fixes sizes, surfaces and components is a picture, and rebuilding from it gives the same picture. For a redo take from it only the facts of the product and the user's decisions about content (what the screen holds, in what words); decisions about the look do not carry over. The look starts again from the general traits of the user's taste (their calibration, the screens they picked) and your own idea. Do not open the old mockups; when you have already read them in this session, hand the first design to a fresh subagent that gets the facts and the traits and nothing else.
+
+A full redo opens with one question, with ready answers: is the look tired, or the content, or both? When the look is tired, make the blind sheet of real apps (point 5) **before** the first design, not after two misses. 
 
 For a new product or a new kind of screen, do not build the whole set at once.
 
 1. Pick the **key screen**: the one where the thing people do most often happens (the user's answer to the first choice).
-2. Read the two exemplar cards for this kind of screen and write the transfer note first (`SKILL.md`, section 1). Then build the key screen as one committed design with its idea, or two or three designs that differ in the **idea** (what the screen is), never three placements of the same parts. On the same real data; the kit gives the mechanics (touch sizes, the frame, the native controls), not the composition. Label several A, B, C and show them without saying which you prefer; with one design, show two or three screens of it so the idea can be judged as a system.
+2. Read the two exemplar cards for this kind of screen and write the transfer note first (`SKILL.md`, section 1). Then build the key screen as one committed design with its idea, or two or three designs that differ in the **idea** (what the screen is), never three placements of the same parts. On the same real data; the kit gives the mechanics (touch sizes, the frame, the native controls), not the composition. Label several A, B, C and show them without saying which you prefer; with one design, show two or three screens of it so the idea can be judged as a system. What is shown for a choice may stand still and is not sent to the critic; after the choice come the hard data for the chosen design (section 5), its motion, and the critic before hand-over.
 3. End your turn and wait. The user picks, mixes, or rejects all. Write the choice into `.design/DESIGN.md` and the user's words into `.design/calibration.md` (one dated line per verdict, quoted).
 4. **Something liked**: keep everything that was liked and change one thing at a time, two or three variants of only that thing. `.design/DESIGN.md` names the best version so far; a note on one fault removes that fault and nothing else.
 5. **Two misses in a row**, the user cannot put it into words, or the look itself no longer appeals: stop building and look at real screens together. Shoot the store pages of ten to twelve real apps of different characters (their screenshot strips; `../landing/scripts/shoot.mjs` takes any address), cut the strips onto one numbered sheet, and ask which are close and what in them. Then write what the picked ones share and what the unpicked ones share into `.design/calibration.md`: that is the brief for the next design.
@@ -76,6 +80,8 @@ A screen that works only with tidy sample data fails in use. Build each screen o
 - zero, one, and a hundred items;
 - a missing photo, a missing optional field;
 - the largest number with its unit and the smallest.
+
+Long content folds, it does not grow: what does not fit becomes one counted line ("12 more conditions") that opens the full list, and the large line keeps its size by saying less ("3 body types" instead of their names).
 
 ## 6. The cold user
 
