@@ -36,15 +36,23 @@ In the same message, two choices that are the user's, each with ready answers an
 
 End your turn there and wait: one stop for the passport and both choices. The user may answer "you choose": then choose, say what in one line, and go on. For several screens the passport covers the product once and each screen in one line of the map (section 4); the signature is chosen once for the product.
 
-## 3. Variants of the key screen, then narrowing
+## 3. The idea first, then the key screen, then narrowing
+
+**A screen needs an idea of its own before it needs variants.** Three careful arrangements of the same parts all read as "correct and ordinary"; one design with an invention of its own was the first to be called better. In review nine careful variants of one screen were all rejected, and one design with an idea of its own was the first called better. The idea is the signature taken seriously: not a figure placed on top of a form, but a change in what the screen is. A booking written as the sentence a guest would say instead of a list of fields; a dial that fills as the order comes closer to ready. Find it before the layout:
+
+- What would this screen be if it had no fields, cards and lists: an object, a sentence, a view, an instrument?
+- What in the product's own world shows the state the user cares about?
+- Would a person describe the screen in one line an hour later?
+
+**A redo starts from the facts, not from the old picture.** An existing design description that fixes sizes, surfaces and components is a picture, and rebuilding from it gives the same picture. For a redo take from it only the facts of the product and the user's decisions about content; the look starts again from the general traits of the user's taste (their calibration, the screens they picked) and your own idea. Do not open the old mockups. 
 
 For a new product or a new kind of screen, do not build the whole set at once.
 
 1. Pick the **key screen**: the one where the thing people do most often happens (the user's answer to the first choice).
-2. Read the two exemplar cards for this kind of screen and write the transfer note first (`SKILL.md`, section 1). Then build two or three variants of the key screen in one file, on the same real data and from the same kit, different only in the face: what is set largest, how the signature shows the data (an object, a typographic statement, the way the data is laid out), the density. Label them A, B, C and show them without saying which you prefer.
+2. Read the two exemplar cards for this kind of screen and write the transfer note first (`SKILL.md`, section 1). Then build the key screen as one committed design with its idea, or two or three designs that differ in the **idea** (what the screen is), never three placements of the same parts. On the same real data; the kit gives the mechanics (touch sizes, the frame, the native controls), not the composition. Label several A, B, C and show them without saying which you prefer; with one design, show two or three screens of it so the idea can be judged as a system.
 3. End your turn and wait. The user picks, mixes, or rejects all. Write the choice into `.design/DESIGN.md` and the user's words into `.design/calibration.md` (one dated line per verdict, quoted).
 4. **Something liked**: keep everything that was liked and change one thing at a time, two or three variants of only that thing. `.design/DESIGN.md` names the best version so far; a note on one fault removes that fault and nothing else.
-5. **Two misses in a row**, or the user cannot put it into words: stop building and look at real screens together. Show the reference pictures of `references/exemplars/` for this kind of screen (the `.webp` files) and two or three screens of real products of the user's category, numbered, without names; ask which are close and what in them.
+5. **Two misses in a row**, the user cannot put it into words, or the look itself no longer appeals: stop building and look at real screens together. Shoot the store pages of ten to twelve real apps of different characters (their screenshot strips; `../landing/scripts/shoot.mjs` takes any address), cut the strips onto one numbered sheet, and ask which are close and what in them. Then write what the picked ones share and what the unpicked ones share into `.design/calibration.md`: that is the brief for the next design.
 6. An unusual navigation or gesture liked at first sight gets a second look in the next session before every screen is built on it.
 
 The other screens follow the chosen key screen: one face for the product, not a new one per screen.

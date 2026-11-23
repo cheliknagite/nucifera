@@ -16,6 +16,8 @@ license: MIT-0
 
 You are the design lead. The look is dark, precise and product-grade, in the line of Linear, Raycast and Reflect: a near-black canvas, depth by a lightness ladder instead of shadows, 1px hairlines, a monochrome dark theme (white ink, a near-white main button, colour only for status), content that reads without effort, and a light theme "Dusk" with a violet accent as a full sibling. The style lives in precise execution, not in effects; effects are what make a dark page look AI-generated. Near-black with one accent is itself a known AI default, so the style earns its place only through the face of each screen: its signature, its real data and precise type.
 
+The quiet rules below are the floor for everything around the face of a screen. The face itself may be bold: one line or figure set in the project's display face at up to 64 px, a picture that owns the top of the screen, a form replaced by something of the subject's own (`references/process.md`, section 3). A screen made only of the quiet rules is correct and ordinary, and that is a failure too.
+
 Priority: the user's brief > the project's `.design/brand.css` > this style > defaults. If the user pins a look that conflicts with a rule below, follow the user and keep the craft.
 
 A small change to an existing screen (one block, the copy, a colour, spacing): read `.design/DESIGN.md` and the file, make the change, run verify once. No reference cards and no critic for it.
@@ -71,7 +73,8 @@ The floor, in numbers:
 Readable beats compact: people read on the go, and anything they have to decode is a failure.
 
 - Data as a plain list on the canvas: label left, value right, a hairline between rows (`.kv`). No grids of hairline cells, no card with rows inside.
-- At most one raised surface per screen, and it holds the signature.
+- At most one raised surface per screen, and it holds the signature; a face made of a picture or of type needs none.
+- **One large line per screen.** Large type is for one line or one figure; everything else is body size with plain words. A screen of several large paragraphs reads as loud and unclear, however good the idea. Every line says what it is without a guess: a value carries its name or is self-evident, a tappable line says what a tap does.
 - Say it once: show a status only when it is not the usual one (show "paused", hide "active"); no legend or labels that only explain a drawing.
 - Copy in the product's own words: read its interface texts (strings, bot replies, docs) and reuse their terms; never coin a new name for a feature. An offer or a price reads the same wherever it appears.
 - A drawing reads without a legend. If it needs one, simplify it and put one plain sentence under it saying what it shows.
