@@ -19,6 +19,7 @@ Rounds: fix all FAILs, run again; at most three rounds. If the same FAIL survive
 
 ## 2. Look yourself, with this checklist (yes or no)
 
+0. The cold user (`process.md`, section 6): from the screen's own words, what it is, what can be done, what happens after the main button, what every number and status means.
 1. One main element and one main action on the first screen.
 2. Three readable levels of text (title, body 16px, secondary 14px in one grey), and nothing to decode: no legend needed, no data in boxes, nothing said twice.
 3. No cramped areas; no empty area larger than a third of the screen (unless empty or success state).
@@ -28,7 +29,7 @@ Rounds: fix all FAILs, run again; at most three rounds. If the same FAIL survive
 7. Real data in the right language, one price format; loading, empty and error are distinguishable where relevant.
 8. Main action under the thumb; where the host platform has native controls, they are used; no fake platform UI in a real page.
 9. Dark theme has no hue except status colours, the main button near-white. Light theme is not an inversion: cards visible, button dark with a white label, links dark violet, hero a night window, same fonts and radii.
-10. Every requirement of the brief is on screen.
+10. Every requirement of the brief is on screen; the hard data holds (`process.md`, section 5): the longest name, zero and many items, a missing photo; one sample story across the screens; stand-ins look like stand-ins.
 11. Motion: the motion map is in DESIGN.md. Triggered in a browser, menus grow from their trigger, exits are faster, nothing waits for an animation, prices and results are there at once; a moment plays once on its event, at most one per screen; with reduced motion emulated nothing travels and all content is visible.
 
 Screenshot checks: in Cyrillic headings the dots of Ї do not touch descenders above and "її" shows four dots; price digits line up; photos are clear; the light (landing only) has no banding and no seam under the header.

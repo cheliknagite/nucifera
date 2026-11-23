@@ -22,6 +22,15 @@ A small change to an existing screen (one block, the copy, a colour, spacing): r
 
 ## 1. Scene and direction, before any code
 
+For a new product, a new kind of screen or a task of several screens, read `references/process.md` first. The order:
+
+1. Read the project and write the screen's passport.
+2. Show the passport with the two choices (what people do here most often; the signature) in one message, and end your turn.
+3. On the answer, write the lines below into `.design/DESIGN.md`.
+4. Read the two exemplar cards and write the transfer note, with the cards' names (the critic gets the same two).
+5. Build two or three variants of the key screen, show them, and end your turn.
+6. Build the other screens from the chosen one, by the screens map. The user's words go into the project's `.design/calibration.md` after every verdict.
+
 Write these to `.design/DESIGN.md` (create the folder; on later tasks update this file instead of starting a new one):
 
 - **Scene**: who looks at the screen, where, in what light and mood. One sentence concrete enough to decide light vs dark.
@@ -34,12 +43,12 @@ Write these to `.design/DESIGN.md` (create the folder; on later tasks update thi
 
 Decide the rest yourself unless the user wants to choose; state the choice in one line of your reply.
 
-The signature is the user's call. Before building a new project or a new kind of screen (not for edits of existing screens, and not when the brief already names it), ask one question, with the question tool when there is one, otherwise in one short message, in the user's language:
+The signature is the user's call. It is asked once per project, as the second of the two choices at the passport stop (`references/process.md`, section 2), never a second time; later screens inherit it. Not for edits of existing screens, and not when the brief already names it. With the question tool when there is one, otherwise in the same short message, in the user's language:
 1. If `.design/DESIGN.md` or the product's own design already has a signature: "Keep the current one", with its name.
-2. Your recommendation, found with `references/signature-moves.md`: what it is and why, in one line, marked as recommended; at most one alternative of another kind.
+2. Five ideas of different kinds, found with `references/signature-moves.md`, one line each (what it is and why), the one you would choose first and marked as recommended. Rules alone give a correct, ordinary screen; the screens that were loved carried an idea the user chose.
 3. "Your own": the user describes what they want to see (the question tool adds this field by itself).
 
-Wait for the answer, write the chosen signature into `.design/DESIGN.md`, then build.
+Wait for the answer, write the chosen signature into `.design/DESIGN.md`, then go on with step 4 of the order above (the cards, then the variants of the key screen).
 
 Then raise the level with references: open `references/exemplars/index.md`, read the two cards closest to this screen type (pick at random among close matches) and the type's generic twin. Under the face, write a transfer note: three principles you take and three things you do not (block order, shapes, copy, the other product's signature). Close the cards and build from the note and the kit. Never build from a single reference and never repeat a reference's block order: copies are recognised at once.
 
@@ -104,7 +113,7 @@ Why these and not "avoid an AI look": a vague ban swaps one default for the next
 ## 5. Check before hand-over
 
 1. For HTML mockups and pages run `node <this-skill-dir>/scripts/verify.mjs .design/<file>.html`. It renders every screen at 360, 390 and 430px in the dark theme and at 390px in the light one, and writes `.design/verify/report.md` with FAIL and WARN lines: overflow, clipped text, contrast, touch size, fonts, small text, more than one secondary grey, coloured glows, glass count, accent places, tabular digits, and motion lint (`transition: all`, ease-in, endless loops). Fix every FAIL. At most three rounds; if the same FAIL comes back, stop and report it.
-2. Look at the screenshots yourself against the checklist in `references/verify.md`: one main element and action, three text levels, no cramped areas or empty thirds, the signature present, nothing from section 3. Open the page in a browser and trigger every change from the motion map.
+2. Look at each screen as a cold user would (`references/process.md`, section 6) and with the hard data in place (section 5). Then look at the screenshots yourself against the checklist in `references/verify.md`: one main element and action, three text levels, no cramped areas or empty thirds, the signature present, nothing from section 3. Open the page in a browser and trigger every change from the motion map.
 3. For a new type of screen, or before a release, run the `design-critic` agent with the screenshots, the brief, `.design/DESIGN.md` and the same two exemplar cards plus the twin. It checks the rules and the level: closer to the exemplars or to the generic twin, and the biggest gap. Apply rule findings and level findings that name a place in an exemplar; ignore bare taste claims. If the verdict is "closer to the twin", make one pivot (change the face, the signature or the density, not polish), check again, then stop. Wait for its report before you hand over: never hand over while it runs. If it cannot run or does not answer, write "CRITIC NOT RUN" in the hand-over.
 4. Without a browser (claude.ai, the API) build anyway and write "PIXELS UNVERIFIED" in the hand-over.
 
@@ -116,6 +125,7 @@ Hand over: file paths, the screenshots, what was checked, what remains open.
 - `references/motion.md`: the tempo, curves, rules, recipes and haptics for motion.
 - `../landing/SKILL.md`: the landing mode, a skill of its own (hooks, the world layer, the page plan).
 - `references/exemplars/index.md`: reference cards per screen type with their generic twins: the level to aim at, never a template.
+- `references/process.md`: the order of work for a new product or kind of screen: the screen's passport, the user's two choices, variants of the key screen, the screens map, hard data, the cold user.
 - `references/components.md`: the kit and when to use each component.
 - `references/typography-cyrillic.md`: Cyrillic typography, numbers and prices.
 - `references/signature-moves.md`: how to find the one memorable element in the subject.

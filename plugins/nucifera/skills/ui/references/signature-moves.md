@@ -14,10 +14,10 @@ One signature per screen. Two bold elements fight; if the user asks for two, sho
 
 ## Ask before building
 
-The signature decides how the product is remembered, so the user chooses it. Ask once per project, kind of screen or landing; not for edits of existing screens, and not when the brief already names it. One question (the question tool if there is one, otherwise one short message), in the user's language, options in this order:
+The signature decides how the product is remembered, so the user chooses it. Ask once per project, at the passport stop together with the other choice (`process.md`, section 2; for a landing, its own passport stop); later screens inherit the answer. Not for edits of existing screens, and not when the brief already names it. Options in this order:
 
 1. **Keep the current one**, when `.design/DESIGN.md` or the product's own design already has a signature: its name and where it lives.
-2. **Recommended**: your own idea, from the steps above: what it is, what data it shows, why it answers the user's question; one line. At most one alternative, of another kind (object, typographic, functional).
+2. **Five ideas** from the steps above, of different kinds (object, typographic, functional), one line each: what it is, what data it shows, why it answers the user's question. Put first the one you would choose and mark it as recommended.
 3. **Your own**: the user describes what they want to see. The question tool adds a free-text field by itself; in a plain message, say they can describe it in their own words.
 
 Example (a booking app for a clinic, no design yet): "Which signature should the schedule screen have? 1) Recommended: the day's appointment book, doctors as columns, free slots lit; it is where the choice is made. 2) Alternative: the next free time set large, with the doctor's name. 3) Or describe your own."
