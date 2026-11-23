@@ -22,7 +22,7 @@ A small change to an existing screen (one block, the copy, a colour, spacing): r
 
 ## 1. Scene and direction, before any code
 
-For a new product, a new kind of screen or a task of several screens, read `references/process.md` first. The order:
+For a new product, a new kind of screen, a task of several screens or a full redo of an existing screen, read `references/process.md` first. The order:
 
 1. Read the project and write the screen's passport.
 2. Show the passport with the two choices (what people do here most often; the signature) in one message, and end your turn.
@@ -43,9 +43,9 @@ Write these to `.design/DESIGN.md` (create the folder; on later tasks update thi
 
 Decide the rest yourself unless the user wants to choose; state the choice in one line of your reply.
 
-The signature is the user's call. It is asked once per project, as the second of the two choices at the passport stop (`references/process.md`, section 2), never a second time; later screens inherit it. Not for edits of existing screens, and not when the brief already names it. With the question tool when there is one, otherwise in the same short message, in the user's language:
+The signature is the user's call. It is asked once per project, as the second of the two choices at the passport stop (`references/process.md`, section 2), never a second time; later screens inherit it. Not for small edits of existing screens, and not when the brief already names it; a full redo of a screen asks, with "keep the current one" as the first option. With the question tool when there is one, otherwise in the same short message, in the user's language:
 1. If `.design/DESIGN.md` or the product's own design already has a signature: "Keep the current one", with its name.
-2. Five ideas of different kinds, found with `references/signature-moves.md`, one line each (what it is and why), the one you would choose first and marked as recommended. Rules alone give a correct, ordinary screen; the screens that were loved carried an idea the user chose.
+2. Five ideas of different kinds, found with `references/signature-moves.md`, one line each (what it is and why). Mark one option as recommended; it may be the current one. Rules alone give a correct, ordinary screen; the screens that were loved carried an idea the user chose.
 3. "Your own": the user describes what they want to see (the question tool adds this field by itself).
 
 Wait for the answer, write the chosen signature into `.design/DESIGN.md`, then go on with step 4 of the order above (the cards, then the variants of the key screen).

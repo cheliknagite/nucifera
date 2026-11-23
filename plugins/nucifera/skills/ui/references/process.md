@@ -1,6 +1,6 @@
 # The process for app screens: understand, ask, show, narrow
 
-Read for a new product, a new kind of screen or a task of several screens, before the scene of `SKILL.md`, section 1. A small change to an existing screen skips it. The rules of the style remove what is bad; what made screens accepted in review was this order of work: understand the product, let the user choose what matters and what the screen is remembered by, show variants on real data, change one thing at a time, keep the user's words. 
+Read for a new product, a new kind of screen, a task of several screens or a full redo of an existing screen, before the scene of `SKILL.md`, section 1. A small change to an existing screen (one block, the copy, a colour, spacing) skips it. The rules of the style remove what is bad; what made screens accepted in review was this order of work: understand the product, let the user choose what matters and what the screen is remembered by, show variants on real data, change one thing at a time, keep the user's words. 
 
 ## 1. Read the project
 
@@ -25,12 +25,14 @@ Write it at the top of the screen's part of `.design/DESIGN.md`, in the user's l
 - **The states**: empty, loading, error, one item, very many.
 - **Unknown**: what the project did not say.
 
-Show it to the user, short and in plain words, and ask about facts only: is this right, is anything missing? At most three questions for the unknown lines, each with two or three ready answers.
+Show it to the user, short and in plain words, and ask about facts only: is this right, is anything missing? At most three questions for the unknown lines, each with two or three ready answers. A fact that decides what the screen is (which screen is meant, for whom) is asked first and alone, in a turn of its own: the passport and both choices depend on it.
 
-In the same message, two choices that are the user's, each with ready answers and "your own" (through the question tool when there is one; otherwise numbered, so the user can reply "1b, 2c"):
+Prices, dates and names keep the product's own format when it has one; the house format is for a product that has none yet.
 
-1. **What do people do here most often?** Three or four candidates from the passport, one plain line each. The user knows how the product is used; the list of functions does not say it.
-2. **What will the screen be remembered by?** Its signature (`references/signature-moves.md`): "keep the current one" when there is one, then five ideas of different kinds, the one you would choose first. When the user has screens they love, ask which and name the signature of each.
+In the same message, two choices that are the user's, each with ready answers and "your own" (through the question tool when there is one; otherwise numbered in one list with the questions of fact, so the user can reply "1a, 2b, 3c"):
+
+1. **What do people do here most often?** Three or four candidates from the passport, one plain line each, without a recommendation: the user knows how the product is used; the list of functions does not say it.
+2. **What will the screen be remembered by?** Its signature (`references/signature-moves.md`): first "keep the current one" when the screen has one, then five ideas of different kinds, one of the options marked as the one you would choose (it may be the current one). An idea that needs data or work the product may not have says so in its line. When the user has screens they love, ask which and name the signature of each.
 
 End your turn there and wait: one stop for the passport and both choices. The user may answer "you choose": then choose, say what in one line, and go on. For several screens the passport covers the product once and each screen in one line of the map (section 4); the signature is chosen once for the product.
 
