@@ -178,6 +178,9 @@ const DOMPROBE = `(() => {
     o.objects++;
     if (el.tagName.toLowerCase() !== 'svg' && r.width < vw * .98 && (r.right > vw + 6 || r.left < -6)) o.cut.push(sel(el));
     if (el.tagName === 'IMG' && el.naturalWidth && el.naturalWidth < r.width * .9 && !/pixelated|crisp-edges/.test(getComputedStyle(el).imageRendering)) o.stretched.push(sel(el) + ' (' + el.naturalWidth + 'px wide, shown at ' + Math.round(r.width) + 'px)'); }
+  /* the product's name set large in the footer (landing.css, .site-foot__name): wider than the footer, its end is cut off silently */
+  for (const el of document.querySelectorAll('.site-foot__name')) { const c = el.firstElementChild;
+    if (c && vis(el.getBoundingClientRect()) && c.scrollWidth > el.clientWidth + 2) add(o.cut, sel(el) + ' (the name is wider than the footer and loses its end: raise --wide)'); }
   const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && /[\\p{L}\\p{N}]{2}/u.test(n.nodeValue));
   for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el);
     if (cs.position !== 'fixed' || cs.visibility === 'hidden' || +cs.opacity < .3 || cs.display === 'none') continue;

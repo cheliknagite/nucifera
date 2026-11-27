@@ -110,7 +110,9 @@ Quiet by choice: buttons and links answer with a little more light and a leaning
 | `.world`, `.world__layer` | a layered world |
 | `.px`; `.world--px` with `data-px` and `--px` | pixel art at a whole scale without smoothing; a pixel world whose layers lean in whole art pixels (`world.md`, section 6) |
 | `.section-top`, `.caption` | a section's heading block and a one-line caption |
-| `.site-foot` | the footer: the logo with one line, then columns of links; it stands on its own opaque surface (`--bg-1`), never over the backdrop (`page.md`, section 6) |
+| `.site-foot` | the footer: the logo with one line, then columns of links; it paints its own opaque surface (`--bg-1`) from edge to edge of the window, so it never stands over the backdrop (`page.md`, section 6) |
+| `.site-foot--line` | the footer for five links or fewer: the logo, a `nav` of links and one small `p` in a row |
+| `.site-foot__name`, `--quiet` | the product's name set large across the footer: `<div class="site-foot__name" aria-hidden="true" style="--chars:6"><span>Name</span></div>` as the footer's last child. `--chars` is the number of letters; tune `--wide` (about .6 for the text face, about .8 for a wide display face) until the word spans the width uncut (`verify.mjs` warns when its end is cut off) |
 
 From `kit.css`: `.section` (the space between sections), `.t-hero`, `.t-section`, `.t-lead`, `.faq`, `.cta-bar`, `.btn`. From `motion.js`: `nuMotion.reveal` and `nuMotion.ctaBar`.
 

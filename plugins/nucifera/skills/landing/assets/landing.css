@@ -18,12 +18,29 @@
 @media (hover: hover) { .site-head nav a:hover, .site-foot a:hover { color: var(--fg-1); } }
 .site-head nav a[aria-current] { color: var(--fg-1); }
 @media (max-width: 760px) { .site-head { min-height: 56px; } .site-head nav { display: none; } }
+/* the footer stands on its own opaque surface from edge to edge of the window, with a hairline on top: the border image is
+   painted out to both sides without making the page wider, so a backdrop never shows through (page.md, section 6) */
 .site-foot { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr)); gap: var(--s-8); padding-block: var(--s-12);
-  border-top: 1px solid var(--line-1); color: var(--fg-2); font: var(--t-small); }
+  position: relative; z-index: 1; color: var(--fg-2); font: var(--t-small); background: var(--bg-1);
+  border-image: linear-gradient(var(--line-1) 0 1px, var(--bg-1) 1px) fill 0 / 0 / 0 100vw; }
 .site-foot p { max-width: 320px; margin-top: var(--s-2); }
 .site-foot nav { display: grid; align-content: start; justify-items: start; }
 .site-foot nav b { display: flex; align-items: center; min-height: var(--tap); font-weight: var(--w-medium); color: var(--fg-1); }
 @media (max-width: 760px) { .site-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-foot > :first-child { grid-column: 1 / -1; } }
+/* few links: one row instead of columns (the logo, the links, one small line) */
+.site-foot--line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-8); padding-block: var(--s-8); }
+.site-foot--line > :first-child { margin-right: auto; }
+.site-foot--line nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-6); }
+.site-foot--line p { max-width: none; margin: 0; }
+@media (max-width: 760px) { .site-foot--line > :first-child { flex-basis: 100%; } }
+/* the product's name set large across the footer, the last thing on the page. --chars is the number of letters; --wide is how wide
+   one letter of the face is (about .6 for the text face, about .8 for a wide display face): tune it until the word spans the
+   footer without being cut. In the text colour; --quiet sets it in a grey. The size follows the footer's own width. */
+.site-foot__name { grid-column: 1 / -1; flex-basis: 100%; container-type: inline-size; overflow: hidden; margin-top: var(--s-4); user-select: none; }
+.site-foot__name > * { display: block; white-space: nowrap; line-height: .84; letter-spacing: -0.04em; font-weight: 600;
+  font-family: var(--font-display, var(--font-sans)); font-size: calc(100cqw / var(--chars, 6) / var(--wide, .6));
+  color: var(--fg-1); }
+.site-foot__name--quiet > * { color: color-mix(in oklab, var(--fg-1) 38%, var(--bg-1)); }
 
 /* ---------- material (references/finish.md): the first screen and its hero objects; app screens stay flat ---------- */
 /* the stage: the first screen as a place. It carries no light effect of its own: what stands behind the text is a
