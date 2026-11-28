@@ -35,9 +35,9 @@ Rules: at most three surface steps on a screen; each step is lighter; a raised p
 
 The same night seen by day: a lilac mist canvas, violet ink, near-white cards. Fonts, sizes, spacing, radii and layout stay identical to dark. The screen's main object (hero card, signature element) stays a dark "night window": add `class="night"` to it so it keeps the dark roles. Photos are never faded into white. No glow, no white translucent fills.
 
-## Light (landing pages only)
+## Light
 
-One soft light behind the hero object: `--wash`, in the background's tone, alpha at most 0.08, centred at the top; it must not read as a coloured cloud and must not create a seam under a fixed header (start the fade below the header). App screens with lists, forms or checkouts have no light at all: their character comes from the signature element and type.
+No light effects by default. App screens have none: their character comes from the signature element and type. A landing's first screen is carried by a picture or a world, not by a glow (the landing skill, `references/finish.md`, section 2). `--wash` and `.light-behind` stay in the kit for a user who asks for a light by name: one, in the background's tone, alpha at most 0.08, fading before any edge, never a coloured cloud and never a seam under a fixed header.
 
 ## Glass
 
@@ -45,7 +45,7 @@ At most two glass details on a screen: a sticky header or filter bar, or one bad
 
 ## Type
 
-Geist for everything (text, numbers, headings), Geist Mono only for codes and IDs. Load it with the Cyrillic subset. Weights: 400 text, 500 labels and buttons, 600 titles. Scale: display 32 (landing h1 48 to 64), title 22, headline 18, body 16, secondary 14, timestamps 13. Tracking: -0.025em on display, -0.012em on 17 to 24px, about 0 on body; never tighter than -0.03em. Line-height: body 1.5, headings 1.15 for Cyrillic (1.1 is the minimum). Tabular digits only for prices, counters and timers. Details for Cyrillic in `typography-cyrillic.md`.
+Geist for everything (text, numbers, headings), Geist Mono only for codes and IDs. Load it with the Cyrillic subset. Weights: 400 text, 500 labels and buttons, 600 titles. Scale: display 32 (an app screen's one large line: up to 64 in the display face, `--t-face`; a landing's headline: the landing skill), title 22, headline 18, body 16, secondary 14, timestamps 13. Tracking: -0.025em on display, -0.012em on 17 to 24px, about 0 on body; never tighter than -0.03em. Line-height: body 1.5, headings 1.15 for Cyrillic (1.1 is the minimum). Tabular digits only for prices, counters and timers. Details for Cyrillic in `typography-cyrillic.md`.
 
 ## Space and shape
 
@@ -65,9 +65,9 @@ The tempo, curves, rules and recipes live in `references/motion.md`; the tokens 
 |---|---|---|
 | Main thing | the data and the action | the product and its message |
 | Density | high: everything needed is visible | one idea per section, each about one screen; a home page of about 500 to 900 words (the landing skill) |
-| Type | functional; display 32 at most | display 48 to 64 on desktop |
-| Images | the subject's real photos, as content | something to look at on every screen: the product many times, whole and cropped close, in one look |
-| Light and effects | none | the hook: a living scene from the product's world; light behind one object (`.light-behind`) |
+| Type | functional; display 32, and one large line or figure of the face up to 64 (`--t-face`) | one huge headline in the display face (the landing skill, `references/finish.md`, section 4) |
+| Images | the subject's real photos, as content; the face may be one picture that owns the top of the screen | one big thing on the first screen and a picture on every screenful, made or chosen for this product, in one picture language |
+| Light and effects | none | the product's world on the first screen (a picture, living layers or a crafted shader); no glow, no gradient blobs |
 | Motion | recipes on state changes at the interface tempo; at most one moment per screen, on its event; no load choreography, no scroll reveals | two layers: a scene that moves slowly all the time and demos that play in view; the interface on the token tempos; reveals once (the landing skill, `references/world.md`) |
 | Main action | in the flow of the task | next to the value it promises: in the hero and at the end; on phones a bottom bar once the hero button has scrolled away (`.cta-bar`) |
 

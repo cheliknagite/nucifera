@@ -35,7 +35,7 @@ A landing wears the look this plugin was made for, the same on every product: th
 - Colour comes in with the content (the pictures, the character, the product) and with the one brand colour; the rest of the chrome stays monochrome.
 - One raised surface may carry the main object (the product at work, the character's stage, a report); the text stands on the canvas, not in boxes.
 - The product's own brand (a logo, a mascot) sits inside this look, and the header shows it: the name or logo, three or four links, the action (`.site-head`).
-- `.design/brand.css` holds the display face and the brand colour (`--brand-accent`, `--cta-bg`, `--cta-fg`); it does not override `--bg-*`, `--fg-*` or `--line-*`. Contrast for text stays at 4.5:1, over pictures too.
+- `.design/brand.css` holds the display face (`--brand-font-display`: the headline's `--t-hero` follows it) and the brand colour (`--brand-accent`, `--cta-bg`, `--cta-fg`); it does not override `--bg-*`, `--fg-*` or `--line-*`. Contrast for text stays at 4.5:1, over pictures too.
 - The dark of the house look is not the AI look: what read as AI on dark pages was the noise on them (section 2).
 
 ## 4. Type

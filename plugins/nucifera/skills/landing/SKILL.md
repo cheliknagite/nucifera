@@ -4,8 +4,8 @@ description: >-
   Use when the user asks to design, build or redo a landing page, a product
   website, a home page, a promo or marketing page, or a small site of several
   pages. Runs the landing mode of the nucifera style: it reads the project and
-  writes the product's passport, then three concepts, each selling one hook of
-  the product and built on one big thing (a picture of the product's world, characters, huge
+  writes the product's passport, asks the user what the page sells and what it
+  is remembered by, then shows three concepts of that, each built on one big thing (a picture of the product's world, characters, huge
   type or the product itself), pictures gathered before the sketches, the
   sketches shown before any build, then the page and its checks. Not
   for app screens, forms or dashboards: those use the ui skill.
@@ -84,7 +84,7 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 - `assets/starter.html` is a catalogue of working mechanics (`references/parts.md`): the moments, the demos, the phone forms, the bottom bar. Take mechanics from it; never its look, its colours, its drawn scenes or its first screen.
 - Build the first screen of the chosen sketch, then the sections from the table, each with its composition's class.
 - On a phone the text leads and the big thing stays inside the first screen; every section takes the form its "Phone" cell names, and nothing scrolls sideways. A bottom bar repeats the main action once the hero button has scrolled away (`.cta-bar`, `nuMotion.ctaBar`).
-- One theme, the one chosen: dark by default, light when the user picked it. No switch. A header with the name or logo, a few links and the action; neighbouring sections on different surfaces (`references/page.md`, section 6).
+- One theme, the one chosen: dark by default, light when the user picked it. No switch. A header with the name or logo, a few links and the action; neighbouring sections on different surfaces, a footer of the kind its real links call for (`references/page.md`, section 6).
 
 ## Step 6. Check
 
@@ -101,7 +101,7 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 3. No real screens yet, no interface. Show the world, the work, the people and the result; a rebuilt screen appears lower on the page only when the product exists, at a readable size. A bot's chat is a real interface when its real messages exist: it may be rebuilt as a chat.
 4. A picture on every screenful, made or chosen for this product (`references/pictures.md`). Never people at laptops, plastic 3D blobs, or faint drawn lines standing in for a picture.
 5. The house look on every landing (`references/finish.md`, sections 3 and 4): the `ui` tokens, one theme (dark by default, light by the user's choice), monochrome chrome with one brand colour on the action and small details, Geist for text and one display face with Cyrillic for the huge headline; a header with the name or logo.
-6. The world lives on the first screen (never dimmed for the text), may return in the final call, and otherwise inside panels; the sections between stand on the plain canvas (`references/world.md`, section 4). A backdrop behind the whole page only on request, and then light without small objects. No glow, no gradient blobs, no particles, no faint lines, no drawn rails or frames. No world in flat code blocks, no glow, no gradient blobs, no particles, no faint drawn lines.
+6. The world lives on the first screen (never dimmed for the text), may return in the final call, and otherwise inside panels; the sections between stand on the plain canvas (`references/world.md`, section 4). A backdrop behind the whole page only on request, and then light without small objects. No world in flat code blocks, no glow, no gradient blobs, no particles, no faint lines, no drawn rails or frames.
 7. Motion means something: the big thing breathes slowly, demos play while in view, a headline or a figure arrives once. Nothing pulses; not every block fades in.
 8. Words the buyer would say (`references/page.md`, section 4): plain and short, outcomes, names and numbers from the product; no phrase that would fit any competitor, no names of technologies, no costs the buyer did not ask about. Prices in plain numbers, the action in a messenger or a call before any form (`references/convert.md`).
 9. Neighbouring sections differ in composition and in surface (canvas, raised block, tinted strip) and flow into each other: no picture ends in a hard edge against the canvas, and the final call returns to the hero's world (`references/page.md`, section 6). Text stands in its own zone or on an opaque panel at a contrast of 4.5:1; a huge headline sets in two or three lines.

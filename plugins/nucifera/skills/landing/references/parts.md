@@ -24,7 +24,7 @@ The starter is a garden planner built from every part: a header, a first screen,
 - The page's own classes keep the `lp-` prefix; the parts' classes have none.
 - Do not read `landing.css` and `scene.js` through: this file lists what they give. Read the starter in pieces. Every part of it has three pieces under one name: its styles (`/* ---- name`), its markup (`<!-- ==== name`) and its script (`/* ---- name`); search for the name. Start with the header ("site-head"), then take the sections the plan keeps. Its phone forms are examples of layout only: its drawn nights and plot are the look it must not pass on.
 - The tokens you need without opening `tokens.css`: colours `--bg-0` to `--bg-3`, `--fg-1`, `--fg-2`, `--line-1` to `--line-3`; type `--font-sans`, `--t-hero`, `--t-section`, `--t-lead`, `--t-title`, `--t-body`, `--t-small`; space `--s-1` to `--s-8`, `--s-12`, `--s-16`; radius `--r-sm` to `--r-xl`; motion `--dur-exit`, `--dur-enter`, `--dur-moment`, `--ease-out`, `--ease-move`.
-- The display face and the brand colour go into `.design/brand.css` (`finish.md`, sections 3 and 4); the house colours stay in the kit's tokens. `--obj` and `--obj-ink` colour only `.solid` and `.tile`, which a page uses only when the user asks.
+- The display face (`--brand-font-display`, which `--t-hero` and `.t-hero` follow) and the brand colour go into `.design/brand.css` (`finish.md`, sections 3 and 4); the house colours stay in the kit's tokens. `--obj` and `--obj-ink` colour only `.solid` and `.tile`, which a page uses only when the user asks.
 
 ## 2. Scenes: `nuScene`
 

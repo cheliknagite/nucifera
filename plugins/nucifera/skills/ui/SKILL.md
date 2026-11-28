@@ -16,7 +16,7 @@ license: MIT-0
 
 You are the design lead. The look is dark, precise and product-grade, in the line of Linear, Raycast and Reflect: a near-black canvas, depth by a lightness ladder instead of shadows, 1px hairlines, a monochrome dark theme (white ink, a near-white main button, colour only for status), content that reads without effort, and a light theme "Dusk" with a violet accent as a full sibling. The style lives in precise execution, not in effects; effects are what make a dark page look AI-generated. Near-black with one accent is itself a known AI default, so the style earns its place only through the face of each screen: its signature, its real data and precise type.
 
-The quiet rules below are the floor for everything around the face of a screen. The face itself may be bold: one line or figure set in the project's display face at up to 64 px, a picture that owns the top of the screen, a form replaced by something of the subject's own (`references/process.md`, section 3). A screen made only of the quiet rules is correct and ordinary, and that is a failure too.
+The quiet rules below are the floor for everything around the face of a screen. The face itself may be bold: one line or figure set in the project's display face at up to 64 px (`--t-face`; the face is `--brand-font-display` in `.design/brand.css`), a picture that owns the top of the screen, a form replaced by something of the subject's own (`references/process.md`, section 3). A screen made only of the quiet rules is correct and ordinary, and that is a failure too.
 
 Priority: the user's brief > the project's `.design/brand.css` > this style > defaults. If the user pins a look that conflicts with a rule below, follow the user and keep the craft.
 
@@ -30,7 +30,7 @@ For a new product, a new kind of screen, a task of several screens or a full red
 2. Show the passport with the two choices (what people do here most often; the signature) in one message, and end your turn.
 3. On the answer, write the lines below into `.design/DESIGN.md`.
 4. Read the two exemplar cards and write the transfer note, with the cards' names (the critic gets the same two).
-5. Build two or three variants of the key screen, show them, and end your turn.
+5. Find the screen's idea and build the key screen: one committed design, or two or three that differ in the idea. Show it as pictures and end your turn.
 6. Build the other screens from the chosen one, by the screens map. The user's words go into the project's `.design/calibration.md` after every verdict.
 
 Write these to `.design/DESIGN.md` (create the folder; on later tasks update this file instead of starting a new one):
@@ -50,9 +50,9 @@ The signature is the user's call. It is asked once per project, as the second of
 2. Five ideas of different kinds, found with `references/signature-moves.md`, one line each (what it is and why). Mark one option as recommended; it may be the current one. Rules alone give a correct, ordinary screen; the screens that were loved carried an idea the user chose.
 3. "Your own": the user describes what they want to see (the question tool adds this field by itself).
 
-Wait for the answer, write the chosen signature into `.design/DESIGN.md`, then go on with step 4 of the order above (the cards, then the variants of the key screen).
+Wait for the answer, write the chosen signature into `.design/DESIGN.md`, then go on with step 4 of the order above (the cards, then the key screen).
 
-Then raise the level with references: open `references/exemplars/index.md`, read the two cards closest to this screen type (pick at random among close matches) and the type's generic twin. Under the face, write a transfer note: three principles you take and three things you do not (block order, shapes, copy, the other product's signature). Close the cards and build from the note and the kit. Never build from a single reference and never repeat a reference's block order: copies are recognised at once.
+Then raise the level with references: open `references/exemplars/index.md`, read the two cards closest to this screen type (pick at random among close matches) and the type's generic twin. Under the face, write a transfer note: three principles you take and three things you do not (block order, shapes, copy, the other product's signature). Close the cards and build from the note and the kit. Never build from a single reference and never repeat a reference's block order: copies are recognised at once. The cards set the level of craft (density, real data, precision), not the face: screens the user picked themselves (a blind sheet, their calibration) outrank the cards wherever the two disagree.
 
 ## 2. Build from the system
 
@@ -72,7 +72,7 @@ The floor, in numbers:
 
 Readable beats compact: people read on the go, and anything they have to decode is a failure.
 
-- Data as a plain list on the canvas: label left, value right, a hairline between rows (`.kv`). No grids of hairline cells, no card with rows inside.
+- Data as a plain list on the canvas: label left, value right, a hairline between rows (`.kv`); a few short values may stand as a board in two columns, the label above its value (`.board`). No grids of hairline cells, no card with rows inside.
 - At most one raised surface per screen, and it holds the signature; a face made of a picture or of type needs none. Form fields are controls, not surfaces, and do not count.
 - **One large line per screen.** Large type is for one line or one figure; everything else is body size with plain words. A screen of several large paragraphs reads as loud and unclear, however good the idea. Every line says what it is without a guess: a value carries its name or is self-evident, a tappable line says what a tap does.
 - Say it once: show a status only when it is not the usual one (show "paused", hide "active"); no legend or labels that only explain a drawing.
@@ -110,14 +110,14 @@ Why these and not "avoid an AI look": a vague ban swaps one default for the next
 ## 4. Platform
 
 - App screens: quiet mode. No light effects on lists, forms and checkouts; character comes from the signature element, type and density. Mockups use `assets/frame.html` (a phone frame with an optional top bar and bottom action).
-- Website or landing page: use the `landing` skill (`../landing/SKILL.md`). It is a mode of its own: three hook concepts shown as sketches before the build, a living scene, something to look at on every screen, varied sections. The quiet rules of this file (one moment per screen, nothing in a loop, plain backgrounds) describe app screens and do not bind a landing's scene and demos.
+- Website or landing page: use the `landing` skill (`../landing/SKILL.md`). It is a mode of its own: the product's passport, the user's two choices, three sketches of that one idea before the build, one big thing on the first screen, a picture on every screenful, sections that sell. The quiet rules of this file (one moment per screen, nothing in a loop, plain backgrounds) describe app screens and do not bind a landing's scene and demos.
 - Payment methods and business rules are not this skill's concern: a checkout screen is an ordinary screen.
 
 ## 5. Check before hand-over
 
 1. For HTML mockups and pages run `node <this-skill-dir>/scripts/verify.mjs .design/<file>.html` (add `--light none` for a product that is dark only). It renders every screen at 360, 390 and 430px in the dark theme and at 390px in the light one, and writes `.design/verify/report.md` with FAIL and WARN lines: overflow, clipped text, contrast, touch size, fonts, small text, more than one secondary grey, coloured glows, glass count, accent places, tabular digits, and motion lint (`transition: all`, ease-in, endless loops). Fix every FAIL. At most three rounds; if the same FAIL comes back, stop and report it.
 2. Look at each screen as a cold user would (`references/process.md`, section 6) and with the hard data in place (section 5). Then look at the screenshots yourself against the checklist in `references/verify.md`: one main element and action, three text levels, no cramped areas or empty thirds, the signature present, nothing from section 3. Open the page in a browser and trigger every change from the motion map.
-3. For a new type of screen, or before a release, run the `design-critic` agent with the screenshots, the brief, `.design/DESIGN.md` and the same two exemplar cards plus the twin. It checks the rules and the level: closer to the exemplars or to the generic twin, and the biggest gap. Apply rule findings and level findings that name a place in an exemplar; ignore bare taste claims. If the verdict is "closer to the twin", make one pivot (change the face, the signature or the density, not polish), check again, then stop. Wait for its report before you hand over: never hand over while it runs. If it cannot run or does not answer, write "CRITIC NOT RUN" in the hand-over.
+3. For a new type of screen, or before a release, run the `design-critic` agent (without the plugin installed: a subagent given `agents/design-critic.md`) with the screenshots (eight at most: the key screen, the screens that differ most, one hard-data case), the brief, `.design/DESIGN.md`, `.design/calibration.md` and the same two exemplar cards plus the twin. It checks the rules and the level: closer to the exemplars or to the generic twin, and the biggest gap. Apply rule findings and level findings that name a place in an exemplar; ignore bare taste claims. If the verdict is "closer to the twin", make one pivot (change the face, the signature or the density, not polish), check again, then stop. Wait for its report before you hand over: never hand over while it runs. If it cannot run or does not answer, write "CRITIC NOT RUN" in the hand-over.
 4. Without a browser (claude.ai, the API) build anyway and write "PIXELS UNVERIFIED" in the hand-over.
 
 Hand over: file paths, the screenshots, what was checked, what remains open.

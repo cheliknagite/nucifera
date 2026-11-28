@@ -1,12 +1,12 @@
 # Image direction: when to use images, how to brief a generator, how to check the result
 
-Use when a screen needs imagery the project does not have (a landing hero object, onboarding, empty states, share images). This skill does not generate images itself; it writes the brief, and generation runs only after the user says yes and sees the cost (about 0.2 to 0.4 USD per screen: four drafts, a blind pick, one or two finals).
+Use when a screen needs imagery the project does not have (a landing hero object, onboarding, empty states, share images). This skill does not generate images itself: it writes the prompt, and the user makes the picture in their own tool (the prompt blocks: `../../landing/references/pictures.md`, section 3). Never start a paid generation without the user's yes and the cost named.
 
 ## What premium products actually show
 
 Almost no stock or generated photos. The hero is the real product working, plus at most one object from the brand's or subject's world, lit (a logo turned into an object, a product on a seamless stage). Makers of physical products show renders of the exact configuration from fixed angles; marketplaces show only real photos in a fixed order. The wow comes from precision, real data and one object, not from many images. Avoided everywhere: purple blobs, people pointing at screens, 3D mascots, fake dashboards.
 
-Still, a landing needs images: in review, a page of text and one product window read as empty. Plan them with the page: the hero object, and at most one image per major section (a real photo of the subject, a crafted object, a schematic illustration), all in one look; propose them with the cost before generating.
+A landing's pictures are planned by the landing skill (`../../landing/references/pictures.md`): the big thing of the first screen and a picture on every screenful, gathered before the sketches. This file serves app screens, and its trust rules hold on landings too.
 
 ## Trust first
 
@@ -67,7 +67,7 @@ Before generating or choosing an image, write its brief in the section plan:
 3. Fix the aspect ratio, camera height and subject scale per image type.
 4. Log model, version, seed, prompt and references in `.design/images.json`.
 
-Models that suit this (late 2026): Gemini image models (cheap drafts, strong edits, style references), FLUX 3 or Gemini Pro image for finals, Recraft for vector illustrations and diagrams with a saved style. Use official APIs or official MCP servers only, installed for the project; keep keys out of the repository.
+Which model to use is the user's choice. When a generator is connected for the project, use official APIs or official MCP servers only, and keep keys out of the repository.
 
 ## Check every image (100 % and 200 %, mirrored, in greyscale)
 
