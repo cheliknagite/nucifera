@@ -5,7 +5,7 @@ Basis: the blind test of nineteen real first screens (`hooks.md`), and three rou
 ## 1. One big thing, and air around it
 
 - One thing leads: a picture, characters, huge type or the product shown large (`hooks.md`). It takes most of the screen, or the headline itself is set huge.
-- Few words: a headline of two to seven words, one sentence, one or two buttons, a short header. A wall of text reads as AI-made even beside a good photograph.
+- Few words: a headline of two to seven words, one sentence, one action (one button; a second, quieter one only when it leads to the same goal), a short header. A wall of text reads as AI-made even beside a good photograph.
 - Air: what is not the big thing or the words is empty, or is the picture.
 - **Nothing stands beside the big thing as an interface box**: no cards, tiles, chips, small charts or panels next to it. The only raised object is the main action.
 
@@ -54,5 +54,5 @@ A landing wears the look this plugin was made for, the same on every product: th
 
 - Describe the screen in one line as a visitor would. If the line is about boxes, lines or a dark page, the big thing is missing.
 - Count the small things of one kind on the screen: more than five in a row or a grid is a finding.
-- The screen holds together at 1440 by 900 and at about 1400 by 800 (`verify.mjs --landing` shoots both).
+- The screen holds together at 1440 by 900 and in three more desktop windows: 1920 by 940, 1536 by 730 and 1366 by 650 (`verify.mjs --landing` shoots them as `first-*.png`). Look at each: nothing climbs onto the headline in the low ones, nothing floats lost in the wide one.
 - Watch it for ten seconds: the picture breathes, the headline has arrived, nothing collides.

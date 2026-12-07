@@ -12,7 +12,7 @@ Read in Step 2 for the first screen and in Step 4 for the plan; Step 6 goes thro
 
 - One goal per page. Several channels for that goal are fine: a meta-analysis of fifty experiments found almost no "too many choices" effect; competing goals are what hurt.
 - For a service: a messenger and a call before any form. The buttons open the chat (with a ready text where the messenger allows it: some messengers take a link with a ready text, some do not: try it) and `tel:`; the number also stands as plain text. Offer the messengers the buyers in that market actually use, most used first.
-- The action is the highest-contrast thing on the page (the house look's light button). It returns after the proof, after the price and after the questions, and on a phone it waits in a bottom bar once the first button has scrolled away (`.cta-bar`).
+- The action is the highest-contrast thing on the page (the house look's light button). It returns after the proof, after the price and after the questions, and on a phone it waits in a bottom bar once the first button has scrolled away (`.cta-bar`): never on the screen together with the button it repeats, never over the price or the delivery line. The bar is a convenience on a long page with one action; no open experiment shows that it sells more, so promise no gain from it.
 - A form only when one is needed: three fields at most, chosen on purpose (cutting the wrong fields lost leads in a test).
 - The button says what happens: "Send a photo of the leak", "Call", never "Learn more".
 - **A field as the first step only when the product itself begins with typed input** (a search, a check by number, a calculator). A service reached by messenger keeps a plain button: a field with a coloured button under the headline read as AI-made in review. 
@@ -39,8 +39,8 @@ Read in Step 2 for the first screen and in Step 4 for the plan; Step 6 goes thro
 
 ## 6. Words and length
 
-- Plain words and short sentences: copy at a 5th to 7th grade reading level converted about twice as well as college-level copy in the Unbounce benchmark, and every extra hard word cost.
-- A service page: about 300 to 750 words. Longer only where it answers an objection, or where the price is high.
+- Plain words and short sentences: in the Unbounce benchmark, pages written at a 5th to 7th grade reading level converted about twice as well as college-level ones. That is a correlation across pages, not an experiment: it gives the direction (simpler and shorter), not a figure to promise.
+- A service page: about 300 to 750 words as a guide, not a limit (the range is this skill's own rule of thumb, not a measurement). Longer where it answers an objection or the price is high; a page stretched to reach a number, or cut below what a visitor asks, is wrong either way.
 
 ## 7. Speed and the phone
 
@@ -68,6 +68,6 @@ Only true and checkable ("two free slots this week" when there are two). No coun
 6. Prices in plain numbers with what each includes; one honest risk reversal next to the action?
 7. The process in steps with real photos, and a sample of the result?
 8. The real objections answered? Neighbouring sections on different surfaces?
-9. Plain words, about 300 to 750 for a service; no names of technologies?
-10. The first screen loads static and fast; motion after the load; links tried in an in-app browser? The first screen holds in a wide window (1920 by 940) and on a small laptop (1366 by 700): the same scene, the headline in two or three lines?
+9. Plain words, as long as the decision needs (about 300 to 750 for a service, as a guide); no names of technologies?
+10. The first screen loads static and fast; motion after the load; links tried in an in-app browser? The first screen holds in a wide window (1920 by 940), on a common laptop (1536 by 730) and on a small low one (1366 by 650): the same scene, the headline in two or three lines, nothing lying on anything?
 11. No fake urgency, no invented numbers, reviews or clients?

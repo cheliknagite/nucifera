@@ -105,7 +105,7 @@ Quiet by choice: buttons and links answer with a little more light and a leaning
 | `.proofline` | two or three real facts in one quiet line under the action (`<b>` for the figures) |
 | `.send` | a typed first step, only for a product that begins with input: a `.field` with an input and the action beside it |
 | `.ph` | one calm grade for real snapshots on the dark theme |
-| `.first` | the first screen: a column as tall as the window; `.first__hook` is the big thing's own area and takes the height that is left; `.first--backdrop` puts it behind the copy; `.first--picture` puts a `.pic` behind everything |
+| `.first` | the first screen: a column as tall as the window; `.first__hook` is the big thing's own area and takes the height that is left; `.first--backdrop` puts it behind the copy; `.first--picture` puts a `.pic` behind everything. Its `.wrap` grows to fill the column: with a column of your own inside `.first` (copy above, a scene below) give that `.wrap` `flex: 0 0 auto`, or an empty band opens between the action and the scene |
 | `.scene`, `.scene__poster` | a canvas scene's box, and the image under an artwork or film scene |
 | `.world`, `.world__layer` | a layered world |
 | `.px`; `.world--px` with `data-px` and `--px` | pixel art at a whole scale without smoothing; a pixel world whose layers lean in whole art pixels (`world.md`, section 6) |
@@ -115,6 +115,13 @@ Quiet by choice: buttons and links answer with a little more light and a leaning
 | `.site-foot__name`, `--quiet` | the product's name set large across the footer: `<div class="site-foot__name" aria-hidden="true" style="--chars:6"><span>Name</span></div>` as the footer's last child. `--chars` is the number of letters; tune `--wide` (about .6 for the text face, about .8 for a wide display face) until the word spans the width uncut (`verify.mjs` warns when its end is cut off) |
 
 From `kit.css`: `.section` (the space between sections), `.t-hero`, `.t-section`, `.t-lead`, `.faq`, `.cta-bar`, `.btn`. From `motion.js`: `nuMotion.reveal` and `nuMotion.ctaBar`.
+
+Four things that break without a word from `verify.mjs`, so look for them:
+
+- **A main button outside `.first` and `.section`** is as wide as its row (the kit's `.btn--primary` is full width; the landing narrows it only inside those two). A first screen of your own without `.first` sets `width: auto` on its buttons.
+- **Your own columns on a composition**: a rule of yours such as `.lp-steps { grid-template-columns: ... }` also beats the composition's phone rule, and the section stays in two columns at 390. When you change a composition's columns, repeat its phone rule for your class.
+- **A block sized by `aspect-ratio` inside `.final`** (a scene in the final call) collapses to no width: `.final` centres its children. Give the block `width: 100%`.
+- **The last of an odd number of close-ups** (the third of three) spans the full width: it needs a picture about 1200 px wide, not the one cut for a half.
 
 ## 5. Section compositions
 

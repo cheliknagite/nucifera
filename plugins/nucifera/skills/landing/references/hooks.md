@@ -17,7 +17,7 @@ Every category has a page everyone builds: a headline on the left, a product scr
 | Huge type | the headline itself set huge in the display face, on the dark canvas or over a picture | giant white letters on violet; heavy black capitals on white; a short bank slogan on deep blue | the promise is short and strong | a slogan in a default sans on black; a sentence that fits any company |
 | The product, large | the real product or its real output shown big: a phone with the real app, a cover, a device, a collage of real work | a phone with the bank's app on saturated blue, a magazine cover in white space, a collage of real designs | the product exists and looks good | an invented dashboard; a small screenshot; a window of rounded boxes |
 | A living world | the product's world built in depth behind the text, often behind the whole page: drawn layers, characters living in it, small lives, the camera moving with the scroll (`world.md`, section 5) | — | the product has a world of its own, or a mascot that can live somewhere | a world drawn by code in flat blocks; one still picture dimmed behind the text |
-| A film | a short muted recording of the real thing, with a poster | — | the flow or the place is the pitch | stock footage; a film where nothing happens |
+| A film | a short muted recording of the real thing, with a poster; on a phone's first screen the poster stands alone (`convert.md`, section 7) | — | the flow or the place is the pitch | stock footage; a film where nothing happens |
 
 Two kinds may combine (huge type over a picture is the usual one), but one leads; say which.
 
@@ -41,13 +41,13 @@ A sketch answers one question: is this the page? It holds the real headline and 
 ## 5. Numbers
 
 - Share of the first screen: a picture or the product 50 to 100 %; huge type a headline of 120 to 200 px at 1440.
-- On the liked screens the words on the first screen were few: a headline of two to seven words, one sentence, one or two buttons.
+- On the liked screens the words on the first screen were few: a headline of two to seven words, one sentence, one action (a second button, where there was one, was quiet and led to the same goal).
 - Motion on the first screen: a picture that breathes over 20 to 30 seconds, a character that idles, a headline that arrives once.
 - Images on the page: 20 to 140 on strong landings, median 45. Pictures are most of what a visitor sees.
 
 ## 6. After the answer: narrow, keep the best, and look at real things
 
-- **Nothing liked**: three new concepts, different again in all four ways, each with one line on what the last round taught.
+- **Nothing liked**: three new concepts, different again in all three ways (section 3: the kind of big thing, the arrangement, what moves), each with one line on what the last round taught.
 - **Something liked**, a whole sketch or a part of one ("the pixel world", "the second one, but"): the direction is found and the rounds now narrow. Keep everything that was liked and change **one** thing at a time: two or three variants of only that one thing (three worlds behind the same figure and the same words; three headlines over the same picture), each labelled with the one way it differs. A miss can then be read: it says which variant missed.
 - **Keep the best so far.** `.design/DESIGN.md` names the best version so far and what was liked in it. A note on a fault of the best version ("it is a copy", "the pictures are too close", "too much pixel type") removes that fault from it and changes nothing else: never rebuild the page or reopen the concepts because of one fault. A copy of a reference is fixed by changing its face (its frames, its buttons, its type) while keeping the principle that was liked. In review a page called better was rebuilt after a note about one fault, and the rebuild was called weak.
 - **A complex mechanic gets a second look.** A camera that travels, a world that scrolls, a film that drives the page may be liked at first sight and rejected a day later. Before the whole page is built on one, show it again in the next session and ask once more. In review a camera travelling sideways was liked on the first day and rejected on the second, after the whole page had been built on it.

@@ -7,10 +7,15 @@
 // Pages built from assets/frame.html: every screen is shot at each width in the dark theme and at --light widths
 // in the light theme, and probe.js measures each screen. Other pages (landings) and URLs: still shots (the first
 // screen and a long view per width, the light theme through ?theme=light) and a walk in real time, screen by screen,
-// at 1440 and 390: detail on each screen, motion on the first one, layout faults, script errors. --landing fails a
-// nearly empty screen, a stretch of sparse ones, a still first screen, a page far over its word budget and blocks
-// still marked data-example from the starter page. --each "[data-concept]" is for a file of several sketches: every
-// matching block is also seen on its own, three frames in real time and one still frame (each-<n>-*.png).
+// at 1440 and 390: detail on each screen, motion on the first one, layout faults, script errors. The first screen is
+// also seen in three other desktop windows (1920 by 940, 1536 by 730, 1366 by 650) and the page once more on a 360 phone.
+// --landing fails a nearly empty screen, a stretch of sparse ones, a still first screen, a page that scrolls sideways
+// on a phone, a walk that did not run and blocks still marked data-example from the starter page. Words are counted
+// as a visitor sees them (not the ones hidden in the code); a heavy section is a warning, never a failure. --each "[data-concept]" is for a file of several sketches: every matching block is also seen on
+// its own, three frames in real time and one still frame (each-<n>-*.png). A site of several pages: give each page
+// its own folder with --out, or the next page's shots replace this one's.
+// Marks a page may carry: data-bleed on a picture meant to run off the screen edge, data-note on a builder's note
+// that is not page copy, <html data-hook="still"> on a concept of still art.
 // Writes <out>/report.md and <out>/report.json. Exit code 1 when anything FAILs.
 
 import { execFileSync, spawn } from 'node:child_process';
@@ -41,6 +46,9 @@ const pageWidths = opt('widths', '360,390,430,1440').split(',').map(Number);   /
 const lightWidths = opt('light', '390') === 'none' ? [] : opt('light', '390').split(',').filter(Boolean).map(Number);   /* --light none: a dark-only page */
 const HEIGHT = { 360: 780, 390: 844, 430: 932, 1440: 900 };
 const LONG = Number(opt('long', '9000'));   /* the long view of a plain page; raise it for very long pages */
+/* the desktop windows a first screen must hold in, beside the walk's 1440 by 900: a 1920 monitor, a 1536 laptop and a 1366 one,
+   each less the browser's own bars. Together with 1440 they are over half of desktop screens in use */
+const WINDOWS = [[1920, 940], [1536, 730], [1366, 650]];
 mkdirSync(out, { recursive: true });
 
 function findBrowser() {
@@ -129,7 +137,10 @@ async function cdp(wsUrl) {
     if (m.id && wait.has(m.id)) { const [res, rej] = wait.get(m.id); wait.delete(m.id); m.error ? rej(new Error(m.error.message)) : res(m.result); }
     else if (m.method === 'Runtime.exceptionThrown') { const d = m.params.exceptionDetails; errors.push(((d.exception && d.exception.description) || d.text || 'script error').split('\n')[0].slice(0, 200)); }
   });
-  const send = (method, params = {}) => new Promise((res, rej) => { wait.set(++id, [res, rej]); ws.send(JSON.stringify({ id, method, params })); });
+  /* no call waits for ever: a browser that stops answering ends the step, not the whole check */
+  const send = (method, params = {}, ms = 45000) => new Promise((res, rej) => { const n = ++id;
+    const t = setTimeout(() => { if (wait.delete(n)) rej(new Error(`${method} did not answer in ${ms / 1000} s`)); }, ms);
+    wait.set(n, [v => { clearTimeout(t); res(v); }, e => { clearTimeout(t); rej(e); }]); ws.send(JSON.stringify({ id: n, method, params })); });
   const evaluate = async expression => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.text); return r.result.value; };
   return { send, evaluate, errors, close: () => { try { ws.close(); } catch { /* already closed */ } } };
 }
@@ -147,28 +158,58 @@ const PIX = `window.nuPix = async (b64, key) => {
   window.nuPrev = window.nuPrev || {}; const prev = window.nuPrev[key]; let moved = null;
   if (prev && prev.length === lum.length) { let m = 0; for (let i = 0; i < lum.length; i++) if (Math.abs(lum[i] - prev[i]) > 14) m++; moved = Math.round(1000 * m / lum.length) / 10; }
   window.nuPrev[key] = lum; return { busy: Math.round(100 * busy / n), moved };
-}; 0`;
+};
+/* a canvas kept in memory, not on the graphics card: a headless browser's card stops at about 8000px, and a page is taller */
+window.nuLongStart = (w, h) => { const c = new OffscreenCanvas(w, h); window.nuLong = { c, g: c.getContext('2d', { willReadFrequently: true }) }; return 0; };
+window.nuLongTile = async (b64, y) => { const bmp = await createImageBitmap(await (await fetch('data:image/png;base64,' + b64)).blob()); window.nuLong.g.drawImage(bmp, 0, y); bmp.close(); return 0; };
+/* the picture of a long page runs to ten megabytes and more: one answer of that size breaks the debugging socket, so it leaves in parts */
+window.nuLongEnd = async () => { const buf = new Uint8Array(await (await window.nuLong.c.convertToBlob({ type: 'image/png' })).arrayBuffer()); window.nuLong = null;
+  let s = ''; for (let i = 0; i < buf.length; i += 32768) s += String.fromCharCode.apply(null, buf.subarray(i, i + 32768)); window.nuLongOut = btoa(s); return window.nuLongOut.length; };
+window.nuLongPart = (a, b) => window.nuLongOut.slice(a, b);
+0`;
+/* for the long view: what is pinned to the window (a fixed header, a bottom bar, a chat bubble) would repeat on every screen,
+   so below the first screen it is hidden for the shot. A backdrop that fills the window stays. */
+const PINHIDE = `(() => { const vw = innerWidth, vh = innerHeight; let n = 0;
+  for (const el of document.body.querySelectorAll('*')) { const cs = getComputedStyle(el); if (cs.position !== 'fixed' && cs.position !== 'sticky') continue;
+    if (cs.display === 'none' || cs.visibility === 'hidden') continue; const r = el.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    const bar = cs.position === 'sticky' && r.height <= 140 && r.width >= vw * .6 && r.top <= 8 && r.top >= -2;
+    if (!bar && !(cs.position === 'fixed' && r.width * r.height < vw * vh * .5)) continue;
+    el.dataset.nuPin = el.style.getPropertyValue('visibility') || '-'; el.style.setProperty('visibility', 'hidden', 'important'); n++; }
+  return n; })()`;
+const PINSHOW = `(() => { for (const el of document.querySelectorAll('[data-nu-pin]')) { const v = el.dataset.nuPin; v === '-' ? el.style.removeProperty('visibility') : el.style.setProperty('visibility', v); delete el.dataset.nuPin; } return 0; })()`;
 /* runs in the page at each stop: words on screen, things to look at, and the three layout faults */
 const DOMPROBE = `(() => {
   /* a phone zooms out to fit a page wider than itself, and innerWidth grows with it: the layout width is the phone's real one */
   const root = document.documentElement, phone = root.clientWidth < 700, vw = phone ? root.clientWidth : innerWidth, vh = phone ? root.clientHeight : innerHeight;
-  const o = { words: 0, objects: 0, cut: [], stretched: [], floating: [], labels: [], wide: 0, off: [], small: [], taps: [] };
+  const o = { words: 0, objects: 0, cut: [], stretched: [], floating: [], labels: [], over: [], wide: 0, off: [], small: [], taps: [] };
   const add = (list, s) => { if (list.length < 4 && !list.includes(s)) list.push(s); };
+  /* seen by a visitor: not hidden by itself or by anything it stands in (display, visibility, opacity 0, the hidden attribute) */
+  const shown = el => !el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true });
+  const lines = [];   /* every line of text on the screen, to find words lying on other words */
+  /* a bar or a header that stays in place covers the page under it by design: its words are compared only with each other */
+  const pins = new Map(), pinned = el => { if (!pins.has(el)) { let f = null; for (let e = el; e && e !== document.body; e = e.parentElement) { const ps = getComputedStyle(e).position; if (ps === 'fixed' || ps === 'sticky') { f = e; break; } } pins.set(el, f); } return pins.get(el); };
   if (phone) { const sw = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth); if (sw > vw + 2) o.wide = sw; }
   const vis = r => r.width > 0 && r.height > 0 && r.bottom > 4 && r.top < vh - 4 && r.right > 0 && r.left < vw;
   const sel = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList && el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
   const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let node;
   while ((node = tw.nextNode())) { const t = node.nodeValue.trim(); if (!t) continue; const p = node.parentElement;
     if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(p.tagName)) continue;
-    const cs = getComputedStyle(p); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) continue;
+    if (!shown(p) || p.closest('[aria-hidden="true"], [data-note]')) continue;
+    const cs = getComputedStyle(p);
     const rg = document.createRange(); rg.selectNodeContents(node); const r = rg.getBoundingClientRect();
     if (!vis(r)) continue;
     o.words += (t.match(/[\\p{L}\\p{N}]+/gu) || []).length;
+    if (/[\\p{L}\\p{N}]{2}/u.test(t) && lines.length < 400) for (const lr of rg.getClientRects()) if (lr.width > 10 && lr.height > 6 && vis(lr)) lines.push({ p, r: lr, pin: pinned(p) });
     if (!phone || !/[\\p{L}\\p{N}]{2}/u.test(t)) continue;
     /* a phone's own faults: words that run off the side or are cut short, and type too small to read */
     if (r.right > vw + 4 || r.left < -4) add(o.off, sel(p) + ' runs off the side');
     else if (cs.textOverflow === 'ellipsis' && cs.overflowX !== 'visible' && p.scrollWidth > p.clientWidth + 1) add(o.off, sel(p) + ' is cut short');
     if (parseFloat(cs.fontSize) < 12.5) add(o.small, sel(p) + ' (' + parseFloat(cs.fontSize) + 'px)'); }
+  /* words lying on other words: two lines of different elements that share at least two fifths of the lower line's height */
+  for (let i = 0; i < lines.length && o.over.length < 4; i++) for (let j = i + 1; j < lines.length; j++) { const a = lines[i], b = lines[j];
+    if (a.p === b.p || a.pin !== b.pin || a.p.contains(b.p) || b.p.contains(a.p)) continue;
+    const ix = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), iy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+    if (ix >= 12 && iy >= Math.max(6, Math.min(a.r.height, b.r.height) * .4)) { add(o.over, sel(a.p) + ' and ' + sel(b.p)); break; } }
   if (phone) for (const el of document.querySelectorAll('button, a.btn, summary, [role="button"], select, input:not([type="hidden"])')) { const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
     if (!vis(r) || cs.visibility === 'hidden' || +cs.opacity === 0 || el.disabled) continue;
     if (r.height < 40 || r.width < 40) add(o.taps, sel(el) + ' (' + Math.round(r.width) + ' × ' + Math.round(r.height) + 'px)'); }
@@ -176,27 +217,43 @@ const DOMPROBE = `(() => {
     if (!vis(r) || r.width < 64 || r.height < 48) continue;
     if (el.tagName.toLowerCase() === 'svg' && el.closest('button, a')) continue;
     o.objects++;
-    if (el.tagName.toLowerCase() !== 'svg' && r.width < vw * .98 && (r.right > vw + 6 || r.left < -6)) o.cut.push(sel(el));
+    if (el.tagName.toLowerCase() !== 'svg' && r.width < vw * .98 && (r.right > vw + 6 || r.left < -6) && !el.closest('[data-bleed]')) o.cut.push(sel(el));
     if (el.tagName === 'IMG' && el.naturalWidth && el.naturalWidth < r.width * .9 && !/pixelated|crisp-edges/.test(getComputedStyle(el).imageRendering)) o.stretched.push(sel(el) + ' (' + el.naturalWidth + 'px wide, shown at ' + Math.round(r.width) + 'px)'); }
   /* the product's name set large in the footer (landing.css, .site-foot__name): wider than the footer, its end is cut off silently */
   for (const el of document.querySelectorAll('.site-foot__name')) { const c = el.firstElementChild;
     if (c && vis(el.getBoundingClientRect()) && c.scrollWidth > el.clientWidth + 2) add(o.cut, sel(el) + ' (the name is wider than the footer and loses its end: raise --wide)'); }
   const hasText = el => [...el.childNodes].some(n => n.nodeType === 3 && /[\\p{L}\\p{N}]{2}/u.test(n.nodeValue));
+  /* are the element's own words under this point? Its box alone is not enough: a link stretched over a whole card has its words elsewhere */
+  const textAt = (el, x, y) => [...el.childNodes].some(n => { if (n.nodeType !== 3 || !/[\\p{L}\\p{N}]{2}/u.test(n.nodeValue)) return false;
+    const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].some(q => x >= q.left - 2 && x <= q.right + 2 && y >= q.top - 2 && y <= q.bottom + 2); });
   for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el);
     if (cs.position !== 'fixed' || cs.visibility === 'hidden' || +cs.opacity < .3 || cs.display === 'none') continue;
     const r = el.getBoundingClientRect(); const area = r.width * r.height;
     if (!vis(r) || area < 600 || area > vw * vh * .4) continue;
     if (r.top <= 1 || r.bottom >= vh - 1) continue;
-    for (const fx of [.2, .5, .8]) { const under = document.elementsFromPoint(r.left + r.width * fx, r.top + r.height / 2).find(u => u !== el && !el.contains(u) && !u.contains(el) && hasText(u));
+    for (const fx of [.2, .5, .8]) { const px = r.left + r.width * fx, py = r.top + r.height / 2, under = document.elementsFromPoint(px, py).find(u => u !== el && !el.contains(u) && !u.contains(el) && textAt(u, px, py));
       if (under) { o.floating.push(sel(el) + ' lies over ' + sel(under)); break; } } }
   /* a label set over a picture by position (a reading on a photo, a tag) that has slid onto other words */
   for (const el of document.querySelectorAll('body *')) { const cs = getComputedStyle(el);
     if (cs.position !== 'absolute' || cs.visibility === 'hidden' || +cs.opacity < .3 || cs.display === 'none' || !hasText(el)) continue;
     const r = el.getBoundingClientRect(); if (!vis(r) || r.width * r.height > vw * vh * .08) continue;
-    for (const [fx, fy] of [[.15, .5], [.5, .5], [.85, .5]]) { const under = document.elementsFromPoint(r.left + r.width * fx, r.top + r.height * fy).find(u => u !== el && !el.contains(u) && !u.contains(el) && hasText(u) && getComputedStyle(u).position !== 'absolute');
+    for (const [fx, fy] of [[.15, .5], [.5, .5], [.85, .5]]) { const px = r.left + r.width * fx, py = r.top + r.height * fy, under = document.elementsFromPoint(px, py).find(u => u !== el && !el.contains(u) && !u.contains(el) && textAt(u, px, py) && getComputedStyle(u).position !== 'absolute');
       if (under) { o.labels.push(sel(el) + ' lies over the words of ' + sel(under)); break; } } }
   o.labels = [...new Set(o.labels)].slice(0, 4);
   return o;
+})()`;
+/* runs in the page once the walk has reached its end: the words a visitor can see on the whole page. What the code holds
+   but does not show (another tab's panel, a closed answer, a caption that waits for its turn, a builder's note marked
+   data-note) is not counted: cutting copy a visitor needs to make room for hidden words was the wrong fix */
+const PAGEWORDS = `(() => {
+  const shown = el => !el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true });
+  let words = 0; const tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let node;
+  while ((node = tw.nextNode())) { const t = node.nodeValue.trim(); if (!t) continue; const p = node.parentElement;
+    if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(p.tagName) || p.closest('svg, [aria-hidden="true"], [data-note]') || !shown(p)) continue;
+    const g = document.createRange(); g.selectNodeContents(node); const r = g.getBoundingClientRect(); if (!r.width || !r.height) continue;
+    words += (t.match(/[\\p{L}\\p{N}][\\p{L}\\p{N}'’-]*/gu) || []).length; }
+  const count = q => [...document.querySelectorAll(q)].filter(shown).length;
+  return { words, nsec: Math.max(1, count('section'), count('h2') + 1) };
 })()`;
 /* the first screen of a landing: how big its biggest picture and its biggest headline are, and runs of small things of one kind */
 const FIRSTPROBE = `(() => {
@@ -304,6 +361,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         if (f) pxScales(f.px, `at ${w}px`).forEach(warn);
         dom.floating.forEach(c => warn(`at ${w}px a fixed element covers text: ${c}`));
         dom.labels.forEach(c => warn(`at ${w}px a label placed over a picture covers text: ${c}; keep the picture and its labels in one wrapper sized to the picture`));
+        dom.over.forEach(c => warn(`at ${w}px words lie on other words on ${where.split(' at ')[0]}: ${c}`));
         /* the phone's own faults (references/page.md, On a phone) */
         if (dom.wide && !res.wide) { res.wide = dom.wide; (landing ? res.fail : res.warn).push(`the page scrolls sideways at ${w}px (it is ${dom.wide}px wide): something is wider than the phone; recompose it into the column`); }
         dom.off.forEach(c => warn(`text does not fit at ${w}px: ${c}`));
@@ -315,16 +373,48 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
           if (f.lines >= 4) warn(`the headline breaks into ${f.lines} lines at ${w}px: it reads as squeezed; widen its column (about half the screen or more) or shorten it`);
           f.crop.forEach(c => warn(`the first screen's picture is cropped hard at ${w}x${h}: ${c}; it reads as zoomed in`));
           /* people open the page in other windows: a wide and low one, a small laptop. The first screen must hold in each. */
-          for (const [ww, hh] of [[1920, 940], [1366, 700]]) {
+          for (const [ww, hh] of WINDOWS) {
             await page.send('Emulation.setDeviceMetricsOverride', { width: ww, height: hh, deviceScaleFactor: 1, mobile: false }); await sleep(700);
-            const g = await page.evaluate(FIRSTPROBE), shot = join(out, `first-${ww}x${hh}.png`);
+            const g = await page.evaluate(FIRSTPROBE), d = await page.evaluate(DOMPROBE), shot = join(out, `first-${ww}x${hh}.png`);
             writeFileSync(shot, Buffer.from(await grab(), 'base64')); report.shots.push(shot);
+            d.over.forEach(c => warn(`in a ${ww}x${hh} window words lie on other words on the first screen: ${c}; what is placed from the bottom of a low window climbs onto what stands above it`));
+            d.floating.forEach(c => warn(`in a ${ww}x${hh} window a fixed element covers text: ${c}`));
+            d.labels.forEach(c => warn(`in a ${ww}x${hh} window a label placed over a picture covers text: ${c}`));
             if (g.lines >= 4) warn(`the headline breaks into ${g.lines} lines in a ${ww}x${hh} window: set its size and its column so it holds two or three lines in every desktop window`);
             g.crop.forEach(c => warn(`in a ${ww}x${hh} window the first screen's picture is cropped hard: ${c}; it reads as zoomed in. Use a wider picture (16:9 or wider), keep its subject in the middle band, or size it by height`));
             if (g.big < 33 && g.type < 110 && !g.figure) warn(`no big thing on the first screen in a ${ww}x${hh} window`);
           }
           await page.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(500);
         }
+      }
+      if (w === walkWidths[0]) { try { res.page = await page.evaluate(PAGEWORDS); } catch { /* the count from the code stays */ } }
+      /* the whole page in one picture, as the walk left it: its screens shot again and put one under another. The window keeps
+         its height, so blocks sized by the window keep their shape. (One capture of the whole page stalls the browser on
+         pages with large pictures, so the page is never captured in one piece.) */
+      try {
+        await helper.evaluate(`nuLongStart(${w}, ${Math.max(h, Math.min(total, stops.length * h))})`);
+        for (let i = 0; i < stops.length; i++) {
+          if (i && stops[i] === stops[i - 1]) continue;
+          await page.evaluate(`scrollTo(0, ${stops[i]}); 0`); await sleep(250);
+          if (i) { await page.evaluate(PINHIDE); await sleep(60); }
+          const tile = await grab(); if (i) await page.evaluate(PINSHOW);
+          await helper.evaluate(`nuLongTile(${JSON.stringify(tile)}, ${stops[i]})`);
+        }
+        const size = await helper.evaluate('nuLongEnd()'); let long = '';
+        for (let a = 0; a < size; a += 3000000) long += await helper.evaluate(`nuLongPart(${a}, ${a + 3000000})`);
+        await helper.evaluate('window.nuLongOut = null; 0');
+        const file = join(out, `page-${w}-long.png`); writeFileSync(file, Buffer.from(long, 'base64')); if (!report.shots.includes(file)) report.shots.push(file);
+      } catch { try { await page.evaluate(PINSHOW); } catch { /* the page is gone */ } /* no long view at this width */ }
+      if (w < 700 && w > 360) {   /* the narrowest common phone: what fits at 390 can run off the side at 360 */
+        await page.send('Emulation.setDeviceMetricsOverride', { width: 360, height: 780, deviceScaleFactor: 1, mobile: true });
+        await page.send('Page.navigate', { url: pageUrl }); await sleep(1500); await page.evaluate(SETTLE);
+        const tall = await page.evaluate('Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)');
+        for (let y = 0, k = 0; y < Math.max(1, tall - 8) && k < 24; y += 780, k++) {
+          await page.evaluate(`scrollTo(0, ${y}); 0`); await sleep(250); const d = await page.evaluate(DOMPROBE);
+          if (d.wide && !res.wide360) { res.wide360 = d.wide; (landing ? res.fail : res.warn).push(`the page scrolls sideways at 360px (it is ${d.wide}px wide): something is wider than a narrow phone`); }
+          d.off.forEach(c => warn(`text does not fit at 360px: ${c}`));
+          d.over.forEach(c => warn(`at 360px words lie on other words: ${c}`));
+          d.taps.forEach(c => warn(`too small for a finger at 360px: ${c}; a tap target is at least 44px`)); }
       }
       /* a calm screen between dense ones is rhythm (a statement, the final call); a stretch of them, or too many, is an empty page */
       const thin = res.screens.filter(s => s.busy < 24), row = thin.find(s => thin.some(o => o.n === s.n + 1 && o.y - s.y > h * .6));   /* the last stop overlaps the one before it: that pair is one place */
@@ -383,11 +473,11 @@ if (!isUrl) { const listed = pre(await dump({ list: 1 }), 'ui-screens'); try { s
 
 if (!screens.length) {
   report.mode = 'page';
+  const walkOn = opt('walk', 'on') !== 'off' && typeof WebSocket === 'function', walked = walkOn ? [1440, 390].filter(w => pageWidths.includes(w)) : [];
   for (const w of pageWidths) {
     report.shots.push(frameShot({}, w, HEIGHT[w] || 900, join(out, `page-${w}.png`)));
-    report.shots.push(frameShot({}, w, LONG, join(out, `page-${w}-long.png`)));
+    if (!walked.includes(w)) report.shots.push(frameShot({}, w, LONG, join(out, `page-${w}-long.png`)));   /* the walk makes a truer long view at its widths */
   }
-  if (args.includes('--landing')) report.shots.push(frameShot({}, 1400, 800, join(out, 'page-1400x800.png')));   /* a lower window: is the hook still inside the first screen? */
   for (const w of lightWidths) {
     report.shots.push(frameShot({ theme: 'light' }, w, HEIGHT[w] || 900, join(out, `page-${w}-light.png`)));
     report.shots.push(frameShot({ theme: 'light' }, w, LONG, join(out, `page-${w}-light-long.png`)));
@@ -397,12 +487,9 @@ if (!screens.length) {
     const text = src.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
     const words = (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
     const details = (src.match(/<details\b/gi) || []).length, named = (src.match(/<details\b[^>]*\bname\s*=/gi) || []).length;
-    report.page = { words, details, namedDetails: named };
     const landing = args.includes('--landing');
-    /* words are counted by the section (landing skill, references/page.md, Words): a page of many sections may be long when each explains itself */
-    const nsec = Math.max(1, (src.match(/<section\b/gi) || []).length, (src.match(/<h2\b/gi) || []).length + 1), per = Math.round(words / nsec);   /* a section is a <section> or a second-level heading */
-    if (landing && per > 160) report.pageFail.push(`${words} words in ${nsec} sections, about ${per} a section: a section reads in 40 to 90; cut, or move the details to their own pages (landing skill, references/page.md)`);
-    else if (per > 110 && words > 600) report.pageWarn.push(`${words} words in ${nsec} sections, about ${per} a section: keep a section to 40 to 90 words (landing skill, references/page.md)`);
+    /* a section is a <section> or a second-level heading; the budget is judged after the walk, by the words a visitor can see */
+    report.page = { words, nsec: Math.max(1, (src.match(/<section\b/gi) || []).length, (src.match(/<h2\b/gi) || []).length + 1), details, namedDetails: named };
     const examples = [...src.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/<[a-z][^>]*\sdata-example(?:="([^"]*)")?/gi)].map(m => m[1] || 'block');
     if (landing && examples.length) report.pageFail.push(`${examples.length} blocks still show the starter's example product (data-example: ${[...new Set(examples)].slice(0, 6).join(', ')}): fill them with the real product and remove the attribute, or delete them`);
     if (details >= 3 && named < details) report.pageWarn.push('the questions can stay open together: give their <details> one shared name, one answer at a time');
@@ -411,13 +498,14 @@ if (!screens.length) {
       const clean = src.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
       const lines = [...clean.matchAll(/<(h[1-3]|button)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => plain(m[2]))
         .concat([...clean.matchAll(/<(p|a|span|div)\b[^>]*class="[^"]*\b(t-lead|btn)\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => plain(m[3]))).filter(Boolean);
-      const dashed = lines.filter(l => /\S\s[—–-]\s\S/.test(l)), notJust = lines.filter(l => /\bnot (just|only)\b[^.]*\bbut\b/i.test(l)), marks = lines.filter(l => /[→✅✨\u{1F680}]/u.test(l));
+      const links = [...clean.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map(m => plain(m[1])).filter(Boolean)
+        .map(l => l.length < 80 ? l : /[→✅✨\u{1F680}]\s*$/u.test(l) ? '...' + l.slice(-50) : '').filter(Boolean);   /* "See the set →": the arrow reads the same in a plain link, and at the end of a card that is one link */
+      const dashed = lines.filter(l => /\S\s[—–-]\s\S/.test(l)), notJust = lines.filter(l => /\bnot (just|only)\b[^.]*\bbut\b/i.test(l)), marks = [...new Set(lines.concat(links))].filter(l => /[→✅✨\u{1F680}]/u.test(l));
       const cite = list => list.slice(0, 3).map(l => `"${l.length > 70 ? l.slice(0, 67) + '...' : l}"`).join(', ');
       if (dashed.length) report.pageWarn.push(`${dashed.length} heading, lead or button line joins two halves with a dash, which reads as AI-written: ${cite(dashed)}; say it as one plain sentence`);
       if (notJust.length) report.pageWarn.push(`"not just ... but" reads as AI-written: ${cite(notJust)}`);
-      if (marks.length) report.pageWarn.push(`arrows or emoji inside headings and buttons read as AI-written: ${cite(marks)}`);
+      if (marks.length) report.pageWarn.push(`arrows or emoji inside headings, buttons and links read as AI-written: ${cite(marks)}`);
     }
-    report.warn += report.pageWarn.length; report.fail += report.pageFail.length;
   }
   if (opt('walk', 'on') !== 'off') {
     if (typeof WebSocket !== 'function') report.walkNote = 'The walk needs Node 22 or newer: only still screenshots were taken.';
@@ -426,10 +514,19 @@ if (!screens.length) {
       report.walk = await walkPage(base, ww.length ? ww : [pageWidths[0]], args.includes('--landing'), opt('each'));
       for (const r of report.walk) { report.fail += r.fail.length; report.warn += r.warn.length; }
     } catch (e) { report.walkNote = 'The walk did not run: ' + e.message; }
-    if (report.walkNote && args.includes('--landing')) { report.warn++; report.walkNote = 'WARN ' + report.walkNote + ' The landing checks (empty screens, motion, layout faults) were skipped: run it again.'; }
+    /* a landing that was not walked is not checked: that is never a pass */
+    if (report.walkNote && args.includes('--landing')) { report.fail++; report.walkNote = 'FAIL ' + report.walkNote + ' The landing checks (empty screens, motion, layout faults) did not run, so the page is not checked: run it again, and with Node 22 or newer.'; }
+  }
+  if (report.page) {   /* the word budget, by the section (landing skill, references/page.md, Words): a page of many sections may be long when each explains itself */
+    const seen = ((report.walk || [])[0] || {}).page, p = report.page, landing = args.includes('--landing');
+    if (seen) { p.inCode = p.words; p.words = seen.words; p.nsec = seen.nsec; }
+    const per = Math.round(p.words / p.nsec);
+    /* a warning, never a failure: no measurement sets a limit on words, so the cold reader decides */
+    if (per > 110 && p.words > 600) report.pageWarn.push(`${p.words} words in ${p.nsec} sections, about ${per} a section: keep a section to 40 to 90 words (landing skill, references/page.md)`);
+    report.warn += report.pageWarn.length; report.fail += report.pageFail.length;
   }
   report.note = args.includes('--landing')
-    ? 'page-<width>.png is the first screen with motion reduced (page-1400x800.png: the same on a lower window; first-1920x940.png and first-1366x700.png: the first screen in a wide and in a small desktop window); walk-<width>-NN.png are the screens in real time, so a counting figure or a drawing chart may be caught midway; each-<n>-*.png (with --each) are the blocks one by one; -long.png is a tall view where blocks sized in vh look stretched. ' +
+    ? 'page-<width>.png is the first screen with motion reduced; first-<window>.png is the first screen in three more desktop windows (a wide monitor, a common laptop, a small low laptop); walk-<width>-NN.png are the screens in real time, so a counting figure or a drawing chart may be caught midway; each-<n>-*.png (with --each) are the blocks one by one; page-1440-long.png and page-390-long.png are the whole page as the walk left it, its screens put one under another (what is pinned to the window, a header or a bottom bar, shows on the first screen only; the other -long.png are a tall window where blocks sized in vh look stretched). The page was also read once at 360px for what runs off a narrow phone. ' +
       'Thresholds: a screen with detail on under 15 % of it is nearly empty, under 24 % sparse, under 20 % thin; a first screen (or a block) where under 0.3 % changes in three seconds stands still.'
     : 'No frame.js screens found: no layout measurements. page-<width>.png is the first screen; walk-<width>-NN.png are the screens in real time; ' +
       '-long.png is the page in a tall view (--long, 9000px by default) (sections sized in vh look stretched there, blank space after the footer is outside the page). ' +
@@ -450,7 +547,7 @@ if (!screens.length) {
 const md = [`# Verify: ${target}`, '', `${report.when} · ${browser}`, ''];
 if (report.note) md.push(report.note, '');
 md.push(`**${report.fail} FAIL · ${report.warn} WARN**`, '');
-if (report.page) md.push(`Page text: ${report.page.words} words`, ...report.pageFail.map(w => `- FAIL ${w}`), ...report.pageWarn.map(w => `- WARN ${w}`), '');
+if (report.page) md.push(`Page text: ${report.page.words} words` + (report.page.inCode != null ? ` a visitor can see (${report.page.inCode} in the code, with what is hidden: other tabs, closed answers, captions that wait)` : ' in the code (the walk did not run, so hidden words are counted too)'), ...report.pageFail.map(w => `- FAIL ${w}`), ...report.pageWarn.map(w => `- WARN ${w}`), '');
 if (report.walkNote) md.push(report.walkNote, '');
 for (const r of report.walk || []) md.push(`## Walk · ${r.width}x${r.height} · first screen: ${r.motion} % of it moves`,
   ...r.screens.map(s => `- screen ${s.n}: detail on ${s.busy} %, ${s.words} words, ${s.objects} media (img, video, canvas, svg)`), ...(r.each || []).map(e => `- block ${e.n}: ${e.motion} % of it moves (each-${e.n}-motion-1..3.png, each-${e.n}-still.png)`), ...r.fail.map(f => `- FAIL ${f}`), ...r.warn.map(w => `- WARN ${w}`), '');
