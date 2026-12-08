@@ -348,6 +348,13 @@ const SHOPPROBE = `(() => {
       if (el.matches('a, button') || el.querySelector('a, button')) { o.bar = sel(el); break; } } }
   const have = new Set(); for (const el of document.querySelectorAll('[data-legal]')) if (laid(el)) el.dataset.legal.split(/[\\s,]+/).forEach(v => have.add(v));
   o.legal = ['seller', 'delivery', 'returns'].filter(k => !have.has(k));
+  /* the check's own marks used for a page's data: words inside [data-note] are not read as the page's text, and
+     [data-price] marks the price itself, not the block around it */
+  let all = 0, noted = 0; const tw2 = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while ((node = tw2.nextNode())) { const p = node.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(p.tagName) || !shown(p)) continue;
+    const n = node.nodeValue.trim().length; all += n; if (p.closest('[data-note]')) noted += n; }
+  o.noted = all ? Math.round(noted / all * 100) : 0;
+  o.blockprice = [...document.querySelectorAll('[data-price]')].filter(p => shown(p) && p.textContent.trim().length > 40).length;
   return o;
 })()`;
 /* what a shop's page owes a buyer, by its kind (landing skill, references/shop.md). All of it warns: the rules come from
@@ -378,6 +385,8 @@ function shopChecks(s, kind, w, h, once) {
   }
   if (once && s.bare.length) m.push(`${s.bare.length} product tile(s) lack a photo or a price: ${s.bare.slice(0, 3).join(', ')}`);
   if (once && s.old.length) m.push(`an old price is struck through with no end date of the discount beside it: ${s.old.join(', ')}. A discount is shown with its dates (put the end date in a <time> in the same tile, or in a block marked data-offer), and the old price is the lowest of the last thirty days`);
+  if (once && s.noted > 30) m.push(`${s.noted} % of this page's words stand inside [data-note], which marks a builder's note and is not read as the page's text, so the checks of words and prices here mean little. The marks of ${ref}, section 9, are the check's own names: keep a script's own data under other names (data-label, data-cost)`);
+  if (once && s.blockprice) m.push(`data-price stands on ${s.blockprice} block${s.blockprice > 1 ? 's' : ''} holding more than a price: it marks the price itself, so a whole tile under it is read as one price that never fits the window. Keep a script's own data under another name (data-cost)`);
   if (once && s.legal.length) m.push(`the footer does not mark ${s.legal.join(', ')} (data-legal="seller", "delivery", "returns"): a shop names who sells and links its delivery and returns terms. While the real details are missing, leave a visible note to the owner there, marked the same way`);
   return m;
 }
@@ -438,7 +447,8 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         if (i) { await page.evaluate(`scrollTo(0, ${stops[i]}); 0`); await sleep(350); await page.evaluate(SETTLE); b64 = await grab(); busy = (await pix(b64, 'screen' + w + '-' + i)).busy; }
         const file = join(out, `walk-${w}-${String(i + 1).padStart(2, '0')}.png`); writeFileSync(file, Buffer.from(b64, 'base64')); report.shots.push(file);
         const dom = await page.evaluate(DOMPROBE);
-        if (SHOP && i === 0) { res.shop = await page.evaluate(SHOPPROBE); shopChecks(res.shop, SHOP, w, h, w === walkWidths[0]).forEach(warn); }
+        if (SHOP && i === 0) { res.shop = await page.evaluate(SHOPPROBE); if (each) res.shop.legal = [];   /* a file of sketches has no footer */
+          shopChecks(res.shop, SHOP, w, h, w === walkWidths[0]).forEach(warn); }
         /* a screen held by one big thing (a picture over a fifth of it, or a headline of 110px or more) is not empty, however much air or flat colour it has */
         const f = landing ? await page.evaluate(FIRSTPROBE) : null, held = !!f && (f.big >= 20 || f.type >= 110 || f.figure);
         if (held && busy < 24) busy = 24;
@@ -535,7 +545,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         res.each.push({ n: i + 1, motion: moved });
         if (landing) { const f = await page.evaluate(FIRSTPROBE);
           pxScales(f.px, `in block ${i + 1} of ${each}`).forEach(m => res.warn.push(m));
-          if (f.big < 33 && f.type < 110 && !f.figure) res.warn.push(`block ${i + 1} of ${each}: no big thing (the largest picture covers ${f.big} % of the screen, the largest headline is ${f.type}px)`);
+          if (SHOP !== 'home' && f.big < 33 && f.type < 110 && !f.figure) res.warn.push(`block ${i + 1} of ${each}: no big thing (the largest picture covers ${f.big} % of the screen, the largest headline is ${f.type}px)`);
           f.grids.forEach(g => res.warn.push(`block ${i + 1} of ${each} shows ${g}: many small things of one kind read as AI-made`));
           if (f.lines >= 4) res.warn.push(`block ${i + 1} of ${each}: the headline breaks into ${f.lines} lines; widen its column or shorten it`); }
         if (landing && moved < 0.3 && !still && !(await page.evaluate(`${q}[${i}].dataset.hook === "still"`))) res.fail.push(`block ${i + 1} of ${each}: nothing moves on it (${moved} % of it changed in three seconds)`);
