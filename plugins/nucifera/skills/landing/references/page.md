@@ -74,6 +74,7 @@ When the story does not fit a short home page, do not lengthen it: split it.
 - Detail pages: one subject each (how it works, pricing, download, help). They keep the header, the big thing in a smaller form and the same look.
 - Questions live on the help page; the home page keeps at most the three or four that stop a visitor.
 - Every page has the main action; the header shows where the visitor is.
+- A shop (many goods to choose from) is its own kind of site, with its own first screen and pages: `shop.md`.
 
 ## 6. Rhythm and surfaces
 
@@ -131,4 +132,5 @@ A phone page is not the desktop page squeezed into one column: a section is rebu
 - It warns about: one sparse screen, a stretch with no words, words lying on other words, a label placed over a picture lying on other words, media cut by an edge (a picture meant to run off the edge is marked `data-bleed`), stretched images, a small fixed element over text, questions that can stay open together; at 390, text that runs off the side or is cut short, text under 13px, a button too small for a finger; and it reads the page once more at 360 for what runs off a narrow phone.
 - `page-1440-long.png` and `page-390-long.png` show the whole page in one picture as the walk left it: its screens one under another, with what is pinned to the window (a header, a bottom bar) on the first screen only.
 - A site of several pages: check each page into its own folder (`--out verify/<page>`), or the next page's shots replace the last one's.
+- A shop's pages are checked as their own kinds (`--landing --shop home`, `--shop list`, `--shop product`): `shop.md`, section 9. Product tiles are not counted as small things of one kind, and a shop's home is not asked for a big thing or a living first screen: its goods hold it.
 - Then the critic's landing pass (`agents/design-critic.md`).

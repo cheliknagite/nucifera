@@ -2,8 +2,8 @@
 name: landing
 description: >-
   Use when the user asks to design, build or redo a landing page, a product
-  website, a home page, a promo or marketing page, or a small site of several
-  pages. Runs the landing mode of the nucifera style: it reads the project and
+  website, a home page, a promo or marketing page, a small site of several
+  pages, or an online shop. Runs the landing mode of the nucifera style: it reads the project and
   writes the product's passport, asks the user what the page sells and what it
   is remembered by, then shows three concepts of that, each built on one big thing (a picture of the product's world, characters, huge
   type or the product itself), pictures gathered before the sketches, the
@@ -29,14 +29,16 @@ Priority: the user's brief > the project's `.design/brand.css` and `.design/DESI
 
 **A small change to an existing landing** (one block, the copy, a colour, spacing): read `.design/DESIGN.md` and the page, make the change, run verify once. No concept round and no critic.
 
+**A shop** (many goods a visitor chooses from) is not a landing with a catalogue attached: its first screen shows the goods, the way to the catalogue and the cart. Decide the kind of site in Step 1; for a shop read `references/shop.md`, which says how each step below changes.
+
 **Reading.** Read this file and the references each step names, nothing more; `../ui/SKILL.md` is not needed for a landing. Copy the asset files without reading them: their classes and calls are listed in `references/parts.md`.
 
 ## Step 1. Understand the product
 
-Read `references/product.md`.
+Read `references/product.md`; for a shop, `references/shop.md` too.
 
 - Read the project folder for what the product is, whom it is for, what it solves and does (`references/product.md`, section 1), and `.design/calibration.md` (what this user liked and rejected before) when it exists.
-- Write the product's passport at the top of `.design/DESIGN.md` (section 2), with one line on who arrives, from where and what they should feel in the first three seconds, and the list of material: real screens, photos of the product, the team, the clients and the place, artwork, real numbers. A product without screens has no interface to show yet: an interface invented from boxes is the most AI-looking thing a landing can carry.
+- Write the product's passport at the top of `.design/DESIGN.md` (section 2), with one line on who arrives, from where and what they should feel in the first three seconds, the kind of site (a landing, a landing with a page or two, or a shop: `references/shop.md`, section 1), and the list of material: real screens, photos of the product, the team, the clients and the place, artwork, real numbers. A product without screens has no interface to show yet: an interface invented from boxes is the most AI-looking thing a landing can carry.
 - When the folder says little (an idea in one sentence, code without descriptions, a product not built yet), follow section 7: a draft with guesses, a short look at the market, at most five questions with ready answers.
 - Find the hooks (section 3) and five ideas for the page's signature (section 4).
 - When the project has no look of its own yet (no brand, no earlier page, no references in the brief) and the user has not said what they like, read `references/hooks.md`, section 6, and make a blind sheet of real first screens. If no browser or no web search is at hand, skip the sheet and say so.
@@ -45,6 +47,8 @@ Read `references/product.md`.
 ## Step 2. Three concepts and their pictures
 
 Read `references/hooks.md`, `references/finish.md`, `references/pictures.md` and `references/convert.md`, sections 1, 2 and 9.
+
+A shop: the three concepts are three first windows of its home, and they follow `references/shop.md`, sections 2 and 8, wherever this step and the next say otherwise; a signature that is a selector or a game goes below the first row of goods.
 
 1. Name the category default (for most products: a headline on the left, a product screenshot on the right, a dark empty page) and set it aside. Set aside the previous project's arrangement too.
 2. Write three concepts, one short paragraph each, all showing the chosen hook with the chosen signature (`references/product.md`, section 5). Each names its headline, its big thing, the arrangement of its first screen and what moves on it, and differs from the other two in **all three** (`references/hooks.md`, section 3): a picture of the world, characters, huge type, the product shown large and a living world are different big things, and the three never share one skeleton. All three wear the house look with one display face and the one brand colour (`references/finish.md`, sections 3 and 4), so the user chooses what the page shows, not a palette. Each first screen also sells (`references/convert.md`, section 1): under the hook a plain line with what it is, for whom, where and the starting price, and the action. A product with a brand of its own brings its logo, mascot or accent into that look.
@@ -88,7 +92,7 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 
 ## Step 6. Check
 
-1. From the project folder run `node <this skill's folder>/../ui/scripts/verify.mjs <page> --landing --light none` on each page. It shoots the page still and walks it in real time at 1440 and at 390; what it fails and warns about is listed in `references/page.md`, section 11. Fix every FAIL; at most three rounds. A site of several pages: give each page its own folder (`--out verify/<page>`). Then look at every `walk-*.png` and the three `first-*.png` (a wide monitor, a common laptop, a small low one) yourself: one big thing on the first screen, a picture on every screenful, no run of small things of one kind, every label readable at 390.
+1. From the project folder run `node <this skill's folder>/../ui/scripts/verify.mjs <page> --landing --light none` on each page. It shoots the page still and walks it in real time at 1440 and at 390; what it fails and warns about is listed in `references/page.md`, section 11. Fix every FAIL; at most three rounds. A site of several pages: give each page its own folder (`--out verify/<page>`). A shop's pages are checked as their own kinds: `--landing --shop home`, `--shop list`, `--shop product` (`references/shop.md`, section 9). Then look at every `walk-*.png` and the three `first-*.png` (a wide monitor, a common laptop, a small low one) yourself: one big thing on the first screen, a picture on every screenful, no run of small things of one kind, every label readable at 390.
 2. Read every heading, lead and button aloud against `references/page.md`, section 4: a phrase from its list is rewritten, not polished. Then answer the list of `references/convert.md`, section 10, and fix every "no".
 3. If a browser tool is at hand, open the page: the motion runs, stops off screen and stands still under reduced motion; every demo plays. If not, say so in the hand-over.
 4. Run the `design-critic` agent once (without the plugin installed: a subagent given `agents/design-critic.md`). Hand it eight shots at most: `walk-1440-01`, one motion frame, three desktop screens that differ most, `walk-390-01` and the phone screen rebuilt most; with them the brief, `.design/DESIGN.md` and the calibration files. Ask it two extra questions: "What would a visitor describe an hour after seeing only the first screen?" and "What does this product do and why would one need it, judging only by the first screen?", and ask it to read the page as a cold reader (its own instruction says how). If the honest answer is "a dark page with boxes" or "a site like any other", go back to the big thing, not to polish. Its rule-backed findings get one more round of fixes and a last verify run.
@@ -96,7 +100,9 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 
 ## Ten rules of this mode
 
-1. The first screen holds one big thing, a headline, one sentence and one action. The headline, with the line under it, says what the product is and why one needs it; a metaphor a visitor cannot connect to a product fails. The big thing takes most of the screen, or the headline itself is the big thing set huge. Nothing beside it competes: no cards, tiles, chips, small charts or a dashboard.
+For a shop, `references/shop.md`, section 8, says where rules 1, 2, 5, 6 and 9 bend.
+
+1. The first screen holds one big thing, a headline, one sentence and one action. The headline, with the line under it, says what the product is and why one needs it; a metaphor a visitor cannot connect to a product fails. The big thing takes most of the screen, or the headline itself is the big thing set huge. Nothing beside it competes: no cards, tiles, chips, small charts or a dashboard. A shop's home is the one exception: a short hero with its goods right under it (`references/shop.md`, section 2).
 2. Many small things of one kind read as AI-made anywhere on the page: a grid of identical icon cards, rows of thin columns, panels of one size, a row of pills holding phrases. Show one thing large, or vary the sizes so one leads.
 3. No real screens yet, no interface. Show the world, the work, the people and the result; a rebuilt screen appears lower on the page only when the product exists, at a readable size. A bot's chat is a real interface when its real messages exist: it may be rebuilt as a chat.
 4. A picture on every screenful, made or chosen for this product (`references/pictures.md`). Never people at laptops, plastic 3D blobs, or faint drawn lines standing in for a picture.
@@ -117,5 +123,6 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 - `references/parts.md`: ready code: moments, demos, classes, the starter's mechanics.
 - `references/world.md`: motion and life: what may move, demos, scroll stops.
 - `references/page.md`: the plan, compositions, words, the phone, the check.
+- `references/shop.md`: which kind of site this is; a shop's home, catalogue, product page, cart, promotions and the law, and their check.
 - `scripts/pixels.py`: generated pixel art snapped to one grid and palette, sheets cut into sprites. `scripts/shoot.mjs`: first screens of real sites on one numbered sheet, for a blind look.
 - `../ui/references/`: components, motion recipes, image trust rules, Cyrillic type.

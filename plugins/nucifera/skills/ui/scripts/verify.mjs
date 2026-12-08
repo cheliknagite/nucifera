@@ -2,7 +2,7 @@
 // nucifera verify: screenshots + measurements for HTML mockups, with no npm dependencies.
 // Uses an installed Chrome, Edge or Chromium in headless mode.
 //
-//   node verify.mjs <page.html | http://url> [--out <dir>] [--widths 360,390,430] [--light 390 | none] [--landing] [--each <selector>] [--walk off] [--browser <path>]
+//   node verify.mjs <page.html | http://url> [--out <dir>] [--widths 360,390,430] [--light 390 | none] [--landing] [--shop home | list | product] [--each <selector>] [--walk off] [--browser <path>]
 //
 // Pages built from assets/frame.html: every screen is shot at each width in the dark theme and at --light widths
 // in the light theme, and probe.js measures each screen. Other pages (landings) and URLs: still shots (the first
@@ -14,8 +14,15 @@
 // as a visitor sees them (not the ones hidden in the code); a heavy section is a warning, never a failure. --each "[data-concept]" is for a file of several sketches: every matching block is also seen on
 // its own, three frames in real time and one still frame (each-<n>-*.png). A site of several pages: give each page
 // its own folder with --out, or the next page's shots replace this one's.
+// --shop says which page of a shop this is (landing skill, references/shop.md): home (with --landing) must show goods, the way
+// to the catalogue and the cart in its first window, and its goods hold that window (no "one big thing", no "living first
+// screen" asked of it); list is a catalogue and product a product page, and neither is judged as a landing at all. Shop findings are warnings; a shop's page fails only for
+// what is broken (a sideways scroll on a phone, a script error).
 // Marks a page may carry: data-bleed on a picture meant to run off the screen edge, data-note on a builder's note
-// that is not page copy, <html data-hook="still"> on a concept of still art.
+// that is not page copy, <html data-hook="still"> on a concept of still art; on a shop's pages data-tile on each product
+// tile, data-catalog on links to the catalogue, data-cart on the cart, data-buy on the buy button, data-terms on the lines
+// about delivery, payment and returns beside it, data-sort on the catalogue's sorting, data-legal="seller | delivery | returns"
+// in the footer, data-price on a price whose currency sign is not known here, data-offer on a discount block that is not a tile.
 // Writes <out>/report.md and <out>/report.json. Exit code 1 when anything FAILs.
 
 import { execFileSync, spawn } from 'node:child_process';
@@ -36,7 +43,10 @@ const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 ? args[i + 1] : def; };
 const FLAGS = ['--landing'];   /* options without a value */
 const target = args.find((a, i) => !a.startsWith('--') && !(args[i - 1]?.startsWith('--') && !FLAGS.includes(args[i - 1])));
-if (!target) { console.error('usage: node verify.mjs <page.html | url> [--out dir] [--widths 360,390,430] [--light 390] [--browser path]'); process.exit(2); }
+if (!target) { console.error('usage: node verify.mjs <page.html | url> [--out dir] [--widths 360,390,430] [--light 390] [--landing] [--shop home|list|product] [--browser path]'); process.exit(2); }
+const SHOP = opt('shop');   /* a shop's page is judged as its kind: home, list (a catalogue) or product */
+if (args.includes('--shop') && !['home', 'list', 'product'].includes(SHOP)) { console.error('--shop takes home, list or product'); process.exit(2); }
+const LANDING = args.includes('--landing') && !['list', 'product'].includes(SHOP);   /* a catalogue and a product page are not landings */
 
 const isUrl = /^https?:\/\//.test(target);
 const base = isUrl ? target : pathToFileURL(resolve(target)).href;
@@ -283,6 +293,7 @@ const FIRSTPROBE = `(() => {
     if (kids.length < 6) continue;
     const tag = kids[0].tagName, rs = kids.map(k => k.getBoundingClientRect());
     if (kids.some(k => k.tagName !== tag)) continue;
+    if (kids[0].matches('[data-tile]') || kids[0].querySelector('[data-tile]')) continue;   /* product tiles are a shop's content, not decoration */
     const mw = rs.map(r => r.width).sort((a, b) => a - b)[rs.length >> 1], mh = rs.map(r => r.height).sort((a, b) => a - b)[rs.length >> 1];
     const alike = rs.filter(r => Math.abs(r.width - mw) < mw * .2 && Math.abs(r.height - mh) < mh * .2).length;
     if (alike >= 6 && mw * mh < area * .03 && !box.closest('nav, header, footer, .site-head, .site-foot')) {
@@ -291,6 +302,85 @@ const FIRSTPROBE = `(() => {
   o.grids = o.grids.slice(0, 3).map(g => g.text);
   return o;
 })()`;
+
+/* a shop's page at the top of its scroll: the goods in sight, the way to the catalogue and the cart, the buy button and what
+   stands beside it. The page marks its parts itself (landing skill, references/shop.md): data-tile, data-catalog, data-cart,
+   data-buy, data-terms, data-sort, and in the footer data-legal="seller", "delivery", "returns" */
+const SHOPPROBE = `(() => {
+  const root = document.documentElement, phone = root.clientWidth < 700, vw = phone ? root.clientWidth : innerWidth, vh = phone ? root.clientHeight : innerHeight;
+  const shown = el => !el.checkVisibility || el.checkVisibility({ opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true });
+  const sel = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (el.classList && el.classList.length ? '.' + [...el.classList].slice(0, 2).join('.') : '');
+  /* laid out on the page, though it may still wait for its entrance (a block that fades in as it is reached counts as there) */
+  const laid = el => !el.checkVisibility || el.checkVisibility();
+  const inWin = r => r.width > 0 && r.height > 0 && r.top < vh - 4 && r.bottom > 4 && r.left < vw && r.right > 0;
+  const PRICE = /[$€£₴¥₹₩₪]\\s?\\d|\\d[\\d\\s.,]*\\s?(?:[$€£₴¥₹₩₪]|USD|EUR|GBP|UAH|PLN|CZK|SEK|NOK|DKK|zł|Kč|kr(?![a-z]))/u;
+  const o = { tiles: 0, tops: [], bare: [], catalog: 0, cart: 0, buy: null, price: false, terms: null, bar: '', old: [], legal: [], sort: 0 };
+  const tiles = [...document.querySelectorAll('[data-tile]')].filter(laid);
+  o.tiles = tiles.length; o.tops = tiles.map(t => Math.round(t.getBoundingClientRect().top + scrollY)).sort((a, b) => a - b).slice(0, 6);
+  for (const t of tiles) { const miss = [];
+    if (!t.querySelector('img, picture, video, [style*="background-image"]') && ![t, ...t.querySelectorAll('*')].slice(0, 40).some(e => getComputedStyle(e).backgroundImage.includes('url('))) miss.push('photo');
+    if (!t.querySelector('[data-price]') && !PRICE.test(t.textContent)) miss.push('price');
+    if (miss.length) o.bare.push(sel(t) + ' (no ' + miss.join(', no ') + ')'); }
+  const seen = q => [...document.querySelectorAll(q)].filter(el => shown(el) && inWin(el.getBoundingClientRect())).length;
+  o.catalog = seen('[data-catalog]'); o.cart = seen('[data-cart]'); o.sort = document.querySelectorAll('[data-sort]').length;
+  /* the prices a visitor can see: short runs of text that hold a sum with its currency */
+  const priced = new Set(), tw = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let node;
+  while ((node = tw.nextNode())) { const p = node.parentElement; if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(p.tagName) || !shown(p) || p.closest('[data-note]')) continue;
+    if (p.textContent.length <= 60 && PRICE.test(p.textContent)) priced.add(p); }
+  for (const p of document.querySelectorAll('[data-price]')) if (shown(p)) priced.add(p);
+  const full = p => { const r = p.getBoundingClientRect(); return inWin(r) && r.bottom <= vh; };
+  o.price = [...priced].some(full);
+  /* an old price struck through, with no date of the discount's end in the same tile or block */
+  for (const p of priced) { let struck = !!p.closest('s, del, strike');
+    for (let e = p, k = 0; e && k < 4 && !struck; e = e.parentElement, k++) struck = /line-through/.test(getComputedStyle(e).textDecorationLine);
+    if (!struck) continue; const box = p.closest('[data-tile], [data-offer]') || (p.parentElement && p.parentElement.parentElement) || document.body;
+    if (!box.querySelector('time') && o.old.length < 3) o.old.push(sel(p) + ' "' + p.textContent.trim().slice(0, 16) + '"'); }
+  const buy = [...document.querySelectorAll('[data-buy]')].filter(laid)[0];
+  if (buy) { const r = buy.getBoundingClientRect(); o.buy = { top: Math.round(r.top + scrollY), seen: inWin(r) && r.bottom <= vh + 4 };
+    const gaps = [...document.querySelectorAll('[data-terms]')].filter(laid).map(t => { const q = t.getBoundingClientRect(); return Math.round(Math.max(0, q.top - r.bottom, r.top - q.bottom)); });
+    if (gaps.length) o.terms = Math.min(...gaps);
+    /* the product's own price is the one beside its button, not a sum in the header's strip */
+    for (let e = buy.parentElement, k = 0; e && k < 5; e = e.parentElement, k++) { const own = [...priced].filter(q => e.contains(q)); if (own.length) { o.price = own.some(full); break; } }
+    /* a bar pinned to the bottom that shows together with the button it repeats */
+    if (o.buy.seen) for (const el of document.body.querySelectorAll('*')) { const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .3 || el.contains(buy) || /cookie|consent/i.test(el.id + ' ' + el.className)) continue;
+      const q = el.getBoundingClientRect(); if (!inWin(q) || q.bottom < vh - 4 || q.height > vh * .3 || q.width < vw * .5) continue;
+      if (el.matches('a, button') || el.querySelector('a, button')) { o.bar = sel(el); break; } } }
+  const have = new Set(); for (const el of document.querySelectorAll('[data-legal]')) if (laid(el)) el.dataset.legal.split(/[\\s,]+/).forEach(v => have.add(v));
+  o.legal = ['seller', 'delivery', 'returns'].filter(k => !have.has(k));
+  return o;
+})()`;
+/* what a shop's page owes a buyer, by its kind (landing skill, references/shop.md). All of it warns: the rules come from
+   usability tests and from the law's reading, and neither is a measurement this script can make */
+function shopChecks(s, kind, w, h, once) {
+  const m = [], desk = w >= 1000, first = s.tops[0], near = s.tops.filter(y => y < h - 120).length, ref = '(landing skill, references/shop.md)';
+  if (kind !== 'product' && !s.tiles && once) m.push(`no product tiles are marked on this page (data-tile on each): a shop shows what it sells ${ref}`);
+  if (kind === 'home' && s.tiles) {
+    if (desk && near < 2) m.push(`the first window at ${w}x${h} shows no goods: the first product tiles start at ${first}px, ${(first / h).toFixed(1)} screens down. A visitor must see at once that this is a shop: shorten the hero and bring the first row of goods (photo, name, price) into the first window ${ref}`);
+    if (!desk && first > h * 2) m.push(`on a ${w}px phone the first goods start ${(first / h).toFixed(1)} screens down: bring them within the second screen ${ref}`);
+  }
+  if (kind === 'home' && desk && !s.catalog) m.push(`no link to the catalogue in the first window at ${w}px (data-catalog): the first links of a shop's header are its kinds of goods ${ref}`);
+  if (kind === 'home' && !desk && !s.catalog && !(s.tiles && first < h - 80)) m.push(`on a ${w}px phone the first screen shows neither goods nor a way to the catalogue (data-catalog on a visible link, or on the menu's button)`);
+  if (kind === 'list' && s.tiles) {
+    if (first > (desk ? h - 120 : h * 1.3)) m.push(`the catalogue's goods start ${desk ? 'below the first window' : 'low'} at ${w}px (at ${first}px): its title, filters and helper take the screen. A catalogue has no hero ${ref}`);
+    if (once && s.tiles > 12 && !s.sort) m.push(`${s.tiles} goods and no sorting (data-sort): a buyer sorts by price first`);
+  }
+  if (!s.cart) m.push(`no cart in the first window at ${w}px (data-cart): a visitor looks for it at the end of the header`);
+  if (kind === 'product') {
+    if (!s.buy) { if (once) m.push('no buy button is marked on this product page (data-buy)'); }
+    else {
+      if (!desk && !s.buy.seen) m.push(`on a ${w}px phone the buy button is not on the first screen (it stands at ${s.buy.top}px)`);
+      if (s.terms == null) { if (once) m.push(`nothing about delivery, payment and returns is marked beside the buy button (data-terms): about six buyers in ten look for them right there ${ref}`); }
+      else if (s.terms > 600) m.push(`at ${w}px delivery, payment and returns stand ${s.terms}px away from the buy button: keep them within a glance of it`);
+      if (!desk && s.bar) m.push(`on a ${w}px phone a bar pinned to the bottom (${s.bar}) shows together with the buy button it repeats: show it only after that button has scrolled away`);
+    }
+    if (!s.price) m.push(`no price in the first window at ${w}px`);
+  }
+  if (once && s.bare.length) m.push(`${s.bare.length} product tile(s) lack a photo or a price: ${s.bare.slice(0, 3).join(', ')}`);
+  if (once && s.old.length) m.push(`an old price is struck through with no end date of the discount beside it: ${s.old.join(', ')}. A discount is shown with its dates (put the end date in a <time> in the same tile, or in a block marked data-offer), and the old price is the lowest of the last thirty days`);
+  if (once && s.legal.length) m.push(`the footer does not mark ${s.legal.join(', ')} (data-legal="seller", "delivery", "returns"): a shop names who sells and links its delivery and returns terms. While the real details are missing, leave a visible note to the owner there, marked the same way`);
+  return m;
+}
 
 /* pixel art on one screen: whole scales only, and one scale for all of it (landing skill, references/world.md, Pixel art) */
 function pxScales(list, where) {
@@ -348,6 +438,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         if (i) { await page.evaluate(`scrollTo(0, ${stops[i]}); 0`); await sleep(350); await page.evaluate(SETTLE); b64 = await grab(); busy = (await pix(b64, 'screen' + w + '-' + i)).busy; }
         const file = join(out, `walk-${w}-${String(i + 1).padStart(2, '0')}.png`); writeFileSync(file, Buffer.from(b64, 'base64')); report.shots.push(file);
         const dom = await page.evaluate(DOMPROBE);
+        if (SHOP && i === 0) { res.shop = await page.evaluate(SHOPPROBE); shopChecks(res.shop, SHOP, w, h, w === walkWidths[0]).forEach(warn); }
         /* a screen held by one big thing (a picture over a fifth of it, or a headline of 110px or more) is not empty, however much air or flat colour it has */
         const f = landing ? await page.evaluate(FIRSTPROBE) : null, held = !!f && (f.big >= 20 || f.type >= 110 || f.figure);
         if (held && busy < 24) busy = 24;
@@ -363,12 +454,12 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         dom.labels.forEach(c => warn(`at ${w}px a label placed over a picture covers text: ${c}; keep the picture and its labels in one wrapper sized to the picture`));
         dom.over.forEach(c => warn(`at ${w}px words lie on other words on ${where.split(' at ')[0]}: ${c}`));
         /* the phone's own faults (references/page.md, On a phone) */
-        if (dom.wide && !res.wide) { res.wide = dom.wide; (landing ? res.fail : res.warn).push(`the page scrolls sideways at ${w}px (it is ${dom.wide}px wide): something is wider than the phone; recompose it into the column`); }
+        if (dom.wide && !res.wide) { res.wide = dom.wide; (landing || SHOP ? res.fail : res.warn).push(`the page scrolls sideways at ${w}px (it is ${dom.wide}px wide): something is wider than the phone; recompose it into the column`); }
         dom.off.forEach(c => warn(`text does not fit at ${w}px: ${c}`));
         dom.small.forEach(c => warn(`text too small for a phone at ${w}px: ${c}; 13px is the floor`));
         dom.taps.forEach(c => warn(`too small for a finger at ${w}px: ${c}; a tap target is at least 44px`));
         if (landing && i === 0 && w >= 1000) {   /* what reads as AI on a first screen (landing skill, references/finish.md) */
-          if (f.big < 33 && f.type < 110 && !f.figure) warn(`no big thing on the first screen at ${w}px: the largest picture covers ${f.big} % of it (a drawn scene counts half) and the largest headline is ${f.type}px; show one picture, characters or the product large, or set the headline huge`);
+          if (SHOP !== 'home' && f.big < 33 && f.type < 110 && !f.figure) warn(`no big thing on the first screen at ${w}px: the largest picture covers ${f.big} % of it (a drawn scene counts half) and the largest headline is ${f.type}px; show one picture, characters or the product large, or set the headline huge`);
           f.grids.forEach(g => warn(`the first screen at ${w}px shows ${g}: many small things of one kind read as AI-made; show one of them large or vary the sizes`));
           if (f.lines >= 4) warn(`the headline breaks into ${f.lines} lines at ${w}px: it reads as squeezed; widen its column (about half the screen or more) or shorten it`);
           f.crop.forEach(c => warn(`the first screen's picture is cropped hard at ${w}x${h}: ${c}; it reads as zoomed in`));
@@ -382,7 +473,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
             d.labels.forEach(c => warn(`in a ${ww}x${hh} window a label placed over a picture covers text: ${c}`));
             if (g.lines >= 4) warn(`the headline breaks into ${g.lines} lines in a ${ww}x${hh} window: set its size and its column so it holds two or three lines in every desktop window`);
             g.crop.forEach(c => warn(`in a ${ww}x${hh} window the first screen's picture is cropped hard: ${c}; it reads as zoomed in. Use a wider picture (16:9 or wider), keep its subject in the middle band, or size it by height`));
-            if (g.big < 33 && g.type < 110 && !g.figure) warn(`no big thing on the first screen in a ${ww}x${hh} window`);
+            if (SHOP !== 'home' && g.big < 33 && g.type < 110 && !g.figure) warn(`no big thing on the first screen in a ${ww}x${hh} window`);
           }
           await page.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: false }); await sleep(500);
         }
@@ -411,7 +502,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         const tall = await page.evaluate('Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)');
         for (let y = 0, k = 0; y < Math.max(1, tall - 8) && k < 24; y += 780, k++) {
           await page.evaluate(`scrollTo(0, ${y}); 0`); await sleep(250); const d = await page.evaluate(DOMPROBE);
-          if (d.wide && !res.wide360) { res.wide360 = d.wide; (landing ? res.fail : res.warn).push(`the page scrolls sideways at 360px (it is ${d.wide}px wide): something is wider than a narrow phone`); }
+          if (d.wide && !res.wide360) { res.wide360 = d.wide; (landing || SHOP ? res.fail : res.warn).push(`the page scrolls sideways at 360px (it is ${d.wide}px wide): something is wider than a narrow phone`); }
           d.off.forEach(c => warn(`text does not fit at 360px: ${c}`));
           d.over.forEach(c => warn(`at 360px words lie on other words: ${c}`));
           d.taps.forEach(c => warn(`too small for a finger at 360px: ${c}; a tap target is at least 44px`)); }
@@ -421,7 +512,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
       if (landing && row) res.fail.push(`screens ${row.n} and ${row.n + 1} at ${w}px are both sparse: a stretch of the scroll with little to look at`);
       const bare = res.screens.filter(s => s.busy < 20);   /* clearly thin: the warning line (24 %) is for the eye, a FAIL needs a clear case */
       if (landing && !row && bare.length >= 2 && bare.length * 3 > res.screens.length) res.fail.push(`${bare.length} of ${res.screens.length} screens at ${w}px show detail on under a fifth of their area: the page is mostly empty canvas between its texts`);
-      if (landing && moved < 0.3) {   /* a concept of still art says so: <html data-hook="still"> */
+      if (landing && !SHOP && moved < 0.3) {   /* a concept of still art says so: <html data-hook="still">; a shop's home is held by its goods and need not move */
         const still = await page.evaluate(`document.documentElement.dataset.hook === 'still'`);
         if (!still) res.fail.push(`nothing moves on the first screen at ${w}px once its entrance is over (${moved} % of it changed in three seconds): a landing needs a living scene or a demo there`);
       }
@@ -487,7 +578,7 @@ if (!screens.length) {
     const text = src.replace(/<(script|style|svg|template)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
     const words = (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).length;
     const details = (src.match(/<details\b/gi) || []).length, named = (src.match(/<details\b[^>]*\bname\s*=/gi) || []).length;
-    const landing = args.includes('--landing');
+    const landing = LANDING;
     /* a section is a <section> or a second-level heading; the budget is judged after the walk, by the words a visitor can see */
     report.page = { words, nsec: Math.max(1, (src.match(/<section\b/gi) || []).length, (src.match(/<h2\b/gi) || []).length + 1), details, namedDetails: named };
     const examples = [...src.replace(/<!--[\s\S]*?-->/g, ' ').matchAll(/<[a-z][^>]*\sdata-example(?:="([^"]*)")?/gi)].map(m => m[1] || 'block');
@@ -511,26 +602,26 @@ if (!screens.length) {
     if (typeof WebSocket !== 'function') report.walkNote = 'The walk needs Node 22 or newer: only still screenshots were taken.';
     else try {
       const ww = [1440, 390].filter(w => pageWidths.includes(w));
-      report.walk = await walkPage(base, ww.length ? ww : [pageWidths[0]], args.includes('--landing'), opt('each'));
+      report.walk = await walkPage(base, ww.length ? ww : [pageWidths[0]], LANDING, opt('each'));
       for (const r of report.walk) { report.fail += r.fail.length; report.warn += r.warn.length; }
     } catch (e) { report.walkNote = 'The walk did not run: ' + e.message; }
     /* a landing that was not walked is not checked: that is never a pass */
-    if (report.walkNote && args.includes('--landing')) { report.fail++; report.walkNote = 'FAIL ' + report.walkNote + ' The landing checks (empty screens, motion, layout faults) did not run, so the page is not checked: run it again, and with Node 22 or newer.'; }
+    if (report.walkNote && (LANDING || SHOP)) { report.fail++; report.walkNote = 'FAIL ' + report.walkNote + ' The landing checks (empty screens, motion, layout faults) did not run, so the page is not checked: run it again, and with Node 22 or newer.'; }
   }
   if (report.page) {   /* the word budget, by the section (landing skill, references/page.md, Words): a page of many sections may be long when each explains itself */
-    const seen = ((report.walk || [])[0] || {}).page, p = report.page, landing = args.includes('--landing');
+    const seen = ((report.walk || [])[0] || {}).page, p = report.page, landing = LANDING;
     if (seen) { p.inCode = p.words; p.words = seen.words; p.nsec = seen.nsec; }
     const per = Math.round(p.words / p.nsec);
     /* a warning, never a failure: no measurement sets a limit on words, so the cold reader decides */
     if (per > 110 && p.words > 600) report.pageWarn.push(`${p.words} words in ${p.nsec} sections, about ${per} a section: keep a section to 40 to 90 words (landing skill, references/page.md)`);
     report.warn += report.pageWarn.length; report.fail += report.pageFail.length;
   }
-  report.note = args.includes('--landing')
+  report.note = (SHOP ? `Checked as a shop's ${SHOP} page (landing skill, references/shop.md): the shop findings are warnings. ` : '') + (LANDING
     ? 'page-<width>.png is the first screen with motion reduced; first-<window>.png is the first screen in three more desktop windows (a wide monitor, a common laptop, a small low laptop); walk-<width>-NN.png are the screens in real time, so a counting figure or a drawing chart may be caught midway; each-<n>-*.png (with --each) are the blocks one by one; page-1440-long.png and page-390-long.png are the whole page as the walk left it, its screens put one under another (what is pinned to the window, a header or a bottom bar, shows on the first screen only; the other -long.png are a tall window where blocks sized in vh look stretched). The page was also read once at 360px for what runs off a narrow phone. ' +
       'Thresholds: a screen with detail on under 15 % of it is nearly empty, under 24 % sparse, under 20 % thin; a first screen (or a block) where under 0.3 % changes in three seconds stands still.'
     : 'No frame.js screens found: no layout measurements. page-<width>.png is the first screen; walk-<width>-NN.png are the screens in real time; ' +
       '-long.png is the page in a tall view (--long, 9000px by default) (sections sized in vh look stretched there, blank space after the footer is outside the page). ' +
-      'The light shots need the page to read ?theme=light. Build app mockups from assets/frame.html to get measurements.';
+      'The light shots need the page to read ?theme=light. Build app mockups from assets/frame.html to get measurements.');
 } else {
   for (const id of screens) {
     for (const w of widths) report.shots.push(shot({ shot: id, w, theme: 'dark' }, w, HEIGHT[w] || 844, join(out, `${id}-${w}-dark.png`)));

@@ -50,6 +50,13 @@ Landing pass, for landing pages only (the landing skill: `SKILL.md`, `references
 - The product's own look and real screens carried over from its DESIGN.md; a picture on every screenful, sized so that one leads each section.
 - Behind the text a real picture, a plain colour or nothing; pictures fit the story, share one look, keep their focal point on a phone, and text over a picture stays readable; no picture repeated.
 - The phone shots (`page.md`, section 10): the text leads on the first screen with the big thing still inside it; a big figure makes one phrase with its caption on one row; a chart or a comparison still has its labels (not a row of bare strips); a wide object is recomposed into the column; nothing scrolls sideways.
+Shop pass, for the pages of a shop only (the landing skill, `references/shop.md`):
+- Judging by the first window of the home alone: is this a shop, what does it sell, where are the catalogue and the cart? If the honest answer is "a landing with a selector" or "a brand's page", the first screen fails `shop.md`, section 2, whatever else is good.
+- Does a newcomer see where to start without reading the whole catalogue, and does every recommendation give a real reason?
+- On a product page the price, the buy button and the lines on delivery, payment and returns stand together; the photos show the real product, one of them in scale.
+- Are the terms of a promotion and of free delivery plain without an asterisk; is a gift drawn smaller than the product?
+- Is anything invented or pressing: reviews that could pass for real, an empty reviews block, a timer, a scarcity, a seller's details that are not in the project?
+- A catalogue and a product page are not judged by the landing pass. A shop's home is, except for these: its goods hold the first screen (no big thing and no motion are asked there), rows of product tiles are not "small things of one kind", the word count does not apply, the signature need not return in two sections, and the page may end with the way to the catalogue instead of a final call (`shop.md`, section 8).
 Report landing findings like rule findings, citing the landing skill's file and section.
 
 Judge only clear gaps: on close calls model judges are near chance, and a person's blind choice decides.

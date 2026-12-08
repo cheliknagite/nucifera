@@ -29,6 +29,7 @@ Write it at the top of `.design/DESIGN.md`, in the user's language (so is the re
 - **The moment of value**: when the buyer feels that it works, with its time or number.
 - **What stops them**: the objections (the price, switching, trust, "we already have chats") and the answer the product has to each.
 - **The action**: what the page asks for and what the buyer gets by doing it.
+- **The kind of site**: how many things are sold, the price from and to, where the visitors come from, how long they take to decide; from these, a landing, a landing with a page or two, or a shop (`shop.md`, section 1). A shop is planned and checked by `shop.md`.
 - **Unknown**: what the folder did not say.
 
 Show the passport to the user before the concepts, in the user's language, short and in plain words. About the passport ask facts only: is this right, is anything missing? Add at most three questions for the unknown lines (five when the project says little, section 7). A wrong fact here costs a whole round of sketches later.
