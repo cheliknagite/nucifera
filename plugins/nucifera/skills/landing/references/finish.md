@@ -40,8 +40,14 @@ A landing wears the look this plugin was made for, the same on every product: th
 
 ## 4. Type
 
-- One **display face** for the huge headline, the same for the three concepts; the text in Geist (`--font-sans`). Unbounded, the face of the accepted landing, is the default; Geist at 700 to 800 when the headline is long.
-- When the product asks for another one (Google Fonts with Cyrillic): a heavy or wide grotesque (Russo One, Rubik at 800 and above) or a condensed face (Oswald, Roboto Condensed). Serifs and rounded faces leave the house look.
+- One **display face**, the same for the three concepts, and it has one job: the page's headline and the name in the header. Everything else is set in the text face, Geist (`--font-sans`): section headings, prices, figures, buttons, the names of goods. Where they need weight, Geist goes to 600 or 700 and tightens; it does not change face. A price or a figure wears the display face only when it is itself the page's one big thing. A display face on every level reads as shouting, and a wide one makes a price half as long again.
+- The display face comes from a short list, each with full Cyrillic, at weight 600:
+  - **Unbounded**: wide, a poster's voice. Games, tech, loud products; a headline of up to four words.
+  - **Geologica**: calm and even. Services and tools; headlines that run longer.
+  - **Fixel Display**: soft and open. Shops, food, things for the home.
+
+  Pick by the product and the headline's length, and say which and why in one line under the sketches; show the same first screen in another face of the list when the user asks. Unbounded and Geologica load from Google Fonts with the Cyrillic subsets. Fixel Display (MacPaw, OFL) is not there: declare it with `@font-face` from `https://cdn.jsdelivr.net/gh/MacPaw/Fixel@main/fonts/webfonts/FixelDisplay-SemiBold.woff2`, and copy the file beside the page before it goes live.
+- Outside the list: Geist as its own headline reads as no face at all, and serifs and rounded faces leave the house look. Another face only when the user names it.
 - A huge headline sets in two or three lines in every desktop window, from a 1366 laptop to a 1920 monitor: its column is wide enough for that (about half the screen or more, 640 px at least), and its size is tied to that column, not to the window's width alone. A display face broken into one or two words a line reads as squeezed; shorten the headline or widen its column, never shrink the type to fit.
 - Check every face on «її», «ії», «дії», «Їжак» before it goes into a sketch (`../ui/references/typography-ua.md`).
 - Size: a headline of 64 to 120 px at 1440; huge type 120 to 200 px; tight line height (0.9 to 1.05) for the big sizes.

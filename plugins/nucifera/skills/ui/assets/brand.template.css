@@ -7,7 +7,7 @@
   /* --brand-name: "Project"; */
   /* --brand-accent: #6e56cf; */          /* the brand's main colour; then map it below */
   /* --brand-logo: url("logo.svg"); */
-  /* --brand-font-display: "Unbounded"; */   /* the display face: a landing's headline (--t-hero) and an app screen's one large line (--t-face) follow it; load the font file with the subsets the content needs */
+  /* --brand-font-display: "Unbounded"; */   /* the display face: a landing's headline (--t-hero) and an app screen's one large line (--t-face) follow it, and nothing else does (prices and section headings stay in the text face). A landing picks it from the landing skill's list (references/finish.md, section 4): "Unbounded", "Geologica" or "Fixel Display"; load the font file with the subsets the content needs */
 }
 
 /* Map the brand onto roles (uncomment what applies). Check contrast after changes:
