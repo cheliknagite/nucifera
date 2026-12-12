@@ -88,6 +88,7 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 - `assets/starter.html` is a catalogue of working mechanics (`references/parts.md`): the moments, the demos, the phone forms, the bottom bar. Take mechanics from it; never its look, its colours, its drawn scenes or its first screen.
 - Build the first screen of the chosen sketch, then the sections from the table, each with its composition's class.
 - On a phone the text leads and the big thing stays inside the first screen; every section takes the form its "Phone" cell names, and nothing scrolls sideways. A bottom bar repeats the main action once the hero button has scrolled away (`.cta-bar`, `nuMotion.ctaBar`).
+- Before the check, give every page the part nobody sees (`references/live.md`): a real title and description, the preview of its link (a picture, a title, one line), structured data that says only what the page shows, a favicon, and beside the home `robots.txt` and `sitemap.xml`. What needs the site's address waits for it; ask the user for the address, never invent one.
 - One theme, the one chosen: dark by default, light when the user picked it. No switch. A header with the name or logo, a few links and the action; neighbouring sections on different surfaces, a footer of the kind its real links call for (`references/page.md`, section 6).
 
 ## Step 6. Check
@@ -96,7 +97,7 @@ Then list the pictures still missing and get them the same way as in Step 2, bef
 2. Read every heading, lead and button aloud against `references/page.md`, section 4: a phrase from its list is rewritten, not polished. Then answer the list of `references/convert.md`, section 10, and fix every "no".
 3. If a browser tool is at hand, open the page: the motion runs, stops off screen and stands still under reduced motion; every demo plays. If not, say so in the hand-over.
 4. Run the `design-critic` agent once (without the plugin installed: a subagent given `agents/design-critic.md`). Hand it eight shots at most: `walk-1440-01`, one motion frame, three desktop screens that differ most, `walk-390-01` and the phone screen rebuilt most; with them the brief, `.design/DESIGN.md` and the calibration files. Ask it two extra questions: "What would a visitor describe an hour after seeing only the first screen?" and "What does this product do and why would one need it, judging only by the first screen?", and ask it to read the page as a cold reader (its own instruction says how). If the honest answer is "a dark page with boxes" or "a site like any other", go back to the big thing, not to polish. Its rule-backed findings get one more round of fixes and a last verify run.
-5. Hand over: file paths, the shots, what was not checked. When the user gives a verdict, append their words to `.design/calibration.md`.
+5. Hand over: file paths, the shots, what was not checked, and what in the head still waits for the site's address (`references/live.md`, section 1). When the user gives a verdict, append their words to `.design/calibration.md`.
 
 ## Ten rules of this mode
 
@@ -123,6 +124,7 @@ For a shop, `references/shop.md`, section 8, says where rules 1, 2, 5, 6 and 9 b
 - `references/parts.md`: ready code: moments, demos, classes, the starter's mechanics.
 - `references/world.md`: motion and life: what may move, demos, scroll stops.
 - `references/page.md`: the plan, compositions, words, the phone, the check.
+- `references/live.md`: before the page goes live: the title and description, the preview of the link, structured data, `robots.txt` and the sitemap.
 - `references/shop.md`: which kind of site this is; a shop's home, catalogue, product page, cart, promotions and the law, and their check.
 - `scripts/pixels.py`: generated pixel art snapped to one grid and palette, sheets cut into sprites. `scripts/shoot.mjs`: first screens of real sites on one numbered sheet, for a blind look.
 - `../ui/references/`: components, motion recipes, image trust rules, Cyrillic type.

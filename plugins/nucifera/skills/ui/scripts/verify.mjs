@@ -18,6 +18,8 @@
 // to the catalogue and the cart in its first window, and its goods hold that window (no "one big thing", no "living first
 // screen" asked of it); list is a catalogue and product a product page, and neither is judged as a landing at all. Shop findings are warnings; a shop's page fails only for
 // what is broken (a sideways scroll on a phone, a script error).
+// With --landing or --shop the page's head is read once (landing skill, references/live.md): one warning lists what a search
+// engine or a link's preview would miss, what waits for the site's address, and a missing robots.txt or sitemap.xml beside index.html.
 // Marks a page may carry: data-bleed on a picture meant to run off the screen edge, data-note on a builder's note
 // that is not page copy, <html data-hook="still"> on a concept of still art; on a shop's pages data-tile on each product
 // tile, data-catalog on links to the catalogue, data-cart on the cart, data-buy on the buy button, data-terms on the lines
@@ -50,6 +52,8 @@ const LANDING = args.includes('--landing') && !['list', 'product'].includes(SHOP
 
 const isUrl = /^https?:\/\//.test(target);
 const base = isUrl ? target : pathToFileURL(resolve(target)).href;
+/* robots.txt and sitemap.xml live beside the home page */
+const BESIDE = !isUrl && target && /(^|[\\/])index\.html?$/i.test(target) ? ['robots.txt', 'sitemap.xml'].filter(f => !existsSync(join(resolve(target), '..', f))) : [];
 const out = resolve(opt('out', isUrl ? 'verify' : join(dirname(resolve(target)), 'verify')));
 const widths = opt('widths', '360,390,430').split(',').map(Number);
 const pageWidths = opt('widths', '360,390,430,1440').split(',').map(Number);   /* plain pages also get a desktop view */
@@ -357,6 +361,34 @@ const SHOPPROBE = `(() => {
   o.blockprice = [...document.querySelectorAll('[data-price]')].filter(p => shown(p) && p.textContent.trim().length > 40).length;
   return o;
 })()`;
+/* the part of a page nobody sees: what a search engine and a messenger's link preview read (landing skill, references/live.md) */
+const HEADPROBE = `(() => {
+  const q = s => document.head.querySelector(s), c = s => { const e = q(s); return e ? (e.getAttribute('content') || e.getAttribute('href') || '').trim() : ''; };
+  const title = (document.title || '').trim(), desc = c('meta[name="description"]'), miss = [], addr = [];
+  if (!document.documentElement.getAttribute('lang')) miss.push('the lang attribute on <html>');
+  if (!title || /^(document|untitled|home|index|page|title)$/i.test(title)) miss.push('a real <title> (it is "' + title + '")');
+  if (desc.length < 50) miss.push(desc ? 'a fuller meta description (it has ' + desc.length + ' characters)' : 'a meta description');
+  if (!q('link[rel~="icon"]')) miss.push('a favicon');
+  for (const p of ['og:title', 'og:description', 'og:image']) if (!c('meta[property="' + p + '"]')) miss.push(p);
+  const img = c('meta[property="og:image"]'); if (img && !/^https?:/i.test(img)) addr.push('og:image as a full address (it is "' + img.slice(0, 40) + '")');
+  if (!c('link[rel="canonical"]')) addr.push('a canonical link');
+  if (!c('meta[property="og:url"]')) addr.push('og:url');
+  let ld = 0, bad = 0; for (const s of document.querySelectorAll('script[type="application/ld+json"]')) { try { JSON.parse(s.textContent); ld++; } catch (e) { bad++; } }
+  if (!ld && !bad) miss.push('structured data (a JSON-LD block)');
+  const h1 = document.querySelectorAll('h1').length; if (h1 !== 1) miss.push('a single <h1> (there are ' + h1 + ')');
+  return { miss, addr, bad, noindex: /noindex/i.test(c('meta[name="robots"]')) };
+})()`;
+function headChecks(s, beside) {
+  const m = [], ref = '(landing skill, references/live.md)', parts = [];
+  if (s.miss.length) parts.push('the head lacks ' + s.miss.join(', '));
+  if (s.addr.length) parts.push('waiting for the site\'s address: ' + s.addr.join(', '));
+  if (beside.length) parts.push('the folder lacks ' + beside.join(' and '));
+  if (parts.length) m.push(`not ready to go live: ${parts.join('; ')} ${ref}. Take every value from the page and the passport, ask the user for the address, and leave out what the page does not show: nothing here is invented`);
+  if (s.noindex) m.push(`the head says noindex: a search engine will not show this page ${ref}`);
+  if (s.bad) m.push(`${s.bad} block${s.bad > 1 ? 's' : ''} of structured data (application/ld+json) do${s.bad > 1 ? '' : 'es'} not parse as JSON ${ref}`);
+  return m;
+}
+
 /* what a shop's page owes a buyer, by its kind (landing skill, references/shop.md). All of it warns: the rules come from
    usability tests and from the law's reading, and neither is a measurement this script can make */
 function shopChecks(s, kind, w, h, once) {
@@ -447,6 +479,7 @@ async function walkPage(pageUrl, walkWidths, landing, each) {
         if (i) { await page.evaluate(`scrollTo(0, ${stops[i]}); 0`); await sleep(350); await page.evaluate(SETTLE); b64 = await grab(); busy = (await pix(b64, 'screen' + w + '-' + i)).busy; }
         const file = join(out, `walk-${w}-${String(i + 1).padStart(2, '0')}.png`); writeFileSync(file, Buffer.from(b64, 'base64')); report.shots.push(file);
         const dom = await page.evaluate(DOMPROBE);
+        if ((landing || SHOP) && !each && i === 0 && w === walkWidths[0]) headChecks(await page.evaluate(HEADPROBE), BESIDE).forEach(warn);
         if (SHOP && i === 0) { res.shop = await page.evaluate(SHOPPROBE); if (each) res.shop.legal = [];   /* a file of sketches has no footer */
           shopChecks(res.shop, SHOP, w, h, w === walkWidths[0]).forEach(warn); }
         /* a screen held by one big thing (a picture over a fifth of it, or a headline of 110px or more) is not empty, however much air or flat colour it has */
